@@ -1,0 +1,58 @@
+{
+  "announcement": "Kurumsal Finansal Raporlama, Bütçeleme ve Yönetim Danışmanlığı",
+  "hero": {
+    "title": "Finansal Verilerinizi Stratejik Kararlara Dönüştürün",
+    "subtitle": "Bütçe planlama, nakit akışı yönetimi, mali analiz ve yönetim raporlaması alanlarında işletmenize özel veri odaklı çözümler sunuyoruz.",
+    "cta_primary": "Danışmanlık Talep Et",
+    "cta_secondary": "Finansal Simülasyonu Aç"
+  },
+  "about": {
+    "heading": "Hakkımızda",
+    "lead": "JustThinkFinance, şirketlerin finansal görünürlüğünü artırmak ve sürdürülebilir büyüme kararlarını sağlam verilere dayandırmak amacıyla kurulmuş bağımsız bir finans ve yönetim danışmanlığı platformudur.",
+    "body": "Geleneksel muhasebe kayıtlarının ötesine geçerek; yönetim kurulları ve şirket ortakları için anlaşılır bütçe modelleri, nakit akışı projeksiyonları ve kârlılık analizleri üretiyoruz.",
+    "highlights": [
+      {
+        "title": "Veri Odaklı Analiz",
+        "desc": "Mizan ve nakit akışı verilerini dinamik yönetim raporlarına dönüştürüyoruz."
+      },
+      {
+        "title": "Şeffaf Bütçeleme",
+        "desc": "Hedef-gerçekleşen sapma analizleriyle maliyet kontrolünü güçlendiriyoruz."
+      },
+      {
+        "title": "Ölçeklenebilir Yapı",
+        "desc": "KOBİ'lerden büyüyen teknoloji girişimlerine kadar her ölçeğe uyumlu finansal kurgu sunuyoruz."
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Bütçe Planlama ve Nakit Akışı Yönetimi",
+      "description": "12 aylık dinamik nakit akışı projeksiyonları, işletme sermayesi optimizasyonu ve senaryo analizleri.",
+      "tag": "Finansal Planlama"
+    },
+    {
+      "title": "Yönetim Raporlaması ve KPI Takibi",
+      "description": "Şirket yönetimine özel aylık finansal performans karneleri, kârlılık ve maliyet merkezi analizleri.",
+      "tag": "Raporlama"
+    },
+    {
+      "title": "Finansal Süreç ve İç Kontrol Danışmanlığı",
+      "description": "Finans departmanı iş akışlarının yapılandırılması, raporlama standartlarının oluşturulması ve risk yönetimi.",
+      "tag": "Yönetim Danışmanlığı"
+    }
+  ],
+  "team": [
+    {
+      "name": "Yavuz Selim Çimen",
+      "role": "Kurucu & Finansal Danışman",
+      "specialty": "Finansal Raporlama, Bütçeleme & Veri Analitiği",
+      "bio": "Kurumsal finansal planlama, yönetim raporlaması ve veri odaklı finansal analiz sistemleri üzerine uzmanlaşmıştır."
+    }
+  ],
+  "contact": {
+    "email": "info@justthinkfinance.com",
+    "phone": "+90 (212) 000 00 00",
+    "address": "İstanbul, Türkiye"
+  }
+}
