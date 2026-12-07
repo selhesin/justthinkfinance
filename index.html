@@ -966,29 +966,43 @@
 
     function applyCmsContent(cms) {
       if (!cms || typeof cms !== 'object') return;
-      if (cms.title) {
-        document.title = `${cms.title} | Yönetim Danışmanlığı, Finansal Analiz & Fractional CFO`;
+
+      const badgeVal = cms.badge || cms.ust_rozet || cms.hero_badge;
+      if (badgeVal) {
+        const badgeEl = document.querySelector('[data-i18n="heroBadge"]');
+        if (badgeEl) badgeEl.textContent = badgeVal;
+      }
+
+      const titleVal = cms.title || cms.ana_baslik || cms.hero_title;
+      if (titleVal) {
+        document.title = `${titleVal} | Yönetim Danışmanlığı, Finansal Analiz & Fractional CFO`;
         const heroTitleEl = document.getElementById('heroMainTitle');
-        if (heroTitleEl) heroTitleEl.textContent = cms.title;
+        if (heroTitleEl) heroTitleEl.textContent = titleVal;
       }
-      if (cms.subtitle) {
+
+      const subVal = cms.subtitle || cms.alt_aciklama || cms.hero_desc;
+      if (subVal) {
         const heroDescEl = document.getElementById('heroMainDesc');
-        if (heroDescEl) heroDescEl.textContent = cms.subtitle;
+        if (heroDescEl) heroDescEl.textContent = subVal;
       }
-      if (cms.about || cms.about_text) {
+
+      const aboutVal = cms.about || cms.about_text || cms.hakkinda_metni || cms.hakkimizda_metni;
+      if (aboutVal) {
         const aboutEl = document.getElementById('aboutCmsText');
-        if (aboutEl) aboutEl.textContent = cms.about || cms.about_text;
+        if (aboutEl) aboutEl.textContent = aboutVal;
       }
-      if (Array.isArray(cms.team) && cms.team.length > 0) {
+
+      const rawTeam = cms.team || cms.team_members || cms.members || cms.ekip || cms.ekip_uyeleri;
+      if (Array.isArray(rawTeam) && rawTeam.length > 0) {
         const accents = ['emerald', 'amber', 'sky', 'purple', 'teal'];
-        teamMembers = cms.team.slice(0, 5).map((item, i) => ({
-          name: item.name || `Üye ${i + 1}`,
-          roleTr: item.role || 'Danışman',
-          roleEn: item.role || 'Advisor',
-          tagTr: item.tag || 'Finans & Analitik',
-          tagEn: item.tag || 'Finance & Analytics',
-          bioTr: item.bio || '',
-          bioEn: item.bio || '',
+        teamMembers = rawTeam.slice(0, 5).map((item, i) => ({
+          name: item.name || item.ad || item.ad_soyad || item.title || `Üye ${i + 1}`,
+          roleTr: item.role || item.roleTr || item.unvan || item.gorev || 'Danışman',
+          roleEn: item.roleEn || item.role || item.unvan || 'Advisor',
+          tagTr: item.tag || item.tagTr || item.etiket || item.uzmanlik || 'Finans & Analitik',
+          tagEn: item.tagEn || item.tag || item.etiket || 'Finance & Analytics',
+          bioTr: item.bio || item.bioTr || item.aciklama || item.description || '',
+          bioEn: item.bioEn || item.bio || item.aciklama || item.description || '',
           accent: accents[i % accents.length]
         }));
         renderTeam();
