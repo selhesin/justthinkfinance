@@ -259,7 +259,7 @@
       </div>
 
       <!-- Team Grid -->
-      <div id="teamGrid" class="grid md:grid-cols-2 lg:grid-cols-6 gap-6"></div>
+      <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
     </div>
   </section>
 
@@ -662,16 +662,6 @@
       teal: { badge: "bg-teal-500/15 text-teal-400 border-teal-500/30", avatar: "from-teal-500 to-emerald-800" }
     };
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, function(m) {
-        if (m === '&') return '&';
-        if (m === '<') return '<';
-        if (m === '>') return '>';
-        if (m === '"') return '"';
-        return ''';
-      });
-    }
-
     function getInitials(name) {
       const parts = String(name || 'JT').trim().split(/\s+/);
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
@@ -681,27 +671,69 @@
     function renderTeam() {
       const grid = document.getElementById('teamGrid');
       if (!grid) return;
+
+      const list = Array.isArray(teamMembers) && teamMembers.length > 0
+        ? teamMembers
+        : defaultTeamMembers;
+
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6';
       grid.innerHTML = '';
 
-      const count = teamMembers.length;
-
-      teamMembers.forEach((member, idx) => {
+      list.forEach((member) => {
         const style = accentStyles[member.accent] || accentStyles.emerald;
-        const role = currentLang === 'tr' ? member.roleTr : (member.roleEn || member.roleTr);
-        const tag = currentLang === 'tr' ? member.tagTr : (member.tagEn || member.tagTr);
-        const bio = currentLang === 'tr' ? member.bioTr : (member.bioEn || member.bioTr);
+        const role = currentLang === 'tr'
+          ? (member.roleTr || member.role || 'Danışman')
+          : (member.roleEn || member.roleTr || member.role || 'Advisor');
+        const tag = currentLang === 'tr'
+          ? (member.tagTr || member.tag || role)
+          : (member.tagEn || member.tagTr || member.tag || role);
+        const bio = currentLang === 'tr'
+          ? (member.bioTr || member.bio || '')
+          : (member.bioEn || member.bioTr || member.bio || '');
         const contactLabel = currentLang === 'tr' ? 'Görüşme Talep Et' : 'Book Advisor';
 
-        let spanClass = 'lg:col-span-2';
-        if (count === 4 && idx === 3) {
-          spanClass = 'lg:col-span-2 lg:col-start-3';
-        } else if (count >= 5) {
-          if (idx === 3) spanClass = 'lg:col-span-2 lg:col-start-2';
-          if (idx === 4) spanClass = 'lg:col-span-2 lg:col-start-4';
-        }
-
         const card = document.createElement('div');
-        card.className = `glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between ${spanClass}`;
+        card.className = 'glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between';
+
+        const topWrap = document.createElement('div');
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between gap-3 mb-4';
+
+        const avatar = document.createElement('div');
+        avatar.className = `w-12 h-12 rounded-xl bg-gradient-to-br ${style.avatar} flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0`;
+        avatar.textContent = getInitials(member.name);
+
+        const badge = document.createElement('span');
+        badge.className = `px-2.5 py-1 rounded-full border text-[11px] font-semibold ${style.badge}`;
+        badge.textContent = tag;
+
+        headerRow.appendChild(avatar);
+        headerRow.appendChild(badge);
+
+        const nameEl = document.createElement('h4');
+        nameEl.className = 'font-display font-bold text-lg text-white';
+        nameEl.textContent = member.name || 'Üye';
+
+        const roleEl = document.createElement('div');
+        roleEl.className = 'text-xs font-semibold text-emerald-400 mt-0.5';
+        roleEl.textContent = role;
+
+        const bioEl = document.createElement('p');
+        bioEl.className = 'text-xs text-slate-300 mt-3 leading-relaxed';
+        bioEl.textContent = bio;
+
+        topWrap.appendChild(headerRow);
+        topWrap.appendChild(nameEl);
+        topWrap.appendChild(roleEl);
+        topWrap.appendChild(bioEl);
+
+        const footerRow = document.createElement('div');
+        footerRow.className = 'mt-5 pt-4 border-t border-white/10 flex items-center justify-between';
+
+        const brandSpan = document.createElement('span');
+        brandSpan.className = 'text-[11px] text-slate-400';
+        brandSpan.textContent = 'JustThinkFinance';
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -709,25 +741,11 @@
         btn.textContent = `${contactLabel} →`;
         btn.onclick = () => openConsultWithMember(member.name);
 
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${style.avatar} flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg">
-                ${escapeHtml(getInitials(member.name))}
-              </div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold ${style.badge}">
-                ${escapeHtml(tag)}
-              </span>
-            </div>
-            <h4 class="font-display font-bold text-lg text-white">${escapeHtml(member.name)}</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5">${escapeHtml(role)}</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed">${escapeHtml(bio)}</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between footer-row">
-            <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-          </div>
-        `;
-        card.querySelector('.footer-row').appendChild(btn);
+        footerRow.appendChild(brandSpan);
+        footerRow.appendChild(btn);
+
+        card.appendChild(topWrap);
+        card.appendChild(footerRow);
         grid.appendChild(card);
       });
     }
