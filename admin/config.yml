@@ -9,28 +9,13 @@ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
-  - name: "site_ayar"
-    label: "Site Yönetimi"
+  - name: "site_icerik"
+    label: "Site İçerikleri"
     files:
-      - name: "ana_icerik"
-        label: "Ana Sayfa ve Ekip Bilgileri"
+      - name: "ana_sayfa"
+        label: "Ana Sayfa Bilgileri"
         file: "data/content.json"
         fields:
-          - { label: "Üst Rozet / Etiket", name: "badge", widget: "string", required: false }
           - { label: "Ana Başlık", name: "title", widget: "string" }
           - { label: "Alt Açıklama", name: "subtitle", widget: "text" }
-          - { label: "Hakkımızda Başlığı", name: "about_title", widget: "string", required: false }
-          - { label: "Hakkımızda Metni", name: "about_text", widget: "markdown" }
-          - label: "Hizmetler / Çözümler"
-            name: "services"
-            widget: "list"
-            fields:
-              - { label: "Hizmet Adı", name: "name", widget: "string" }
-              - { label: "Açıklama", name: "description", widget: "text" }
-          - label: "Ekip Üyeleri"
-            name: "team"
-            widget: "list"
-            fields:
-              - { label: "Ad Soyad", name: "name", widget: "string" }
-              - { label: "Ünvan / Görev", name: "role", widget: "string" }
-              - { label: "Uzmanlık Özeti", name: "bio", widget: "text" }
+          - { label: "Hakkımızda", name: "about", widget: "markdown" }
