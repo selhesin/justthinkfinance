@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JustThinkFinance | Yönetim Danışmanlığı, Finansal Analiz & Fractional CFO</title>
-  <meta name="description" content="JustThinkFinance — İşletmeler için kurumsal finansal raporlama, bütçe planlama, nakit akışı yönetimi ve Fractional CFO danışmanlığı." />
+  <title>JustThinkFinance | Management Consulting, Financial Analysis & Fractional CFO</title>
+  <meta name="description" content="JustThinkFinance — Corporate financial reporting, budget planning, cash flow management, and Fractional CFO advisory for businesses." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,24 +73,24 @@
         </div>
         <div>
           <span id="brandLogoText" class="font-display font-extrabold text-xl tracking-tight text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
-          <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400" data-i18n="brandTag">Stratejik Finans Danışmanlığı</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400" data-i18n="brandTag">Strategic Finance Advisory</span>
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-emerald-400 transition" data-i18n="navAbout">Hakkımızda</a>
-        <a href="#services" class="hover:text-emerald-400 transition" data-i18n="navServices">Hizmetlerimiz</a>
-        <a href="#simulator" class="hover:text-emerald-400 transition" data-i18n="navSimulator">Nakit Akışı Simülatörü</a>
-        <a href="#methodology" class="hover:text-emerald-400 transition" data-i18n="navMethod">Metodoloji</a>
-        <a href="#compliance" class="hover:text-emerald-400 transition" data-i18n="navScope">Hizmet Kapsamı</a>
+        <a href="#about" class="hover:text-emerald-400 transition" data-i18n="navAbout">About Us</a>
+        <a href="#services" class="hover:text-emerald-400 transition" data-i18n="navServices">Services</a>
+        <a href="#simulator" class="hover:text-emerald-400 transition" data-i18n="navSimulator">Cash Runway Simulator</a>
+        <a href="#methodology" class="hover:text-emerald-400 transition" data-i18n="navMethod">Methodology</a>
+        <a href="#compliance" class="hover:text-emerald-400 transition" data-i18n="navScope">Service Scope</a>
       </nav>
 
       <div class="flex items-center gap-3">
         <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-emerald-400 transition">
-          EN
+          TR
         </button>
         <button onclick="openConsultModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="navCta">
-          Ön Görüşme Planla
+          Book Discovery Call
         </button>
         <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -102,13 +102,13 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-3">
-      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navAbout">Hakkımızda</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navServices">Hizmetlerimiz</a>
-      <a href="#simulator" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navSimulator">Nakit Akışı Simülatörü</a>
-      <a href="#methodology" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navMethod">Metodoloji</a>
-      <a href="#compliance" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navScope">Hizmet Kapsamı</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navAbout">About Us</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navServices">Services</a>
+      <a href="#simulator" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navSimulator">Cash Runway Simulator</a>
+      <a href="#methodology" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navMethod">Methodology</a>
+      <a href="#compliance" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navScope">Service Scope</a>
       <button onclick="toggleMobileMenu(); openConsultModal();" class="w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-semibold text-sm" data-i18n="navCta">
-        Ön Görüşme Planla
+        Book Discovery Call
       </button>
     </div>
   </header>
@@ -121,20 +121,20 @@
         <div class="lg:col-span-7 space-y-7">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="heroBadge">FinTech & RegTech Çözümleri</span>
+            <span data-i18n="heroBadge">FinTech & RegTech Solutions</span>
           </div>
           <h1 id="heroMainTitle" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white" data-i18n="heroTitle">
             Just Think Finance
           </h1>
           <p id="heroMainDesc" class="text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
-            e-Defter Analizi, VUK/TMS Uyumlu Denetim, Benford Anomali Tespiti ve Monte Carlo Finansal Risk Modelleme
+            e-Ledger Analytics, VUK/TMS-Compliant Audit, Benford Anomaly Detection & Monte Carlo Financial Risk Modeling
           </p>
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <button onclick="openConsultModal()" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25" data-i18n="heroPrimaryCta">
-              Ücretsiz Keşif Toplantısı Al
+              Schedule Free Discovery Call
             </button>
             <a href="#simulator" class="px-6 py-3.5 rounded-xl glass-card hover:border-white/25 text-white font-semibold text-sm transition flex items-center gap-2" data-i18n="heroSecondaryCta">
-              <span>Nakit Ömrünü Hesapla</span>
+              <span>Simulate Cash Runway</span>
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -142,16 +142,16 @@
           </div>
           <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg">
             <div>
-              <div class="font-display font-bold text-2xl text-white">%100</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">Karar Odaklı Raporlama</div>
+              <div class="font-display font-bold text-2xl text-white">100%</div>
+              <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">Decision-Grade Reporting</div>
             </div>
             <div>
-              <div class="font-display font-bold text-2xl text-emerald-400">12 Ay</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Dinamik Nakit Projeksiyonu</div>
+              <div class="font-display font-bold text-2xl text-emerald-400" data-i18n="stat2Num">12 Mo</div>
+              <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Rolling Cash Projections</div>
             </div>
             <div>
               <div class="font-display font-bold text-2xl text-amber-400">360°</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Kârlılık & Maliyet Kontrolü</div>
+              <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Margin & Cost Governance</div>
             </div>
           </div>
         </div>
@@ -161,37 +161,37 @@
           <div class="glass-card rounded-2xl p-6 shadow-2xl border border-white/15 relative">
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
               <div>
-                <div class="text-xs uppercase tracking-wider text-slate-400" data-i18n="cardHeader">Yönetici Finans Kokpiti</div>
-                <div class="font-display font-bold text-base text-white mt-0.5" data-i18n="cardSubHeader">Q4 Finansal Performans Özeti</div>
+                <div class="text-xs uppercase tracking-wider text-slate-400" data-i18n="cardHeader">Executive Finance Cockpit</div>
+                <div class="font-display font-bold text-base text-white mt-0.5" data-i18n="cardSubHeader">Q4 Financial Performance Summary</div>
               </div>
               <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-semibold">+18.4% EBITDA</span>
             </div>
 
             <div class="grid grid-cols-2 gap-4 my-5">
               <div class="bg-navy-950/70 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="kpi1Label">Net Nakit Akışı</div>
+                <div class="text-xs text-slate-400" data-i18n="kpi1Label">Net Operating Cash Flow</div>
                 <div class="font-display font-bold text-xl text-white mt-1">₺1.420.000</div>
-                <div class="text-[11px] text-emerald-400 mt-1" data-i18n="kpi1Sub">▲ Bütçe üstü +%11.2</div>
+                <div class="text-[11px] text-emerald-400 mt-1" data-i18n="kpi1Sub">▲ Above budget +11.2%</div>
               </div>
               <div class="bg-navy-950/70 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="kpi2Label">Nakit Ömrü (Runway)</div>
-                <div class="font-display font-bold text-xl text-amber-400 mt-1" data-i18n="kpi2Val">14.5 Ay</div>
-                <div class="text-[11px] text-slate-400 mt-1" data-i18n="kpi2Sub">Güvenli likidite bandı</div>
+                <div class="text-xs text-slate-400" data-i18n="kpi2Label">Cash Runway</div>
+                <div class="font-display font-bold text-xl text-amber-400 mt-1" data-i18n="kpi2Val">14.5 Months</div>
+                <div class="text-[11px] text-slate-400 mt-1" data-i18n="kpi2Sub">Healthy liquidity buffer</div>
               </div>
             </div>
 
             <div class="space-y-3 bg-navy-950/60 rounded-xl p-4 border border-white/5">
               <div class="flex justify-between text-xs">
-                <span class="text-slate-300" data-i18n="bar1">Brüt Kâr Marjı Hedefi</span>
-                <span class="font-semibold text-emerald-400">%42.8 / %40.0</span>
+                <span class="text-slate-300" data-i18n="bar1">Gross Margin Target</span>
+                <span class="font-semibold text-emerald-400">42.8% / 40.0%</span>
               </div>
               <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 86%"></div>
               </div>
 
               <div class="flex justify-between text-xs pt-2">
-                <span class="text-slate-300" data-i18n="bar2">İşletme Sermayesi Verimliliği</span>
-                <span class="font-semibold text-amber-400">%78.0</span>
+                <span class="text-slate-300" data-i18n="bar2">Working Capital Efficiency</span>
+                <span class="font-semibold text-amber-400">78.0%</span>
               </div>
               <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" style="width: 78%"></div>
@@ -199,8 +199,8 @@
             </div>
 
             <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-              <span data-i18n="cardFooter">JustThinkFinance BI & Bütçe Modeli</span>
-              <span class="text-emerald-400 font-medium" data-i18n="cardLive">● Canlı Senaryo</span>
+              <span data-i18n="cardFooter">JustThinkFinance BI & Budget Engine</span>
+              <span class="text-emerald-400 font-medium" data-i18n="cardLive">● Live Scenario</span>
             </div>
           </div>
         </div>
@@ -213,38 +213,38 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 items-start mb-16">
         <div class="lg:col-span-6 space-y-5">
-          <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="aboutEyebrow">Hakkımızda</div>
+          <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="aboutEyebrow">About Us</div>
           <h2 id="aboutMainTitle" class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight" data-i18n="aboutTitle">
-            Hakkımızda
+            About Us
           </h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutLead">
-            JustThinkFinance; karmaşık tablolar, gereksiz bürokrasi ve geriye dönük yığınlar yerine yöneticilere doğrudan aksiyon aldıran "yalın ve odaklı finans" (Lean Finance) anlayışıyla kuruldu.
+            JustThinkFinance was founded on a "Lean Finance" philosophy—eliminating bloated spreadsheets and backward-looking bureaucracy in favor of crystal-clear, actionable intelligence.
           </p>
           <p id="aboutCmsText" class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutBody">
-            Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.
+            We combine financial audit, tax legislation, software architecture, and stochastic mathematics to build autonomous audit and decision-support systems for enterprises.
           </p>
         </div>
 
         <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
           <div class="glass-card rounded-2xl p-5">
             <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-display font-bold text-sm mb-3">01</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val1Title">Radikal Netlik</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val1Desc">Yüzlerce sayfalık karmaşık raporlar yerine tek bakışta karar aldıran yönetici özetleri sunarız.</p>
+            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val1Title">Radical Clarity</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val1Desc">We replace hundred-page static reports with executive summaries designed for immediate action.</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
             <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-display font-bold text-sm mb-3">02</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val2Title">Fractional Çeviklik</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val2Desc">İşletmenizin ölçeğine göre esneyen, sabit maliyet yükü yaratmayan üst düzey finans liderliği sağlarız.</p>
+            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val2Title">Fractional Agility</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val2Desc">Senior financial leadership that scales dynamically with your business without fixed executive overhead.</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
             <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-display font-bold text-sm mb-3">03</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val3Title">Kurumsal Gizlilik</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val3Desc">Tüm finansal verileriniz ve ticari sırlarınız sıkı NDA ve veri güvenliği protokolleriyle korunur.</p>
+            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val3Title">Strict Confidentiality</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val3Desc">All financial datasets and commercial metrics are governed by strict NDA and data-security standards.</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
             <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center font-display font-bold text-sm mb-3">04</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val4Title">Ölçülebilir Etki</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val4Desc">Her danışmanlık projesini nakit akışı iyileşmesi ve marj artışı gibi somut KPI hedeflerine bağlarız.</p>
+            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val4Title">Measurable Impact</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val4Desc">Every advisory mandate is anchored to concrete KPIs including cash conversion and margin expansion.</p>
           </div>
         </div>
       </div>
@@ -252,27 +252,27 @@
       <!-- Team Header -->
       <div class="pb-8 border-b border-white/10 mb-10">
         <div>
-          <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Yönetim & Danışmanlık Kadromuz</div>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5" data-i18n="teamTitle">Çekirdek Uzman Ekibimiz</h3>
-          <p class="text-slate-400 text-sm mt-1" data-i18n="teamSub">Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik modellemeyi tek çatı altında birleştiren ekibimiz.</p>
+          <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Leadership & Advisory Team</div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5" data-i18n="teamTitle">Our Core Advisory Team</h3>
+          <p class="text-slate-400 text-sm mt-1" data-i18n="teamSub">A multidisciplinary team uniting financial audit, tax legislation, software architecture, and stochastic modeling.</p>
         </div>
       </div>
 
-      <!-- Team Grid (Bilingual TR/EN) -->
+      <!-- Team Grid -->
       <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">YÇ</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border-emerald-500/30" data-i18n="m1Tag">Vergi, VUK/TMS & Denetim</span>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border-emerald-500/30" data-i18n="m1Tag">Tax, VUK/TMS & Audit</span>
             </div>
             <h4 class="font-display font-bold text-lg text-white">Yavuz Selim Çimen</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m1Role">Kurucu Ortak & Finansal Denetim</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m1Bio">Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi.</p>
+            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m1Role">Co-Founder & Financial Audit</div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m1Bio">Tax legislation, VUK/TMS, VAT refund and full certification audit workflows, and product strategy.</p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
             <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Yavuz Selim Çimen')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Görüşme Talep Et →</button>
+            <button type="button" onclick="openConsultWithMember('Yavuz Selim Çimen')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
           </div>
         </div>
 
@@ -280,15 +280,15 @@
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">YE</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-amber-500/15 text-amber-400 border-amber-500/30" data-i18n="m2Tag">Muhasebe & Finans</span>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-amber-500/15 text-amber-400 border-amber-500/30" data-i18n="m2Tag">Accounting & Finance</span>
             </div>
             <h4 class="font-display font-bold text-lg text-white">Yunus Emre</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m2Role">Kurucu Ortak & Muhasebe / Finans</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m2Bio">Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları.</p>
+            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m2Role">Co-Founder & Accounting / Finance</div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m2Bio">Financial reporting, corporate accounting processes, and field operations.</p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
             <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Yunus Emre')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Görüşme Talep Et →</button>
+            <button type="button" onclick="openConsultWithMember('Yunus Emre')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
           </div>
         </div>
 
@@ -296,15 +296,15 @@
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">FT</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-sky-500/15 text-sky-400 border-sky-500/30" data-i18n="m3Tag">Yazılım Mimarisi</span>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-sky-500/15 text-sky-400 border-sky-500/30" data-i18n="m3Tag">Software Architecture</span>
             </div>
             <h4 class="font-display font-bold text-lg text-white">Fatih Tenikeci</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m3Role">Kurucu Ortak & Baş Yazılım Mimarı</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m3Bio">Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.</p>
+            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m3Role">Co-Founder & Principal Software Architect</div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m3Bio">System architecture, data pipelines, cloud infrastructure, and software development.</p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
             <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Fatih Tenikeci')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Görüşme Talep Et →</button>
+            <button type="button" onclick="openConsultWithMember('Fatih Tenikeci')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
           </div>
         </div>
 
@@ -312,15 +312,15 @@
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">MO</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-purple-500/15 text-purple-400 border-purple-500/30" data-i18n="m4Tag">Matematiksel Modelleme</span>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-purple-500/15 text-purple-400 border-purple-500/30" data-i18n="m4Tag">Mathematical Modeling</span>
             </div>
             <h4 class="font-display font-bold text-lg text-white">Murat Oymak</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m4Role">Danışman / Matematiksel Modelleme</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m4Bio">İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları.</p>
+            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m4Role">Advisor / Mathematical Modeling</div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m4Bio">Research Assistant in Mathematics Engineering at ITU — Benford analytics, stochastic processes, and Monte Carlo simulations.</p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
             <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Murat Oymak')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Görüşme Talep Et →</button>
+            <button type="button" onclick="openConsultWithMember('Murat Oymak')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
           </div>
         </div>
       </div>
@@ -331,9 +331,9 @@
   <section id="services" class="py-20 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-14">
-        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="servicesEyebrow">Uzmanlık Alanlarımız</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="servicesTitle">Şirketiniz İçin Ölçülebilir Finansal Çözümler</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="servicesSub">Günlük muhasebe operasyonlarının ötesine geçerek yönetim kuruluna doğrudan stratejik içgörü sağlayan modüler danışmanlık yapısı.</p>
+        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="servicesEyebrow">Core Practice Areas</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="servicesTitle">Measurable Financial Solutions for Your Business</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="servicesSub">Modular advisory designed to go beyond routine bookkeeping and equip leadership boards with actionable strategic foresight.</p>
       </div>
 
       <div id="servicesGrid" class="grid md:grid-cols-2 gap-6">
@@ -343,14 +343,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv1Title">Denetim Motoru</h3>
+          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv1Title">Audit Engine</h3>
           <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv1Desc">
-            Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi.
+            Automated trial balance, VAT cross-checking, and regulatory compliance analysis across journal and general ledger entries.
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv1Li1">• Aylık Yönetim Raporlama Paketi (MIS)</li>
-            <li data-i18n="srv1Li2">• Müşteri, Kanal ve SKU Bazlı Marj Analizi</li>
-            <li data-i18n="srv1Li3">• Otomatik KPI Takip Ekranları</li>
+            <li data-i18n="srv1Li1">• Monthly Management Information Pack (MIS)</li>
+            <li data-i18n="srv1Li2">• Customer, Channel & Product Margin Breakdown</li>
+            <li data-i18n="srv1Li3">• Automated Executive KPI Scorecards</li>
           </ul>
         </div>
 
@@ -360,14 +360,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv2Title">Benford Yasası & Anomali Tespiti</h3>
+          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv2Title">Benford's Law & Anomaly Detection</h3>
           <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv2Desc">
-            Muhasebe kayıtlarında istatistiksel sapmaları ve olası hile/hata risklerini erken tespit eden analitik altyapı.
+            Analytical infrastructure detecting statistical deviations and potential fraud or error risks early in accounting records.
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv2Li1">• Bütçe – Fiili Sapma (Variance) Analizleri</li>
-            <li data-i18n="srv2Li2">• İyimser / Baz / Kötümser Senaryo Modellemesi</li>
-            <li data-i18n="srv2Li3">• Alacak, Stok ve Borç Vade Optimizasyonu</li>
+            <li data-i18n="srv2Li1">• Budget vs. Actual Variance Analysis</li>
+            <li data-i18n="srv2Li2">• Bull / Base / Bear Scenario Modeling</li>
+            <li data-i18n="srv2Li3">• Working Capital & Cash Conversion Optimization</li>
           </ul>
         </div>
 
@@ -377,14 +377,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv3Title">Monte Carlo Nakit Akış & Kredi Riski</h3>
+          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv3Title">Monte Carlo Cash Flow & Credit Risk</h3>
           <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv3Desc">
-            Olasılıksal senaryo simülasyonları ile nakit sıkışıklığı ve kredi temerrüt olasılığı (PD) modellemesi.
+            Probabilistic scenario simulations modeling liquidity stress and probability of default (PD).
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv3Li1">• Banka & Finans Kuruluşları Sunum Dosyaları</li>
-            <li data-i18n="srv3Li2">• Yatırım Geri Dönüş (ROI / IRR) Değerlendirmeleri</li>
-            <li data-i18n="srv3Li3">• Büyüme ve Yeni Pazar Fizibilite Modelleri</li>
+            <li data-i18n="srv3Li1">• Bank & Investor Readiness Presentations</li>
+            <li data-i18n="srv3Li2">• Capital Expenditure ROI / IRR Modeling</li>
+            <li data-i18n="srv3Li3">• Expansion & New Market Feasibility Studies</li>
           </ul>
         </div>
 
@@ -394,14 +394,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv4Title">İç Kontrol & Finansal Süreç Otomasyonu</h3>
+          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv4Title">Internal Controls & Process Automation</h3>
           <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv4Desc">
-            Manuel tablo hatalarını ortadan kaldıran satın alma onay matrisleri, stok/maliyet mutabakat kurguları ve veri otomasyon iş akışları tasarlıyoruz.
+            We eliminate manual spreadsheet errors by designing procurement approval matrices, cost reconciliation workflows, and automated data pipelines.
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv4Li1">• Masraf & Satın Alma Onay Prosedürleri</li>
-            <li data-i18n="srv4Li2">• Otomatik Veri Doğrulama & Mutabakat Şablonları</li>
-            <li data-i18n="srv4Li3">• Operasyonel Risk ve Kayıp-Kaçak Kontrolleri</li>
+            <li data-i18n="srv4Li1">• Expense & Procurement Authorization Matrices</li>
+            <li data-i18n="srv4Li2">• Automated Reconciliation & Validation Templates</li>
+            <li data-i18n="srv4Li3">• Operational Leakage & Risk Controls</li>
           </ul>
         </div>
       </div>
@@ -412,16 +412,16 @@
   <section id="simulator" class="py-20 bg-navy-900/55 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="simEyebrow">İnteraktif Finans Aracı</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="simTitle">Nakit Ömrü (Runway) & Başabaş Simülatörü</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="simSub">İşletmenizin aylık gelir, sabit gider ve nakit rezervi parametrelerini kaydırarak net kâr marjınızı, başabaş noktanızı ve nakit dayanıklılığınızı anında test edin.</p>
+        <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="simEyebrow">Interactive Finance Tool</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="simTitle">Cash Runway & Break-Even Simulator</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="simSub">Adjust your monthly revenue, fixed overhead, and cash reserve sliders to instantly evaluate operating margin, break-even revenue, and liquidity runway.</p>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-stretch">
         <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
           <div>
             <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblRev">Aylık Ortalama Ciro (₺)</span>
+              <span class="text-slate-200" data-i18n="lblRev">Average Monthly Revenue (₺)</span>
               <span id="valRev" class="font-display font-bold text-emerald-400">₺850.000</span>
             </div>
             <input id="inRev" type="range" min="100000" max="5000000" step="50000" value="850000" oninput="updateSimulator()" class="w-full cursor-pointer" />
@@ -429,7 +429,7 @@
 
           <div>
             <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblFixed">Aylık Sabit Giderler (Personel, Kira, Genel)</span>
+              <span class="text-slate-200" data-i18n="lblFixed">Monthly Fixed Overhead (Payroll, Rent, G&A)</span>
               <span id="valFixed" class="font-display font-bold text-white">₺320.000</span>
             </div>
             <input id="inFixed" type="range" min="50000" max="3000000" step="25000" value="320000" oninput="updateSimulator()" class="w-full cursor-pointer" />
@@ -437,57 +437,57 @@
 
           <div>
             <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblVar">Değişken Maliyet Oranı (SMMM / Lojistik %)</span>
-              <span id="valVar" class="font-display font-bold text-amber-400">%48</span>
+              <span class="text-slate-200" data-i18n="lblVar">Variable Cost Ratio (COGS / Logistics %)</span>
+              <span id="valVar" class="font-display font-bold text-amber-400">48%</span>
             </div>
             <input id="inVar" type="range" min="10" max="85" step="1" value="48" oninput="updateSimulator()" class="w-full cursor-pointer" />
           </div>
 
           <div>
             <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblCash">Mevcut Serbest Nakit Rezervi (₺)</span>
+              <span class="text-slate-200" data-i18n="lblCash">Available Cash Reserves (₺)</span>
               <span id="valCash" class="font-display font-bold text-sky-400">₺1.100.000</span>
             </div>
             <input id="inCash" type="range" min="0" max="10000000" step="100000" value="1100000" oninput="updateSimulator()" class="w-full cursor-pointer" />
           </div>
 
           <div class="pt-2 flex flex-wrap gap-2">
-            <button onclick="applyPreset('growth')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset1">Hızlı Büyüyen KOBİ</button>
-            <button onclick="applyPreset('tight')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset2">Sıkı Nakit Senaryosu</button>
-            <button onclick="applyPreset('saas')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset3">Yüksek Marjlı Hizmet/SaaS</button>
+            <button onclick="applyPreset('growth')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset1">Scaling SME</button>
+            <button onclick="applyPreset('tight')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset2">Tight Liquidity Case</button>
+            <button onclick="applyPreset('saas')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset3">High-Margin Service/SaaS</button>
           </div>
         </div>
 
         <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-emerald-500/20">
           <div>
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <span class="text-xs uppercase tracking-wider text-slate-400" data-i18n="simOutHeader">Anlık CFO Değerlendirmesi</span>
-              <span id="healthBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400">Pozitif Nakit Üretimi</span>
+              <span class="text-xs uppercase tracking-wider text-slate-400" data-i18n="simOutHeader">Live CFO Assessment</span>
+              <span id="healthBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400">Cash Flow Positive</span>
             </div>
 
             <div class="grid grid-cols-2 gap-4 my-6">
               <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outNetLabel">Aylık Net Operasyonel Nakit</div>
+                <div class="text-xs text-slate-400" data-i18n="outNetLabel">Monthly Net Operating Cash</div>
                 <div id="outNetCash" class="font-display font-extrabold text-2xl text-emerald-400 mt-1">+₺122.000</div>
               </div>
               <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outMarginLabel">Operasyonel Kâr Marjı</div>
-                <div id="outMargin" class="font-display font-extrabold text-2xl text-white mt-1">%14.4</div>
+                <div class="text-xs text-slate-400" data-i18n="outMarginLabel">Operating Profit Margin</div>
+                <div id="outMargin" class="font-display font-extrabold text-2xl text-white mt-1">14.4%</div>
               </div>
               <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outBeLabel">Başabaş Ciro Noktası</div>
+                <div class="text-xs text-slate-400" data-i18n="outBeLabel">Break-Even Monthly Revenue</div>
                 <div id="outBreakEven" class="font-display font-extrabold text-xl text-amber-400 mt-1">₺615.385</div>
               </div>
               <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outRunwayLabel">Nakit Ömrü (Runway)</div>
-                <div id="outRunway" class="font-display font-extrabold text-xl text-sky-400 mt-1">Sürdürülebilir (∞)</div>
+                <div class="text-xs text-slate-400" data-i18n="outRunwayLabel">Estimated Cash Runway</div>
+                <div id="outRunway" class="font-display font-extrabold text-xl text-sky-400 mt-1">Self-Sustaining (∞)</div>
               </div>
             </div>
 
             <div class="space-y-2 mb-6">
               <div class="flex justify-between text-xs text-slate-400">
-                <span data-i18n="distTitle">Ciro Dağılım Yapısı</span>
-                <span id="distSummary">Değişken %48 | Sabit %37.6 | Kâr %14.4</span>
+                <span data-i18n="distTitle">Revenue Allocation Structure</span>
+                <span id="distSummary">Variable 48% | Fixed 37.6% | Profit 14.4%</span>
               </div>
               <div class="w-full h-3.5 bg-navy-950 rounded-full overflow-hidden flex">
                 <div id="barVarSeg" class="bg-amber-500 h-full transition-all duration-300" style="width: 48%"></div>
@@ -497,17 +497,17 @@
             </div>
 
             <div class="bg-navy-950/80 border border-white/10 rounded-xl p-4">
-              <div class="text-xs font-semibold text-emerald-400 mb-1" data-i18n="cfoNoteTitle">Stratejik Öneri:</div>
+              <div class="text-xs font-semibold text-emerald-400 mb-1" data-i18n="cfoNoteTitle">Strategic Recommendation:</div>
               <p id="cfoRecommendation" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                İşletmeniz başabaş noktasının %38 üzerinde çalışıyor. Fazla nakdin işletme sermayesi ve yüksek getirili büyüme kanallarına tahsisi için 12 aylık sermaye bütçesi oluşturulmalıdır.
+                Your business operates 38% above break-even. We recommend establishing a 12-month capital allocation budget to deploy excess cash into high-ROI growth channels.
               </p>
             </div>
           </div>
 
           <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-slate-400" data-i18n="simDisclaimer">*Bilgilendirme amaçlı ön modellemedir.</span>
+            <span class="text-xs text-slate-400" data-i18n="simDisclaimer">*Illustrative preliminary financial model.</span>
             <button onclick="openConsultWithSim()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 text-xs font-bold transition" data-i18n="simCta">
-              Bu Senaryoyu Uzmanla Değerlendir →
+              Review This Scenario With an Advisor →
             </button>
           </div>
         </div>
@@ -519,30 +519,30 @@
   <section id="methodology" class="py-20 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="methEyebrow">Çalışma Modelimiz</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="methTitle">4 Adımda Finansal Dönüşüm Süreci</h2>
+        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="methEyebrow">How We Work</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="methTitle">4-Step Financial Transformation Process</h2>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="glass-card rounded-2xl p-6 relative">
           <span class="font-display font-extrabold text-4xl text-emerald-500/25">01</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step1Title">Finansal Check-Up</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step1Desc">Mevcut mali tablolar, nakit akışı döngüsü ve maliyet merkezleri incelenerek darboğazlar tespit edilir.</p>
+          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step1Title">Financial Diagnostic</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step1Desc">We audit existing financial statements, cash conversion cycles, and cost centers to pinpoint bottlenecks.</p>
         </div>
         <div class="glass-card rounded-2xl p-6 relative">
           <span class="font-display font-extrabold text-4xl text-emerald-500/25">02</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step2Title">Bütçe & KPI Mimarisi</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step2Desc">Şirketinize özel departman bütçeleri, nakit projeksiyon tabloları ve yönetici KPI seti inşa edilir.</p>
+          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step2Title">Budget & KPI Architecture</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step2Desc">We build tailored departmental budgets, rolling cash flow models, and executive KPI frameworks.</p>
         </div>
         <div class="glass-card rounded-2xl p-6 relative">
           <span class="font-display font-extrabold text-4xl text-emerald-500/25">03</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step3Title">Raporlama Otomasyonu</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step3Desc">Veri toplama süreçleri standartlaştırılarak her ayın ilk haftasında hatasız yönetim raporları üretilir.</p>
+          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step3Title">Reporting Automation</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step3Desc">Data pipelines are standardized to deliver accurate management reporting packs in week one of every month.</p>
         </div>
         <div class="glass-card rounded-2xl p-6 relative">
           <span class="font-display font-extrabold text-4xl text-emerald-500/25">04</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step4Title">Aylık CFO İcra Kurulu</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step4Desc">Bütçe sapmaları, fiyatlama kararları ve yatırım fırsatları yönetim ekibiyle düzenli olarak değerlendirilir.</p>
+          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step4Title">Monthly CFO Board Review</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step4Desc">Budget variances, pricing levers, and capital investments are reviewed monthly with executive leadership.</p>
         </div>
       </div>
     </div>
@@ -559,9 +559,9 @@
             </svg>
           </div>
           <div class="space-y-2">
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="scopeTitle">Hizmet Kapsamı & Mesleki Sınırlar Beyanı</h3>
+            <h3 class="font-display font-bold text-lg text-white" data-i18n="scopeTitle">Service Scope & Regulatory Boundary Notice</h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="scopeBody">
-              JustThinkFinance; 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu kapsamındaki yasal defter tutma, vergi beyannamesi düzenleme ve tasdik hizmetlerini icra etmemektedir. Faaliyetlerimiz; şirketlerin kendi mali müşavirlik ve muhasebe ekiplerinin ürettiği veriler üzerine inşa edilen yönetim danışmanlığı, bütçe planlama, finansal analiz, nakit akışı modelleme ve iç kontrol süreç tasarımını kapsar.
+              JustThinkFinance operates strictly as a management consulting, financial analysis, budgeting, and Fractional CFO advisory firm. We do not perform statutory bookkeeping, tax filing, or certified public accounting/sworn audit attestation reserved for licensed SMMM/YMM practitioners under Turkish Law No. 3568. All advisory deliverables build upon accounting records maintained by your company's licensed accounting professionals.
             </p>
           </div>
         </div>
@@ -574,11 +574,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass-card rounded-3xl p-8 sm:p-12 mb-14 flex flex-col lg:flex-row items-center justify-between gap-8 border border-emerald-500/25">
         <div class="max-w-xl">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white" data-i18n="ctaTitle">Finansal Netliği Şirketinizin Standartı Haline Getirin.</h2>
-          <p class="text-slate-300 text-sm mt-2" data-i18n="ctaDesc">30 dakikalık ön değerlendirme görüşmesinde mevcut raporlama ve nakit akışı ihtiyaçlarınızı birlikte analiz edelim.</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white" data-i18n="ctaTitle">Make Financial Clarity Your Company's Operating Standard.</h2>
+          <p class="text-slate-300 text-sm mt-2" data-i18n="ctaDesc">Let's review your reporting architecture and cash flow priorities in a 30-minute introductory consultation.</p>
         </div>
         <button onclick="openConsultModal()" class="px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25 shrink-0" data-i18n="ctaBtn">
-          Hemen Randevu Oluştur
+          Schedule Consultation Now
         </button>
       </div>
 
@@ -586,29 +586,29 @@
         <div>
           <span class="font-display font-extrabold text-lg text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
           <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="footerBio">
-            Yönetim danışmanlığı, bütçe kontrolü, veri odaklı finansal raporlama ve Fractional CFO çözümleri.
+            Management consulting, budget governance, data-driven financial reporting, and Fractional CFO advisory.
           </p>
         </div>
         <div>
-          <div class="font-semibold text-white mb-2" data-i18n="footerLinksTitle">Hızlı Erişim</div>
+          <div class="font-semibold text-white mb-2" data-i18n="footerLinksTitle">Quick Links</div>
           <ul class="space-y-1.5 text-xs text-slate-400">
-            <li><a href="#about" class="hover:text-emerald-400" data-i18n="navAbout">Hakkımızda</a></li>
-            <li><a href="#services" class="hover:text-emerald-400" data-i18n="navServices">Hizmetlerimiz</a></li>
-            <li><a href="#simulator" class="hover:text-emerald-400" data-i18n="navSimulator">Nakit Akışı Simülatörü</a></li>
-            <li><a href="#methodology" class="hover:text-emerald-400" data-i18n="navMethod">Metodoloji</a></li>
-            <li><a href="#compliance" class="hover:text-emerald-400" data-i18n="navScope">Hizmet Kapsamı</a></li>
+            <li><a href="#about" class="hover:text-emerald-400" data-i18n="navAbout">About Us</a></li>
+            <li><a href="#services" class="hover:text-emerald-400" data-i18n="navServices">Services</a></li>
+            <li><a href="#simulator" class="hover:text-emerald-400" data-i18n="navSimulator">Cash Runway Simulator</a></li>
+            <li><a href="#methodology" class="hover:text-emerald-400" data-i18n="navMethod">Methodology</a></li>
+            <li><a href="#compliance" class="hover:text-emerald-400" data-i18n="navScope">Service Scope</a></li>
           </ul>
         </div>
         <div>
-          <div class="font-semibold text-white mb-2" data-i18n="footerContactTitle">İletişim</div>
+          <div class="font-semibold text-white mb-2" data-i18n="footerContactTitle">Contact</div>
           <p class="text-xs text-slate-400"><a href="mailto:info@justthinkfinance.com" class="hover:text-emerald-400 transition">info@justthinkfinance.com</a></p>
           <p class="text-xs text-slate-400 mt-1"><a href="mailto:y.selimcimenn@gmail.com" class="hover:text-emerald-400 transition">y.selimcimenn@gmail.com</a></p>
-          <p class="text-xs text-slate-400 mt-1" data-i18n="footerLocation">İstanbul, Türkiye • Global Remote Advisory</p>
+          <p class="text-xs text-slate-400 mt-1" data-i18n="footerLocation">Istanbul, Turkey • Global Remote Advisory</p>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-        <span>© 2026 JustThinkFinance. <span data-i18n="rights">Tüm hakları saklıdır.</span></span>
+        <span>© 2026 JustThinkFinance. <span data-i18n="rights">All rights reserved.</span></span>
         <span data-i18n="footerNote">Management Consulting & Financial Advisory</span>
       </div>
     </div>
@@ -623,39 +623,39 @@
         </svg>
       </button>
 
-      <h3 class="font-display font-bold text-2xl text-white" data-i18n="modalTitle">Stratejik Ön Görüşme Talebi</h3>
-      <p class="text-xs text-slate-400 mt-1" data-i18n="modalSub">Bilgilerinizi bırakın, ekibimiz 1 iş günü içinde sizinle iletişime geçsin.</p>
+      <h3 class="font-display font-bold text-2xl text-white" data-i18n="modalTitle">Request Strategic Consultation</h3>
+      <p class="text-xs text-slate-400 mt-1" data-i18n="modalSub">Share your details and our advisory team will respond within 1 business day.</p>
 
       <form id="consultForm" onsubmit="submitConsultForm(event)" class="mt-5 space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fName">Ad Soyad / Unvan</label>
-          <input type="text" required placeholder="Örn: Ahmet Yılmaz - Kurucu Ortak" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fName">Full Name & Role</label>
+          <input type="text" required placeholder="e.g. Ahmet Yılmaz - Co-Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fEmail">Kurumsal E-posta</label>
-            <input type="email" required placeholder="ad@sirketiniz.com" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fEmail">Work Email</label>
+            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fCompany">Şirket Adı</label>
-            <input type="text" required placeholder="Şirket A.Ş." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fCompany">Company Name</label>
+            <input type="text" required placeholder="Company Inc." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fService">Öncelikli İhtiyaç Alanı</label>
+          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fService">Primary Focus Area</label>
           <select id="fServiceSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
-            <option value="Fractional CFO">Fractional CFO & Stratejik Finans</option>
-            <option value="Budget & Cash Flow">Bütçe Planlama & Nakit Akışı</option>
-            <option value="BI Reporting">Finansal Raporlama & Dashboard</option>
-            <option value="Internal Control">İç Kontrol & Süreç Otomasyonu</option>
+            <option value="Fractional CFO">Fractional CFO & Strategic Finance</option>
+            <option value="Budget & Cash Flow">Budget Planning & Cash Flow</option>
+            <option value="BI Reporting">Financial Reporting & Dashboard</option>
+            <option value="Internal Control">Internal Controls & Process Automation</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fNotes">Notlar / Simülatör Özeti</label>
-          <textarea id="fNotesInput" rows="3" placeholder="Kısaca şirket büyüklüğünüz ve hedefiniz..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fNotes">Notes / Simulator Summary</label>
+          <textarea id="fNotesInput" rows="3" placeholder="Briefly share your company scale and goals..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition" data-i18n="fSubmit">
-          Talebi Gönder
+          Submit Request
         </button>
       </form>
 
@@ -665,145 +665,16 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h4 class="font-display font-bold text-xl text-white" data-i18n="succTitle">Talebiniz Alındı</h4>
-        <p class="text-xs text-slate-300" data-i18n="succDesc">JustThinkFinance danışmanlık ekibimiz en kısa sürede takvim daveti ile dönüş yapacaktır.</p>
+        <h4 class="font-display font-bold text-xl text-white" data-i18n="succTitle">Request Received</h4>
+        <p class="text-xs text-slate-300" data-i18n="succDesc">Our JustThinkFinance advisory team will reach out shortly with calendar availability.</p>
       </div>
     </div>
   </div>
 
   <script>
-    let currentLang = 'tr';
+    let currentLang = 'en';
 
     const i18n = {
-      tr: {
-        brandTag: "Stratejik Finans Danışmanlığı",
-        navAbout: "Hakkımızda",
-        navServices: "Hizmetlerimiz",
-        navSimulator: "Nakit Akışı Simülatörü",
-        navMethod: "Metodoloji",
-        navScope: "Hizmet Kapsamı",
-        navCta: "Ön Görüşme Planla",
-        heroBadge: "FinTech & RegTech Çözümleri",
-        heroTitle: "Just Think Finance",
-        heroDesc: "e-Defter Analizi, VUK/TMS Uyumlu Denetim, Benford Anomali Tespiti ve Monte Carlo Finansal Risk Modelleme",
-        heroPrimaryCta: "Ücretsiz Keşif Toplantısı Al",
-        heroSecondaryCta: "Nakit Ömrünü Hesapla",
-        stat1: "Karar Odaklı Raporlama",
-        stat2: "Dinamik Nakit Projeksiyonu",
-        stat3: "Kârlılık & Maliyet Kontrolü",
-        cardHeader: "Yönetici Finans Kokpiti",
-        cardSubHeader: "Q4 Finansal Performans Özeti",
-        kpi1Label: "Net Nakit Akışı",
-        kpi1Sub: "▲ Bütçe üstü +%11.2",
-        kpi2Label: "Nakit Ömrü (Runway)",
-        kpi2Val: "14.5 Ay",
-        kpi2Sub: "Güvenli likidite bandı",
-        bar1: "Brüt Kâr Marjı Hedefi",
-        bar2: "İşletme Sermayesi Verimliliği",
-        cardFooter: "JustThinkFinance BI & Bütçe Modeli",
-        cardLive: "● Canlı Senaryo",
-        aboutEyebrow: "Hakkımızda",
-        aboutTitle: "Hakkımızda",
-        aboutLead: 'JustThinkFinance; karmaşık tablolar, gereksiz bürokrasi ve geriye dönük yığınlar yerine yöneticilere doğrudan aksiyon aldıran "yalın ve odaklı finans" (Lean Finance) anlayışıyla kuruldu.',
-        aboutBody: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.",
-        val1Title: "Radikal Netlik",
-        val1Desc: "Yüzlerce sayfalık karmaşık raporlar yerine tek bakışta karar aldıran yönetici özetleri sunarız.",
-        val2Title: "Fractional Çeviklik",
-        val2Desc: "İşletmenizin ölçeğine göre esneyen, sabit maliyet yükü yaratmayan üst düzey finans liderliği sağlarız.",
-        val3Title: "Kurumsal Gizlilik",
-        val3Desc: "Tüm finansal verileriniz ve ticari sırlarınız sıkı NDA ve veri güvenliği protokolleriyle korunur.",
-        val4Title: "Ölçülebilir Etki",
-        val4Desc: "Her danışmanlık projesini nakit akışı iyileşmesi ve marj artışı gibi somut KPI hedeflerine bağlarız.",
-        teamEyebrow: "Yönetim & Danışmanlık Kadromuz",
-        teamTitle: "Çekirdek Uzman Ekibimiz",
-        teamSub: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik modellemeyi tek çatı altında birleştiren ekibimiz.",
-        m1Tag: "Vergi, VUK/TMS & Denetim",
-        m1Role: "Kurucu Ortak & Finansal Denetim",
-        m1Bio: "Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi.",
-        m2Tag: "Muhasebe & Finans",
-        m2Role: "Kurucu Ortak & Muhasebe / Finans",
-        m2Bio: "Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları.",
-        m3Tag: "Yazılım Mimarisi",
-        m3Role: "Kurucu Ortak & Baş Yazılım Mimarı",
-        m3Bio: "Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.",
-        m4Tag: "Matematiksel Modelleme",
-        m4Role: "Danışman / Matematiksel Modelleme",
-        m4Bio: "İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları.",
-        teamBookBtn: "Görüşme Talep Et →",
-        servicesEyebrow: "Uzmanlık Alanlarımız",
-        servicesTitle: "Şirketiniz İçin Ölçülebilir Finansal Çözümler",
-        servicesSub: "Günlük muhasebe operasyonlarının ötesine geçerek yönetim kuruluna doğrudan stratejik içgörü sağlayan modüler danışmanlık yapısı.",
-        srv1Title: "Denetim Motoru",
-        srv1Desc: "Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi.",
-        srv1Li1: "• Aylık Yönetim Raporlama Paketi (MIS)",
-        srv1Li2: "• Müşteri, Kanal ve SKU Bazlı Marj Analizi",
-        srv1Li3: "• Otomatik KPI Takip Ekranları",
-        srv2Title: "Benford Yasası & Anomali Tespiti",
-        srv2Desc: "Muhasebe kayıtlarında istatistiksel sapmaları ve olası hile/hata risklerini erken tespit eden analitik altyapı.",
-        srv2Li1: "• Bütçe – Fiili Sapma (Variance) Analizleri",
-        srv2Li2: "• İyimser / Baz / Kötümser Senaryo Modellemesi",
-        srv2Li3: "• Alacak, Stok ve Borç Vade Optimizasyonu",
-        srv3Title: "Monte Carlo Nakit Akış & Kredi Riski",
-        srv3Desc: "Olasılıksal senaryo simülasyonları ile nakit sıkışıklığı ve kredi temerrüt olasılığı (PD) modellemesi.",
-        srv3Li1: "• Banka & Finans Kuruluşları Sunum Dosyaları",
-        srv3Li2: "• Yatırım Geri Dönüş (ROI / IRR) Değerlendirmeleri",
-        srv3Li3: "• Büyüme ve Yeni Pazar Fizibilite Modelleri",
-        srv4Title: "İç Kontrol & Finansal Süreç Otomasyonu",
-        srv4Desc: "Manuel tablo hatalarını ortadan kaldıran satın alma onay matrisleri, stok/maliyet mutabakat kurguları ve veri otomasyon iş akışları tasarlıyoruz.",
-        srv4Li1: "• Masraf & Satın Alma Onay Prosedürleri",
-        srv4Li2: "• Otomatik Veri Doğrulama & Mutabakat Şablonları",
-        srv4Li3: "• Operasyonel Risk ve Kayıp-Kaçak Kontrolleri",
-        simEyebrow: "İnteraktif Finans Aracı",
-        simTitle: "Nakit Ömrü (Runway) & Başabaş Simülatörü",
-        simSub: "İşletmenizin aylık gelir, sabit gider ve nakit rezervi parametrelerini kaydırarak net kâr marjınızı, başabaş noktanızı ve nakit dayanıklılığınızı anında test edin.",
-        lblRev: "Aylık Ortalama Ciro (₺)",
-        lblFixed: "Aylık Sabit Giderler (Personel, Kira, Genel)",
-        lblVar: "Değişken Maliyet Oranı (SMMM / Lojistik %)",
-        lblCash: "Mevcut Serbest Nakit Rezervi (₺)",
-        preset1: "Hızlı Büyüyen KOBİ",
-        preset2: "Sıkı Nakit Senaryosu",
-        preset3: "Yüksek Marjlı Hizmet/SaaS",
-        simOutHeader: "Anlık CFO Değerlendirmesi",
-        outNetLabel: "Aylık Net Operasyonel Nakit",
-        outMarginLabel: "Operasyonel Kâr Marjı",
-        outBeLabel: "Başabaş Ciro Noktası",
-        outRunwayLabel: "Nakit Ömrü (Runway)",
-        distTitle: "Ciro Dağılım Yapısı",
-        cfoNoteTitle: "Stratejik Öneri:",
-        simDisclaimer: "*Bilgilendirme amaçlı ön modellemedir.",
-        simCta: "Bu Senaryoyu Uzmanla Değerlendir →",
-        methEyebrow: "Çalışma Modelimiz",
-        methTitle: "4 Adımda Finansal Dönüşüm Süreci",
-        step1Title: "Finansal Check-Up",
-        step1Desc: "Mevcut mali tablolar, nakit akışı döngüsü ve maliyet merkezleri incelenerek darboğazlar tespit edilir.",
-        step2Title: "Bütçe & KPI Mimarisi",
-        step2Desc: "Şirketinize özel departman bütçeleri, nakit projeksiyon tabloları ve yönetici KPI seti inşa edilir.",
-        step3Title: "Raporlama Otomasyonu",
-        step3Desc: "Veri toplama süreçleri standartlaştırılarak her ayın ilk haftasında hatasız yönetim raporları üretilir.",
-        step4Title: "Aylık CFO İcra Kurulu",
-        step4Desc: "Bütçe sapmaları, fiyatlama kararları ve yatırım fırsatları yönetim ekibiyle düzenli olarak değerlendirilir.",
-        scopeTitle: "Hizmet Kapsamı & Mesleki Sınırlar Beyanı",
-        scopeBody: "JustThinkFinance; 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu kapsamındaki yasal defter tutma, vergi beyannamesi düzenleme ve tasdik hizmetlerini icra etmemektedir. Faaliyetlerimiz; şirketlerin kendi mali müşavirlik ve muhasebe ekiplerinin ürettiği veriler üzerine inşa edilen yönetim danışmanlığı, bütçe planlama, finansal analiz, nakit akışı modelleme ve iç kontrol süreç tasarımını kapsar.",
-        ctaTitle: "Finansal Netliği Şirketinizin Standartı Haline Getirin.",
-        ctaDesc: "30 dakikalık ön değerlendirme görüşmesinde mevcut raporlama ve nakit akışı ihtiyaçlarınızı birlikte analiz edelim.",
-        ctaBtn: "Hemen Randevu Oluştur",
-        footerBio: "Yönetim danışmanlığı, bütçe kontrolü, veri odaklı finansal raporlama ve Fractional CFO çözümleri.",
-        footerLinksTitle: "Hızlı Erişim",
-        footerContactTitle: "İletişim",
-        footerLocation: "İstanbul, Türkiye • Global Remote Advisory",
-        rights: "Tüm hakları saklıdır.",
-        footerNote: "Management Consulting & Financial Advisory",
-        modalTitle: "Stratejik Ön Görüşme Talebi",
-        modalSub: "Bilgilerinizi bırakın, ekibimiz 1 iş günü içinde sizinle iletişime geçsin.",
-        fName: "Ad Soyad / Unvan",
-        fEmail: "Kurumsal E-posta",
-        fCompany: "Şirket Adı",
-        fService: "Öncelikli İhtiyaç Alanı",
-        fNotes: "Notlar / Simülatör Özeti",
-        fSubmit: "Talebi Gönder",
-        succTitle: "Talebiniz Alındı",
-        succDesc: "JustThinkFinance danışmanlık ekibimiz en kısa sürede takvim daveti ile dönüş yapacaktır."
-      },
       en: {
         brandTag: "Strategic Finance Advisory",
         navAbout: "About Us",
@@ -818,6 +689,7 @@
         heroPrimaryCta: "Schedule Free Discovery Call",
         heroSecondaryCta: "Simulate Cash Runway",
         stat1: "Decision-Grade Reporting",
+        stat2Num: "12 Mo",
         stat2: "Rolling Cash Projections",
         stat3: "Margin & Cost Governance",
         cardHeader: "Executive Finance Cockpit",
@@ -932,6 +804,136 @@
         fSubmit: "Submit Request",
         succTitle: "Request Received",
         succDesc: "Our JustThinkFinance advisory team will reach out shortly with calendar availability."
+      },
+      tr: {
+        brandTag: "Stratejik Finans Danışmanlığı",
+        navAbout: "Hakkımızda",
+        navServices: "Hizmetlerimiz",
+        navSimulator: "Nakit Akışı Simülatörü",
+        navMethod: "Metodoloji",
+        navScope: "Hizmet Kapsamı",
+        navCta: "Ön Görüşme Planla",
+        heroBadge: "FinTech & RegTech Çözümleri",
+        heroTitle: "Just Think Finance",
+        heroDesc: "e-Defter Analizi, VUK/TMS Uyumlu Denetim, Benford Anomali Tespiti ve Monte Carlo Finansal Risk Modelleme",
+        heroPrimaryCta: "Ücretsiz Keşif Toplantısı Al",
+        heroSecondaryCta: "Nakit Ömrünü Hesapla",
+        stat1: "Karar Odaklı Raporlama",
+        stat2Num: "12 Ay",
+        stat2: "Dinamik Nakit Projeksiyonu",
+        stat3: "Kârlılık & Maliyet Kontrolü",
+        cardHeader: "Yönetici Finans Kokpiti",
+        cardSubHeader: "Q4 Finansal Performans Özeti",
+        kpi1Label: "Net Nakit Akışı",
+        kpi1Sub: "▲ Bütçe üstü +%11.2",
+        kpi2Label: "Nakit Ömrü (Runway)",
+        kpi2Val: "14.5 Ay",
+        kpi2Sub: "Güvenli likidite bandı",
+        bar1: "Brüt Kâr Marjı Hedefi",
+        bar2: "İşletme Sermayesi Verimliliği",
+        cardFooter: "JustThinkFinance BI & Bütçe Modeli",
+        cardLive: "● Canlı Senaryo",
+        aboutEyebrow: "Hakkımızda",
+        aboutTitle: "Hakkımızda",
+        aboutLead: 'JustThinkFinance; karmaşık tablolar, gereksiz bürokrasi ve geriye dönük yığınlar yerine yöneticilere doğrudan aksiyon aldıran "yalın ve odaklı finans" (Lean Finance) anlayışıyla kuruldu.',
+        aboutBody: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.",
+        val1Title: "Radikal Netlik",
+        val1Desc: "Yüzlerce sayfalık karmaşık raporlar yerine tek bakışta karar aldıran yönetici özetleri sunarız.",
+        val2Title: "Fractional Çeviklik",
+        val2Desc: "İşletmenizin ölçeğine göre esneyen, sabit maliyet yükü yaratmayan üst düzey finans liderliği sağlarız.",
+        val3Title: "Kurumsal Gizlilik",
+        val3Desc: "Tüm finansal verileriniz ve ticari sırlarınız sıkı NDA ve veri güvenliği protokolleriyle korunur.",
+        val4Title: "Ölçülebilir Etki",
+        val4Desc: "Her danışmanlık projesini nakit akışı iyileşmesi ve marj artışı gibi somut KPI hedeflerine bağlarız.",
+        teamEyebrow: "Yönetim & Danışmanlık Kadromuz",
+        teamTitle: "Çekirdek Uzman Ekibimiz",
+        teamSub: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik modellemeyi tek çatı altında birleştiren ekibimiz.",
+        m1Tag: "Vergi, VUK/TMS & Denetim",
+        m1Role: "Kurucu Ortak & Finansal Denetim",
+        m1Bio: "Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi.",
+        m2Tag: "Muhasebe & Finans",
+        m2Role: "Kurucu Ortak & Muhasebe / Finans",
+        m2Bio: "Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları.",
+        m3Tag: "Yazılım Mimarisi",
+        m3Role: "Kurucu Ortak & Baş Yazılım Mimarı",
+        m3Bio: "Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.",
+        m4Tag: "Matematiksel Modelleme",
+        m4Role: "Danışman / Matematiksel Modelleme",
+        m4Bio: "İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları.",
+        teamBookBtn: "Görüşme Talep Et →",
+        servicesEyebrow: "Uzmanlık Alanlarımız",
+        servicesTitle: "Şirketiniz İçin Ölçülebilir Finansal Çözümler",
+        servicesSub: "Günlük muhasebe operasyonlarının ötesine geçerek yönetim kuruluna doğrudan stratejik içgörü sağlayan modüler danışmanlık yapısı.",
+        srv1Title: "Denetim Motoru",
+        srv1Desc: "Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi.",
+        srv1Li1: "• Aylık Yönetim Raporlama Paketi (MIS)",
+        srv1Li2: "• Müşteri, Kanal ve SKU Bazlı Marj Analizi",
+        srv1Li3: "• Otomatik KPI Takip Ekranları",
+        srv2Title: "Benford Yasası & Anomali Tespiti",
+        srv2Desc: "Muhasebe kayıtlarında istatistiksel sapmaları ve olası hile/hata risklerini erken tespit eden analitik altyapı.",
+        srv2Li1: "• Bütçe – Fiili Sapma (Variance) Analizleri",
+        srv2Li2: "• İyimser / Baz / Kötümser Senaryo Modellemesi",
+        srv2Li3: "• Alacak, Stok ve Borç Vade Optimizasyonu",
+        srv3Title: "Monte Carlo Nakit Akış & Kredi Riski",
+        srv3Desc: "Olasılıksal senaryo simülasyonları ile nakit sıkışıklığı ve kredi temerrüt olasılığı (PD) modellemesi.",
+        srv3Li1: "• Banka & Finans Kuruluşları Sunum Dosyaları",
+        srv3Li2: "• Yatırım Geri Dönüş (ROI / IRR) Değerlendirmeleri",
+        srv3Li3: "• Büyüme ve Yeni Pazar Fizibilite Modelleri",
+        srv4Title: "İç Kontrol & Finansal Süreç Otomasyonu",
+        srv4Desc: "Manuel tablo hatalarını ortadan kaldıran satın alma onay matrisleri, stok/maliyet mutabakat kurguları ve veri otomasyon iş akışları tasarlıyoruz.",
+        srv4Li1: "• Masraf & Satın Alma Onay Prosedürleri",
+        srv4Li2: "• Otomatik Veri Doğrulama & Mutabakat Şablonları",
+        srv4Li3: "• Operasyonel Risk ve Kayıp-Kaçak Kontrolleri",
+        simEyebrow: "İnteraktif Finans Aracı",
+        simTitle: "Nakit Ömrü (Runway) & Başabaş Simülatörü",
+        simSub: "İşletmenizin aylık gelir, sabit gider ve nakit rezervi parametrelerini kaydırarak net kâr marjınızı, başabaş noktanızı ve nakit dayanıklılığınızı anında test edin.",
+        lblRev: "Aylık Ortalama Ciro (₺)",
+        lblFixed: "Aylık Sabit Giderler (Personel, Kira, Genel)",
+        lblVar: "Değişken Maliyet Oranı (SMMM / Lojistik %)",
+        lblCash: "Mevcut Serbest Nakit Rezervi (₺)",
+        preset1: "Hızlı Büyüyen KOBİ",
+        preset2: "Sıkı Nakit Senaryosu",
+        preset3: "Yüksek Marjlı Hizmet/SaaS",
+        simOutHeader: "Anlık CFO Değerlendirmesi",
+        outNetLabel: "Aylık Net Operasyonel Nakit",
+        outMarginLabel: "Operasyonel Kâr Marjı",
+        outBeLabel: "Başabaş Ciro Noktası",
+        outRunwayLabel: "Nakit Ömrü (Runway)",
+        distTitle: "Ciro Dağılım Yapısı",
+        cfoNoteTitle: "Stratejik Öneri:",
+        simDisclaimer: "*Bilgilendirme amaçlı ön modellemedir.",
+        simCta: "Bu Senaryoyu Uzmanla Değerlendir →",
+        methEyebrow: "Çalışma Modelimiz",
+        methTitle: "4 Adımda Finansal Dönüşüm Süreci",
+        step1Title: "Finansal Check-Up",
+        step1Desc: "Mevcut mali tablolar, nakit akışı döngüsü ve maliyet merkezleri incelenerek darboğazlar tespit edilir.",
+        step2Title: "Bütçe & KPI Mimarisi",
+        step2Desc: "Şirketinize özel departman bütçeleri, nakit projeksiyon tabloları ve yönetici KPI seti inşa edilir.",
+        step3Title: "Raporlama Otomasyonu",
+        step3Desc: "Veri toplama süreçleri standartlaştırılarak her ayın ilk haftasında hatasız yönetim raporları üretilir.",
+        step4Title: "Aylık CFO İcra Kurulu",
+        step4Desc: "Bütçe sapmaları, fiyatlama kararları ve yatırım fırsatları yönetim ekibiyle düzenli olarak değerlendirilir.",
+        scopeTitle: "Hizmet Kapsamı & Mesleki Sınırlar Beyanı",
+        scopeBody: "JustThinkFinance; 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu kapsamındaki yasal defter tutma, vergi beyannamesi düzenleme ve tasdik hizmetlerini icra etmemektedir. Faaliyetlerimiz; şirketlerin kendi mali müşavirlik ve muhasebe ekiplerinin ürettiği veriler üzerine inşa edilen yönetim danışmanlığı, bütçe planlama, finansal analiz, nakit akışı modelleme ve iç kontrol süreç tasarımını kapsar.",
+        ctaTitle: "Finansal Netliği Şirketinizin Standartı Haline Getirin.",
+        ctaDesc: "30 dakikalık ön değerlendirme görüşmesinde mevcut raporlama ve nakit akışı ihtiyaçlarınızı birlikte analiz edelim.",
+        ctaBtn: "Hemen Randevu Oluştur",
+        footerBio: "Yönetim danışmanlığı, bütçe kontrolü, veri odaklı finansal raporlama ve Fractional CFO çözümleri.",
+        footerLinksTitle: "Hızlı Erişim",
+        footerContactTitle: "İletişim",
+        footerLocation: "İstanbul, Türkiye • Global Remote Advisory",
+        rights: "Tüm hakları saklıdır.",
+        footerNote: "Management Consulting & Financial Advisory",
+        modalTitle: "Stratejik Ön Görüşme Talebi",
+        modalSub: "Bilgilerinizi bırakın, ekibimiz 1 iş günü içinde sizinle iletişime geçsin.",
+        fName: "Ad Soyad / Unvan",
+        fEmail: "Kurumsal E-posta",
+        fCompany: "Şirket Adı",
+        fService: "Öncelikli İhtiyaç Alanı",
+        fNotes: "Notlar / Simülatör Özeti",
+        fSubmit: "Talebi Gönder",
+        succTitle: "Talebiniz Alındı",
+        succDesc: "JustThinkFinance danışmanlık ekibimiz en kısa sürede takvim daveti ile dönüş yapacaktır."
       }
     };
 
@@ -942,36 +944,36 @@
       if (badgeVal) {
         const badgeEl = document.querySelector('[data-i18n="heroBadge"]');
         if (badgeEl) badgeEl.textContent = badgeVal;
-        i18n.tr.heroBadge = badgeVal;
+        i18n.en.heroBadge = badgeVal;
       }
 
       const titleVal = cms.title || cms.ana_baslik || cms.hero_title;
       if (titleVal) {
-        document.title = `${titleVal} | Yönetim Danışmanlığı, Finansal Analiz & Fractional CFO`;
+        document.title = `${titleVal} | Management Consulting, Financial Analysis & Fractional CFO`;
         const heroTitleEl = document.getElementById('heroMainTitle');
         if (heroTitleEl) heroTitleEl.textContent = titleVal;
-        i18n.tr.heroTitle = titleVal;
+        i18n.en.heroTitle = titleVal;
       }
 
       const subVal = cms.subtitle || cms.alt_aciklama || cms.hero_desc;
       if (subVal) {
         const heroDescEl = document.getElementById('heroMainDesc');
         if (heroDescEl) heroDescEl.textContent = subVal;
-        i18n.tr.heroDesc = subVal;
+        i18n.en.heroDesc = subVal;
       }
 
       const aboutTitleVal = cms.about_title || cms.hakkinda_basligi || cms.hakkimizda_basligi;
       if (aboutTitleVal) {
         const aboutTitleEl = document.getElementById('aboutMainTitle');
         if (aboutTitleEl) aboutTitleEl.textContent = aboutTitleVal;
-        i18n.tr.aboutTitle = aboutTitleVal;
+        i18n.en.aboutTitle = aboutTitleVal;
       }
 
       const aboutVal = cms.about_text || cms.about || cms.hakkinda_metni || cms.hakkimizda_metni;
       if (aboutVal) {
         const aboutEl = document.getElementById('aboutCmsText');
         if (aboutEl) aboutEl.textContent = aboutVal;
-        i18n.tr.aboutBody = aboutVal;
+        i18n.en.aboutBody = aboutVal;
       }
 
       const rawServices = cms.services || cms.hizmetler;
@@ -986,12 +988,12 @@
           const sName = srv.name || srv.title || srv.baslik;
           const sDesc = srv.description || srv.desc || srv.aciklama;
           if (sName) {
-            i18n.tr[srvKeys[i].title] = sName;
+            i18n.en[srvKeys[i].title] = sName;
             const el = document.querySelector(`[data-i18n="${srvKeys[i].title}"]`);
             if (el) el.textContent = sName;
           }
           if (sDesc) {
-            i18n.tr[srvKeys[i].desc] = sDesc;
+            i18n.en[srvKeys[i].desc] = sDesc;
             const el = document.querySelector(`[data-i18n="${srvKeys[i].desc}"]`);
             if (el) el.textContent = sDesc;
           }
@@ -1031,7 +1033,7 @@
 
       document.getElementById('valRev').textContent = formatTRY(rev);
       document.getElementById('valFixed').textContent = formatTRY(fixed);
-      document.getElementById('valVar').textContent = '%' + varPct;
+      document.getElementById('valVar').textContent = currentLang === 'tr' ? '%' + varPct : varPct + '%';
       document.getElementById('valCash').textContent = formatTRY(cash);
 
       const contributionMarginRatio = (100 - varPct) / 100;
@@ -1044,7 +1046,9 @@
       outNetEl.textContent = (netCash >= 0 ? '+' : '') + formatTRY(netCash);
       outNetEl.className = 'font-display font-extrabold text-2xl mt-1 ' + (netCash >= 0 ? 'text-emerald-400' : 'text-rose-400');
 
-      document.getElementById('outMargin').textContent = '%' + marginPct.toFixed(1);
+      document.getElementById('outMargin').textContent = currentLang === 'tr'
+        ? '%' + marginPct.toFixed(1)
+        : marginPct.toFixed(1) + '%';
       document.getElementById('outBreakEven').textContent = formatTRY(breakEven);
 
       const runwayEl = document.getElementById('outRunway');
@@ -1110,9 +1114,9 @@
     }
 
     function toggleLanguage() {
-      currentLang = currentLang === 'tr' ? 'en' : 'tr';
+      currentLang = currentLang === 'en' ? 'tr' : 'en';
       document.documentElement.lang = currentLang;
-      document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'TR' : 'EN';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
