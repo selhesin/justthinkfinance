@@ -6,7 +6,7 @@
   "about_text": "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.",
   "services": [
     {
-      "name": "e-Defter & VUK/TMS Denetim Motoru",
+      "name": "Denetim Motoru",
       "description": "Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi."
     },
     {
