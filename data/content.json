@@ -1,58 +1,43 @@
 {
-  "announcement": "Kurumsal Finansal Raporlama, Bütçeleme ve Yönetim Danışmanlığı",
-  "hero": {
-    "title": "Finansal Verilerinizi Stratejik Kararlara Dönüştürün",
-    "subtitle": "Bütçe planlama, nakit akışı yönetimi, mali analiz ve yönetim raporlaması alanlarında işletmenize özel veri odaklı çözümler sunuyoruz.",
-    "cta_primary": "Danışmanlık Talep Et",
-    "cta_secondary": "Finansal Simülasyonu Aç"
-  },
-  "about": {
-    "heading": "Hakkımızda",
-    "lead": "JustThinkFinance, şirketlerin finansal görünürlüğünü artırmak ve sürdürülebilir büyüme kararlarını sağlam verilere dayandırmak amacıyla kurulmuş bağımsız bir finans ve yönetim danışmanlığı platformudur.",
-    "body": "Geleneksel muhasebe kayıtlarının ötesine geçerek; yönetim kurulları ve şirket ortakları için anlaşılır bütçe modelleri, nakit akışı projeksiyonları ve kârlılık analizleri üretiyoruz.",
-    "highlights": [
-      {
-        "title": "Veri Odaklı Analiz",
-        "desc": "Mizan ve nakit akışı verilerini dinamik yönetim raporlarına dönüştürüyoruz."
-      },
-      {
-        "title": "Şeffaf Bütçeleme",
-        "desc": "Hedef-gerçekleşen sapma analizleriyle maliyet kontrolünü güçlendiriyoruz."
-      },
-      {
-        "title": "Ölçeklenebilir Yapı",
-        "desc": "KOBİ'lerden büyüyen teknoloji girişimlerine kadar her ölçeğe uyumlu finansal kurgu sunuyoruz."
-      }
-    ]
-  },
+  "badge": "FinTech & RegTech Çözümleri",
+  "title": "Just Think Finance",
+  "subtitle": "e-Defter Analizi, VUK/TMS Uyumlu Denetim, Benford Anomali Tespiti ve Monte Carlo Finansal Risk Modelleme",
+  "about_title": "Hakkımızda",
+  "about_text": "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.",
   "services": [
     {
-      "title": "Bütçe Planlama ve Nakit Akışı Yönetimi",
-      "description": "12 aylık dinamik nakit akışı projeksiyonları, işletme sermayesi optimizasyonu ve senaryo analizleri.",
-      "tag": "Finansal Planlama"
+      "name": "e-Defter & VUK/TMS Denetim Motoru",
+      "description": "Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi."
     },
     {
-      "title": "Yönetim Raporlaması ve KPI Takibi",
-      "description": "Şirket yönetimine özel aylık finansal performans karneleri, kârlılık ve maliyet merkezi analizleri.",
-      "tag": "Raporlama"
+      "name": "Benford Yasası & Anomali Tespiti",
+      "description": "Muhasebe kayıtlarında istatistiksel sapmaları ve olası hile/hata risklerini erken tespit eden analitik altyapı."
     },
     {
-      "title": "Finansal Süreç ve İç Kontrol Danışmanlığı",
-      "description": "Finans departmanı iş akışlarının yapılandırılması, raporlama standartlarının oluşturulması ve risk yönetimi.",
-      "tag": "Yönetim Danışmanlığı"
+      "name": "Monte Carlo Nakit Akış & Kredi Riski",
+      "description": "Olasılıksal senaryo simülasyonları ile nakit sıkışıklığı ve kredi temerrüt olasılığı (PD) modellemesi."
     }
   ],
   "team": [
     {
       "name": "Yavuz Selim Çimen",
-      "role": "Kurucu & Finansal Danışman",
-      "specialty": "Finansal Raporlama, Bütçeleme & Veri Analitiği",
-      "bio": "Kurumsal finansal planlama, yönetim raporlaması ve veri odaklı finansal analiz sistemleri üzerine uzmanlaşmıştır."
+      "role": "Kurucu & Finansal Denetim / Ürün Mimarı",
+      "bio": "Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi."
+    },
+    {
+      "name": "Yunus Emre",
+      "role": "Kurucu Ortak & Muhasebe / Finans",
+      "bio": "Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları."
+    },
+    {
+      "name": "Fatih",
+      "role": "Kurucu Ortak & Baş Yazılım Mimarı",
+      "bio": "Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme."
+    },
+    {
+      "name": "Murat",
+      "role": "Kurucu Ortak & Matematiksel Modelleme",
+      "bio": "İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları."
     }
-  ],
-  "contact": {
-    "email": "info@justthinkfinance.com",
-    "phone": "+90 (212) 000 00 00",
-    "address": "İstanbul, Türkiye"
-  }
+  ]
 }
