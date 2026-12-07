@@ -72,7 +72,7 @@
           </svg>
         </div>
         <div>
-          <span class="font-display font-extrabold text-xl tracking-tight text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
+          <span id="brandLogoText" class="font-display font-extrabold text-xl tracking-tight text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
           <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400" data-i18n="brandTag">Strategic Finance Advisory</span>
         </div>
       </a>
@@ -123,10 +123,10 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span data-i18n="heroBadge">Yalın Finansal Mimari & Fractional CFO</span>
           </div>
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white" data-i18n="heroTitle">
+          <h1 id="heroMainTitle" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white" data-i18n="heroTitle">
             Karmaşık Verileri <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Net Finansal Kararlara</span> Dönüştürün.
           </h1>
-          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+          <p id="heroMainDesc" class="text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
             JustThinkFinance; büyüyen işletmelere bütçe planlama, nakit akışı projeksiyonu, yönetim raporlaması ve stratejik Fractional CFO liderliği sunarak kârlılığı sürdürülebilir kılar.
           </p>
           <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -211,7 +211,6 @@
   <!-- ABOUT US & 5-PERSON LEADERSHIP TEAM -->
   <section id="about" class="py-20 bg-navy-900/45 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Philosophy & Values -->
       <div class="grid lg:grid-cols-12 gap-10 items-start mb-16">
         <div class="lg:col-span-6 space-y-5">
           <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="aboutEyebrow">Hakkımızda</div>
@@ -221,7 +220,7 @@
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutLead">
             JustThinkFinance; karmaşık tablolar, gereksiz bürokrasi ve geriye dönük yığınlar yerine yöneticilere doğrudan aksiyon aldıran "yalın ve odaklı finans" (Lean Finance) anlayışıyla kuruldu.
           </p>
-          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="aboutBody">
+          <p id="aboutCmsText" class="text-slate-400 text-sm leading-relaxed" data-i18n="aboutBody">
             Amacımız; tam zamanlı bir CFO maliyeti oluşturmadan şirketlerin bütçe disiplinini kurmak, nakit dönüşüm döngüsünü hızlandırmak ve veri odaklı büyüme kararlarına stratejik rehberlik etmektir.
           </p>
         </div>
@@ -266,9 +265,7 @@
       </div>
 
       <!-- 5-Person Team Grid -->
-      <div id="teamGrid" class="grid md:grid-cols-2 lg:grid-cols-6 gap-6">
-        <!-- Rendered dynamically via JS for seamless TR/EN & custom name editing -->
-      </div>
+      <div id="teamGrid" class="grid md:grid-cols-2 lg:grid-cols-6 gap-6"></div>
     </div>
   </section>
 
@@ -282,7 +279,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <!-- Service 1 -->
         <div class="glass-card glass-card-hover rounded-2xl p-7">
           <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -300,7 +296,6 @@
           </ul>
         </div>
 
-        <!-- Service 2 -->
         <div class="glass-card glass-card-hover rounded-2xl p-7">
           <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -318,7 +313,6 @@
           </ul>
         </div>
 
-        <!-- Service 3 -->
         <div class="glass-card glass-card-hover rounded-2xl p-7">
           <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -336,7 +330,6 @@
           </ul>
         </div>
 
-        <!-- Service 4 -->
         <div class="glass-card glass-card-hover rounded-2xl p-7">
           <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -367,7 +360,6 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Controls -->
         <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
           <div>
             <div class="flex justify-between text-sm font-medium mb-2">
@@ -408,7 +400,6 @@
           </div>
         </div>
 
-        <!-- Outputs -->
         <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-emerald-500/20">
           <div>
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
@@ -435,7 +426,6 @@
               </div>
             </div>
 
-            <!-- Visual Cost Breakdown Bar -->
             <div class="space-y-2 mb-6">
               <div class="flex justify-between text-xs text-slate-400">
                 <span data-i18n="distTitle">Ciro Dağılım Yapısı</span>
@@ -714,8 +704,14 @@
       teal: { badge: "bg-teal-500/15 text-teal-400 border-teal-500/30", avatar: "from-teal-500 to-emerald-800" }
     };
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[m]));
+    }
+
     function getInitials(name) {
-      const parts = name.trim().split(/\s+/);
+      const parts = String(name || 'JT').trim().split(/\s+/);
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
@@ -726,39 +722,43 @@
 
       teamMembers.forEach((member, idx) => {
         const style = accentStyles[member.accent] || accentStyles.emerald;
-        const role = currentLang === 'tr' ? member.roleTr : member.roleEn;
-        const tag = currentLang === 'tr' ? member.tagTr : member.tagEn;
-        const bio = currentLang === 'tr' ? member.bioTr : member.bioEn;
+        const role = currentLang === 'tr' ? member.roleTr : (member.roleEn || member.roleTr);
+        const tag = currentLang === 'tr' ? member.tagTr : (member.tagEn || member.tagTr);
+        const bio = currentLang === 'tr' ? member.bioTr : (member.bioEn || member.bioTr);
         const contactLabel = currentLang === 'tr' ? 'Görüşme Talep Et' : 'Book Advisor';
 
-        // 5-card balanced desktop layout: 3 cards on row 1 (col-span-2 each), 2 centered cards on row 2
         let spanClass = 'lg:col-span-2';
         if (idx === 3) spanClass = 'lg:col-span-2 lg:col-start-2';
         if (idx === 4) spanClass = 'lg:col-span-2 lg:col-start-4';
 
         const card = document.createElement('div');
         card.className = `glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between ${spanClass}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-xs font-semibold text-slate-200 hover:text-emerald-400 transition';
+        btn.textContent = `${contactLabel} →`;
+        btn.onclick = () => openConsultWithMember(member.name);
+
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
               <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${style.avatar} flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg">
-                ${getInitials(member.name)}
+                ${escapeHtml(getInitials(member.name))}
               </div>
               <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold ${style.badge}">
-                ${tag}
+                ${escapeHtml(tag)}
               </span>
             </div>
-            <h4 class="font-display font-bold text-lg text-white">${member.name}</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5">${role}</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed">${bio}</p>
+            <h4 class="font-display font-bold text-lg text-white">${escapeHtml(member.name)}</h4>
+            <div class="text-xs font-semibold text-emerald-400 mt-0.5">${escapeHtml(role)}</div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">${escapeHtml(bio)}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between footer-row">
             <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button onclick="openConsultWithMember('${member.name.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition">
-              ${contactLabel} →
-            </button>
           </div>
         `;
+        card.querySelector('.footer-row').appendChild(btn);
         grid.appendChild(card);
       });
     }
@@ -775,16 +775,16 @@
           <div class="grid sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad</label>
-              <input type="text" id="tm_name_${i}" value="${m.name}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+              <input type="text" id="tm_name_${i}" value="${escapeHtml(m.name)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Unvan (TR)</label>
-              <input type="text" id="tm_role_${i}" value="${m.roleTr}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+              <input type="text" id="tm_role_${i}" value="${escapeHtml(m.roleTr)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
             </div>
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Kısa Uzmanlık Özeti (TR)</label>
-            <input type="text" id="tm_bio_${i}" value="${m.bioTr}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+            <input type="text" id="tm_bio_${i}" value="${escapeHtml(m.bioTr)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
           </div>
         `;
         container.appendChild(block);
@@ -1064,6 +1064,48 @@
       }
     };
 
+    function applyCmsContent(cms) {
+      if (!cms || typeof cms !== 'object') return;
+      if (cms.title) {
+        document.title = `${cms.title} | Yönetim Danışmanlığı, Finansal Analiz & Fractional CFO`;
+        const heroTitleEl = document.getElementById('heroMainTitle');
+        if (heroTitleEl) heroTitleEl.textContent = cms.title;
+      }
+      if (cms.subtitle) {
+        const heroDescEl = document.getElementById('heroMainDesc');
+        if (heroDescEl) heroDescEl.textContent = cms.subtitle;
+      }
+      if (cms.about || cms.about_text) {
+        const aboutEl = document.getElementById('aboutCmsText');
+        if (aboutEl) aboutEl.textContent = cms.about || cms.about_text;
+      }
+      if (Array.isArray(cms.team) && cms.team.length > 0 && !localStorage.getItem('jtf_team_v1')) {
+        const accents = ['emerald', 'amber', 'sky', 'purple', 'teal'];
+        teamMembers = cms.team.slice(0, 5).map((item, i) => ({
+          name: item.name || `Üye ${i + 1}`,
+          roleTr: item.role || 'Danışman',
+          roleEn: item.role || 'Advisor',
+          tagTr: item.tag || 'Finans & Analitik',
+          tagEn: item.tag || 'Finance & Analytics',
+          bioTr: item.bio || '',
+          bioEn: item.bio || '',
+          accent: accents[i % accents.length]
+        }));
+        renderTeam();
+      }
+    }
+
+    async function loadCmsData() {
+      try {
+        const res = await fetch('/data/content.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const cms = await res.json();
+        applyCmsContent(cms);
+      } catch (_) {
+        // Fallback to default/i18n content when data/content.json is absent
+      }
+    }
+
     function formatTRY(num) {
       const sign = num < 0 ? '-' : '';
       return sign + '₺' + Math.abs(Math.round(num)).toLocaleString('tr-TR');
@@ -1169,6 +1211,7 @@
 
       renderTeam();
       updateSimulator();
+      loadCmsData();
     }
 
     function toggleMobileMenu() {
@@ -1207,9 +1250,9 @@
       document.getElementById('formSuccess').classList.remove('hidden');
     }
 
-    // Initialize Team & Simulator on load
     renderTeam();
     updateSimulator();
+    loadCmsData();
   </script>
 </body>
 </html>
