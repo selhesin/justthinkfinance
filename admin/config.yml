@@ -2,67 +2,35 @@ backend:
   name: github
   repo: selhesin/justthinkfinance
   branch: main
+  base_url: https://justthinkfinance.com
+  auth_endpoint: api/auth
 
-media_folder: "assets/uploads"
-public_folder: "/assets/uploads"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
-  - name: "site_icerik"
-    label: "Site İçerik Yönetimi"
+  - name: "site_ayar"
+    label: "Site Yönetimi"
     files:
-      - name: "genel_icerik"
-        label: "Ana Sayfa, Hakkımızda & Ekip"
+      - name: "ana_icerik"
+        label: "Ana Sayfa ve Ekip Bilgileri"
         file: "data/content.json"
         fields:
-          - label: "Üst Duyuru Bandı"
-            name: "announcement"
-            widget: "string"
-            default: "2027 Mali Yılı Bütçe ve Finansal Raporlama Danışmanlığı Başvuruları Açıldı"
-
-          - label: "Hero (Giriş) Bölümü"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Ana Başlık", name: "title", widget: "string" }
-              - { label: "Alt Açıklama", name: "subtitle", widget: "text" }
-              - { label: "Birincil Buton Metni", name: "cta_primary", widget: "string" }
-              - { label: "Simülasyon Buton Metni", name: "cta_secondary", widget: "string" }
-
-          - label: "Hakkımızda Bölümü"
-            name: "about"
-            widget: "object"
-            fields:
-              - { label: "Bölüm Başlığı", name: "heading", widget: "string" }
-              - { label: "Kısa Özet", name: "lead", widget: "text" }
-              - { label: "Detaylı Hikaye / Yaklaşım", name: "body", widget: "text" }
-              - label: "Öne Çıkan Değerler"
-                name: "highlights"
-                widget: "list"
-                fields:
-                  - { label: "Başlık", name: "title", widget: "string" }
-                  - { label: "Açıklama", name: "desc", widget: "string" }
-
-          - label: "Hizmetlerimiz"
+          - { label: "Üst Rozet / Etiket", name: "badge", widget: "string", required: false }
+          - { label: "Ana Başlık", name: "title", widget: "string" }
+          - { label: "Alt Açıklama", name: "subtitle", widget: "text" }
+          - { label: "Hakkımızda Başlığı", name: "about_title", widget: "string", required: false }
+          - { label: "Hakkımızda Metni", name: "about_text", widget: "markdown" }
+          - label: "Hizmetler / Çözümler"
             name: "services"
             widget: "list"
             fields:
-              - { label: "Hizmet Başlığı", name: "title", widget: "string" }
-              - { label: "Kısa Açıklama", name: "description", widget: "text" }
-              - { label: "Etiket / Kategori", name: "tag", widget: "string" }
-
-          - label: "Ekip Kadrosu"
+              - { label: "Hizmet Adı", name: "name", widget: "string" }
+              - { label: "Açıklama", name: "description", widget: "text" }
+          - label: "Ekip Üyeleri"
             name: "team"
             widget: "list"
             fields:
               - { label: "Ad Soyad", name: "name", widget: "string" }
-              - { label: "Unvan / Rol", name: "role", widget: "string" }
-              - { label: "Uzmanlık Alanı", name: "specialty", widget: "string" }
-              - { label: "Kısa Biyografi", name: "bio", widget: "text" }
-
-          - label: "İletişim Bilgileri"
-            name: "contact"
-            widget: "object"
-            fields:
-              - { label: "E-posta", name: "email", widget: "string" }
-              - { label: "Telefon", name: "phone", widget: "string" }
-              - { label: "Ofis Konumu", name: "address", widget: "string" }
+              - { label: "Ünvan / Görev", name: "role", widget: "string" }
+              - { label: "Uzmanlık Özeti", name: "bio", widget: "text" }
