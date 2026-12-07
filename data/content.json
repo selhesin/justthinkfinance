@@ -21,7 +21,7 @@
   "team": [
     {
       "name": "Yavuz Selim Çimen",
-      "role": "Kurucu & Finansal Denetim / Ürün Mimarı",
+      "role": "Kurucu  Ortak & Finansal Denetim",
       "bio": "Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi."
     },
     {
@@ -30,13 +30,13 @@
       "bio": "Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları."
     },
     {
-      "name": "Fatih",
+      "name": "Fatih Tenikeci",
       "role": "Kurucu Ortak & Baş Yazılım Mimarı",
       "bio": "Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme."
     },
     {
-      "name": "Murat",
-      "role": "Kurucu Ortak & Matematiksel Modelleme",
+      "name": "Murat Oymak",
+      "role": "Danışman/Matematiksel Modelleme",
       "bio": "İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları."
     }
   ]
