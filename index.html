@@ -663,9 +663,13 @@
     };
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[m]));
+      return String(str || '').replace(/[&<>"']/g, function(m) {
+        if (m === '&') return '&';
+        if (m === '<') return '<';
+        if (m === '>') return '>';
+        if (m === '"') return '"';
+        return ''';
+      });
     }
 
     function getInitials(name) {
@@ -676,6 +680,7 @@
 
     function renderTeam() {
       const grid = document.getElementById('teamGrid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       const count = teamMembers.length;
@@ -1054,7 +1059,7 @@
         const cms = await res.json();
         applyCmsContent(cms);
       } catch (_) {
-        // Fallback to default/i18n content when data/content.json is absent
+        renderTeam();
       }
     }
 
