@@ -250,18 +250,12 @@
       </div>
 
       <!-- 5-Person Team Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/10 mb-10">
+      <div class="pb-8 border-b border-white/10 mb-10">
         <div>
           <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Yönetim & Danışmanlık Kadromuz</div>
           <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5" data-i18n="teamTitle">5 Kişilik Çekirdek Uzman Ekibimiz</h3>
           <p class="text-slate-400 text-sm mt-1" data-i18n="teamSub">Stratejik finans, bütçe kontrolü, veri analitiği ve süreç otomasyonunu tek çatı altında birleştiren ekibimiz.</p>
         </div>
-        <button onclick="openTeamEditorModal()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
-          </svg>
-          <span data-i18n="editTeamBtn">Ekip İsimlerini Özelleştir (5 Kişi)</span>
-        </button>
       </div>
 
       <!-- 5-Person Team Grid -->
@@ -612,89 +606,63 @@
     </div>
   </div>
 
-  <!-- 5-PERSON TEAM EDITOR MODAL -->
-  <div id="teamEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-navy-900 border border-white/15 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl my-8">
-      <button onclick="closeTeamEditorModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white" aria-label="Close">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <h3 class="font-display font-bold text-xl sm:text-2xl text-white" data-i18n="teamEdTitle">5 Kişilik Ekip Kadrosunu Düzenle</h3>
-      <p class="text-xs text-slate-400 mt-1" data-i18n="teamEdSub">İsimleri, unvanları ve kısa uzmanlık özetlerini güncelleyerek sayfaya anında uygulayabilirsiniz.</p>
-
-      <form id="teamEditorForm" onsubmit="saveTeamEdits(event)" class="mt-5 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
-        <div id="teamEditorFields" class="space-y-4"></div>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
-          <button type="button" onclick="resetTeamDefaults()" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-slate-300 hover:text-white hover:border-white/30 transition" data-i18n="teamResetBtn">
-            Varsayılanlara Sıfırla
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-xs transition" data-i18n="teamSaveBtn">
-            Değişiklikleri Kaydet
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     let currentLang = 'tr';
 
     const defaultTeamMembers = [
       {
-        name: "Kurucu Ortak 1",
-        roleTr: "Yönetici Ortak & Fractional CFO",
-        roleEn: "Managing Partner & Fractional CFO",
-        tagTr: "Stratejik Finans & Sermaye",
-        tagEn: "Strategic Finance & Capital",
-        bioTr: "Büyüme aşamasındaki şirketlerde sermaye tahsisi, fiyatlama stratejisi ve yönetim kurulu finansal liderliği süreçlerini yönetir.",
-        bioEn: "Leads capital allocation, pricing strategy, and board-level financial leadership for high-growth enterprises.",
+        name: "Yavuz Selim Çimen",
+        roleTr: "Kurucu & Fractional CFO",
+        roleEn: "Founder & Fractional CFO",
+        tagTr: "Stratejik Finans & Bütçe",
+        tagEn: "Strategic Finance & FP&A",
+        bioTr: "Bütçe planlama, nakit akışı modelleme, yönetim raporlaması ve finansal karar desteği.",
+        bioEn: "Budget planning, cash flow modeling, management reporting, and financial decision support.",
         accent: "emerald"
       },
       {
-        name: "Kurucu Ortak 2",
+        name: "Uzman 2 Ad Soyad",
         roleTr: "Bütçe & Nakit Akışı Direktörü",
         roleEn: "Director of FP&A & Cash Flow",
         tagTr: "13 Haftalık Nakit & Bütçe",
         tagEn: "13-Week Cash & Budgeting",
-        bioTr: "Dinamik bütçe modelleri, işletme sermayesi optimizasyonu ve çok senaryolu nakit projeksiyon kurgularına liderlik eder.",
-        bioEn: "Architects dynamic budget models, working capital optimization, and multi-scenario cash flow projections.",
+        bioTr: "Dinamik bütçe modelleri, işletme sermayesi ve nakit projeksiyon kurguları.",
+        bioEn: "Dynamic budget models, working capital, and cash projection frameworks.",
         accent: "amber"
       },
       {
-        name: "Kıdemli Danışman 3",
+        name: "Uzman 3 Ad Soyad",
         roleTr: "Finansal Analiz & BI Lideri",
         roleEn: "Financial Analytics & BI Lead",
-        tagTr: "Power BI & KPI Kokpitleri",
-        tagEn: "Power BI & KPI Cockpits",
-        bioTr: "ERP ve muhasebe verilerini yönetici karar destek panellerine, ürün bazlı marj ve kârlılık analizlerine dönüştürür.",
-        bioEn: "Transforms raw ERP and ledger data into executive BI cockpits and SKU-level profitability analytics.",
+        tagTr: "BI & KPI Kokpitleri",
+        tagEn: "BI & KPI Cockpits",
+        bioTr: "ERP ve mizan verilerinden ürün/kanal kârlılık ve yönetici KPI raporları.",
+        bioEn: "Product/channel profitability and executive KPI reports from ERP and trial balances.",
         accent: "sky"
       },
       {
-        name: "Kıdemli Danışman 4",
-        roleTr: "İç Kontrol & Süreç Otomasyonu Uzmanı",
-        roleEn: "Internal Controls & Automation Specialist",
-        tagTr: "Otomasyon & Risk Kontrol",
-        tagEn: "Automation & Risk Control",
-        bioTr: "Satın alma onay matrisleri, stok-maliyet mutabakat sistemleri ve hatasız finansal veri iş akışları tasarlar.",
-        bioEn: "Designs procurement approval matrices, inventory-cost reconciliation frameworks, and automated finance workflows.",
+        name: "Uzman 4 Ad Soyad",
+        roleTr: "İç Kontrol & Süreç Otomasyonu",
+        roleEn: "Internal Controls & Automation",
+        tagTr: "Otomasyon & Mutabakat",
+        tagEn: "Automation & Reconciliation",
+        bioTr: "Onay matrisleri, mutabakat kurguları ve hatasız veri otomasyon akışları.",
+        bioEn: "Approval matrices, reconciliation frameworks, and automated data workflows.",
         accent: "purple"
       },
       {
-        name: "Kıdemli Danışman 5",
-        roleTr: "Kurumsal Finansman & Fizibilite Danışmanı",
-        roleEn: "Corporate Finance & Feasibility Advisor",
-        tagTr: "Yatırım & Değerleme",
-        tagEn: "Investment & Valuation",
-        bioTr: "Yatırım fizibilite raporları, banka finansman dosyaları ve yeni pazar genişleme modellerini yapılandırır.",
-        bioEn: "Structures investment feasibility models, bank financing packages, and market expansion business cases.",
+        name: "Uzman 5 Ad Soyad",
+        roleTr: "Kurumsal Finansman & Fizibilite",
+        roleEn: "Corporate Finance & Feasibility",
+        tagTr: "Yatırım & Fizibilite",
+        tagEn: "Investment & Feasibility",
+        bioTr: "Yatırım fizibilite modelleri, finansman dosyaları ve büyüme analizleri.",
+        bioEn: "Investment feasibility models, financing packages, and growth analyses.",
         accent: "teal"
       }
     ];
 
-    let teamMembers = JSON.parse(localStorage.getItem('jtf_team_v1')) || JSON.parse(JSON.stringify(defaultTeamMembers));
+    let teamMembers = JSON.parse(JSON.stringify(defaultTeamMembers));
 
     const accentStyles = {
       emerald: { badge: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30", avatar: "from-emerald-500 to-teal-700" },
@@ -763,64 +731,6 @@
       });
     }
 
-    function openTeamEditorModal() {
-      const container = document.getElementById('teamEditorFields');
-      container.innerHTML = '';
-
-      teamMembers.forEach((m, i) => {
-        const block = document.createElement('div');
-        block.className = 'bg-navy-950/75 border border-white/10 rounded-xl p-4 space-y-2.5';
-        block.innerHTML = `
-          <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Üye #${i + 1}</div>
-          <div class="grid sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad</label>
-              <input type="text" id="tm_name_${i}" value="${escapeHtml(m.name)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Unvan (TR)</label>
-              <input type="text" id="tm_role_${i}" value="${escapeHtml(m.roleTr)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Kısa Uzmanlık Özeti (TR)</label>
-            <input type="text" id="tm_bio_${i}" value="${escapeHtml(m.bioTr)}" required class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-        `;
-        container.appendChild(block);
-      });
-
-      const modal = document.getElementById('teamEditorModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTeamEditorModal() {
-      const modal = document.getElementById('teamEditorModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveTeamEdits(e) {
-      e.preventDefault();
-      teamMembers = teamMembers.map((m, i) => ({
-        ...m,
-        name: document.getElementById(`tm_name_${i}`).value.trim() || m.name,
-        roleTr: document.getElementById(`tm_role_${i}`).value.trim() || m.roleTr,
-        bioTr: document.getElementById(`tm_bio_${i}`).value.trim() || m.bioTr
-      }));
-      localStorage.setItem('jtf_team_v1', JSON.stringify(teamMembers));
-      renderTeam();
-      closeTeamEditorModal();
-    }
-
-    function resetTeamDefaults() {
-      teamMembers = JSON.parse(JSON.stringify(defaultTeamMembers));
-      localStorage.removeItem('jtf_team_v1');
-      renderTeam();
-      closeTeamEditorModal();
-    }
-
     function openConsultWithMember(memberName) {
       openConsultModal();
       const notes = document.getElementById('fNotesInput');
@@ -868,11 +778,6 @@
         teamEyebrow: "Yönetim & Danışmanlık Kadromuz",
         teamTitle: "5 Kişilik Çekirdek Uzman Ekibimiz",
         teamSub: "Stratejik finans, bütçe kontrolü, veri analitiği ve süreç otomasyonunu tek çatı altında birleştiren ekibimiz.",
-        editTeamBtn: "Ekip İsimlerini Özelleştir (5 Kişi)",
-        teamEdTitle: "5 Kişilik Ekip Kadrosunu Düzenle",
-        teamEdSub: "İsimleri, unvanları ve kısa uzmanlık özetlerini güncelleyerek sayfaya anında uygulayabilirsiniz.",
-        teamResetBtn: "Varsayılanlara Sıfırla",
-        teamSaveBtn: "Değişiklikleri Kaydet",
         servicesEyebrow: "Uzmanlık Alanlarımız",
         servicesTitle: "Şirketiniz İçin Ölçülebilir Finansal Çözümler",
         servicesSub: "Günlük muhasebe operasyonlarının ötesine geçerek yönetim kuruluna doğrudan stratejik içgörü sağlayan modüler danışmanlık yapısı.",
@@ -984,11 +889,6 @@
         teamEyebrow: "Leadership & Advisory Team",
         teamTitle: "Our 5-Person Core Advisory Team",
         teamSub: "A multidisciplinary leadership team uniting strategic finance, FP&A, BI analytics, and process automation.",
-        editTeamBtn: "Customize Team Names (5 Members)",
-        teamEdTitle: "Edit 5-Member Leadership Roster",
-        teamEdSub: "Update names, titles, and short bios to reflect your exact leadership team immediately.",
-        teamResetBtn: "Reset Defaults",
-        teamSaveBtn: "Save Changes",
         servicesEyebrow: "Core Practice Areas",
         servicesTitle: "Measurable Financial Solutions for Your Business",
         servicesSub: "Modular advisory designed to go beyond routine bookkeeping and equip leadership boards with actionable strategic foresight.",
@@ -1079,7 +979,7 @@
         const aboutEl = document.getElementById('aboutCmsText');
         if (aboutEl) aboutEl.textContent = cms.about || cms.about_text;
       }
-      if (Array.isArray(cms.team) && cms.team.length > 0 && !localStorage.getItem('jtf_team_v1')) {
+      if (Array.isArray(cms.team) && cms.team.length > 0) {
         const accents = ['emerald', 'amber', 'sky', 'purple', 'teal'];
         teamMembers = cms.team.slice(0, 5).map((item, i) => ({
           name: item.name || `Üye ${i + 1}`,
