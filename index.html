@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="tr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JustThinkFinance | Management Consulting, Financial Analysis & Fractional CFO</title>
-  <meta name="description" content="JustThinkFinance — Corporate financial reporting, budget planning, cash flow management, and Fractional CFO advisory for businesses." />
+  <title>JustThinkFinance | Rakamların Ötesinde; Gelecek Çok Yakında</title>
+  <meta name="description" content="JustThinkFinance — Finansal analizi matematik ve istatistikle birleştiren; mali tablolar, finansal tablolar denetimi, maliyet-stok analizi, gider tasnifleri ve IFRS/TFRS karar destek platformu." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -16,21 +16,17 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            navy: {
-              950: '#060B19',
-              900: '#0B132B',
-              800: '#1C2541',
-              700: '#2A365C',
-            },
-            emerald: {
-              500: '#10B981',
-              600: '#059669',
-            },
-            amber: {
-              500: '#F59E0B',
-              600: '#D97706',
+            brand: {
+              50: '#F4F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              900: '#0F172A',
             }
           }
         }
@@ -38,1101 +34,1213 @@
     }
   </script>
   <style>
-    body {
-      background-color: #060B19;
-      color: #F8FAFC;
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #F4F9FF;
+      color: #0F172A;
     }
-    .glass-card {
-      background: rgba(28, 37, 65, 0.45);
+    #matrixRainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.36;
+    }
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.18);
     }
-    .glass-card-hover {
-      transition: all 0.25s ease;
+    .app-tile {
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .glass-card-hover:hover {
-      border-color: rgba(16, 185, 129, 0.45);
-      transform: translateY(-3px);
-      box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.6);
-    }
-    input[type="range"] {
-      accent-color: #10B981;
+    .app-tile:hover {
+      transform: translateY(-4px);
+      border-color: #0284C7;
+      box-shadow: 0 18px 34px -14px rgba(2, 132, 199, 0.22);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-white">
+<body class="antialiased selection:bg-sky-600 selection:text-white">
 
-  <!-- NAVIGATION -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
-          </svg>
+  <!-- SCROLL-REACTIVE FINANCIAL DATA MATRIX BACKGROUND -->
+  <canvas id="matrixRainCanvas"></canvas>
+
+  <div class="content-layer">
+    <!-- TOP COMPACT HORIZONTAL FX & CBRT POLICY RATE TICKER -->
+    <div class="bg-slate-900 text-slate-100 border-b border-sky-500/25 text-xs">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-8 sm:h-9 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-3 sm:gap-6 font-mono text-[10px] sm:text-[11px]">
+          <span class="inline-flex items-center gap-1.5 text-sky-300 font-semibold">
+            <span id="liveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="tickerTag">PİYASA ÖZETİ</span>
+          </span>
+          <span>USD/TRY: <strong id="tickUsd" class="text-white">43,85</strong></span>
+          <span>EUR/TRY: <strong id="tickEur" class="text-white">47,62</strong></span>
+          <span><span data-i18n="tickerCbrt">TCMB Politika Faizi:</span> <strong id="tickRate" class="text-sky-300">%36,00</strong></span>
         </div>
-        <div>
-          <span id="brandLogoText" class="font-display font-extrabold text-xl tracking-tight text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
-          <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400" data-i18n="brandTag">Strategic Finance Advisory</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-emerald-400 transition" data-i18n="navAbout">About Us</a>
-        <a href="#services" class="hover:text-emerald-400 transition" data-i18n="navServices">Services</a>
-        <a href="#simulator" class="hover:text-emerald-400 transition" data-i18n="navSimulator">Cash Runway Simulator</a>
-        <a href="#methodology" class="hover:text-emerald-400 transition" data-i18n="navMethod">Methodology</a>
-        <a href="#compliance" class="hover:text-emerald-400 transition" data-i18n="navScope">Service Scope</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-emerald-400 transition">
-          TR
-        </button>
-        <button onclick="openConsultModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="navCta">
-          Book Discovery Call
-        </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-3">
-      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navAbout">About Us</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navServices">Services</a>
-      <a href="#simulator" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navSimulator">Cash Runway Simulator</a>
-      <a href="#methodology" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navMethod">Methodology</a>
-      <a href="#compliance" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-emerald-400" data-i18n="navScope">Service Scope</a>
-      <button onclick="toggleMobileMenu(); openConsultModal();" class="w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-semibold text-sm" data-i18n="navCta">
-        Book Discovery Call
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-emerald-500/10 blur-[130px] rounded-full pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="heroBadge">FinTech & RegTech Solutions</span>
-          </div>
-          <h1 id="heroMainTitle" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white" data-i18n="heroTitle">
-            Just Think Finance
-          </h1>
-          <p id="heroMainDesc" class="text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
-            e-Ledger Analytics, VUK/TMS-Compliant Audit, Benford Anomaly Detection & Monte Carlo Financial Risk Modeling
-          </p>
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <button onclick="openConsultModal()" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25" data-i18n="heroPrimaryCta">
-              Schedule Free Discovery Call
-            </button>
-            <a href="#simulator" class="px-6 py-3.5 rounded-xl glass-card hover:border-white/25 text-white font-semibold text-sm transition flex items-center gap-2" data-i18n="heroSecondaryCta">
-              <span>Simulate Cash Runway</span>
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-          </div>
-          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg">
-            <div>
-              <div class="font-display font-bold text-2xl text-white">100%</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">Decision-Grade Reporting</div>
-            </div>
-            <div>
-              <div class="font-display font-bold text-2xl text-emerald-400" data-i18n="stat2Num">12 Mo</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Rolling Cash Projections</div>
-            </div>
-            <div>
-              <div class="font-display font-bold text-2xl text-amber-400">360°</div>
-              <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Margin & Cost Governance</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Executive Dashboard Cockpit Preview -->
-        <div class="lg:col-span-5">
-          <div class="glass-card rounded-2xl p-6 shadow-2xl border border-white/15 relative">
-            <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <div>
-                <div class="text-xs uppercase tracking-wider text-slate-400" data-i18n="cardHeader">Executive Finance Cockpit</div>
-                <div class="font-display font-bold text-base text-white mt-0.5" data-i18n="cardSubHeader">Q4 Financial Performance Summary</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-semibold">+18.4% EBITDA</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 my-5">
-              <div class="bg-navy-950/70 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="kpi1Label">Net Operating Cash Flow</div>
-                <div class="font-display font-bold text-xl text-white mt-1">₺1.420.000</div>
-                <div class="text-[11px] text-emerald-400 mt-1" data-i18n="kpi1Sub">▲ Above budget +11.2%</div>
-              </div>
-              <div class="bg-navy-950/70 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="kpi2Label">Cash Runway</div>
-                <div class="font-display font-bold text-xl text-amber-400 mt-1" data-i18n="kpi2Val">14.5 Months</div>
-                <div class="text-[11px] text-slate-400 mt-1" data-i18n="kpi2Sub">Healthy liquidity buffer</div>
-              </div>
-            </div>
-
-            <div class="space-y-3 bg-navy-950/60 rounded-xl p-4 border border-white/5">
-              <div class="flex justify-between text-xs">
-                <span class="text-slate-300" data-i18n="bar1">Gross Margin Target</span>
-                <span class="font-semibold text-emerald-400">42.8% / 40.0%</span>
-              </div>
-              <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 86%"></div>
-              </div>
-
-              <div class="flex justify-between text-xs pt-2">
-                <span class="text-slate-300" data-i18n="bar2">Working Capital Efficiency</span>
-                <span class="font-semibold text-amber-400">78.0%</span>
-              </div>
-              <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" style="width: 78%"></div>
-              </div>
-            </div>
-
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-              <span data-i18n="cardFooter">JustThinkFinance BI & Budget Engine</span>
-              <span class="text-emerald-400 font-medium" data-i18n="cardLive">● Live Scenario</span>
-            </div>
-          </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="toggleTickerStream()" id="tickerPlayBtn" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-sky-200 transition">
+            CANLI
+          </button>
+          <button onclick="openRateEditor()" class="px-2 py-0.5 rounded bg-sky-600/30 hover:bg-sky-600/50 text-[10px] font-semibold text-white transition" data-i18n="tickerEdit">
+            Güncelle
+          </button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ABOUT US & CORE TEAM -->
-  <section id="about" class="py-20 bg-navy-900/45 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 items-start mb-16">
-        <div class="lg:col-span-6 space-y-5">
-          <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="aboutEyebrow">About Us</div>
-          <h2 id="aboutMainTitle" class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight" data-i18n="aboutTitle">
-            About Us
+    <!-- INLINE RATE EDITOR BAR -->
+    <div id="rateEditorBar" class="hidden bg-sky-950 text-white border-b border-sky-400/30 py-2.5 px-4 text-xs">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-1.5">USD/TRY:
+            <input id="editUsd" type="number" step="0.01" value="43.85" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
+          </label>
+          <label class="flex items-center gap-1.5">EUR/TRY:
+            <input id="editEur" type="number" step="0.01" value="47.62" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
+          </label>
+          <label class="flex items-center gap-1.5">TCMB (%):
+            <input id="editRate" type="number" step="0.25" value="36.00" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="saveRates()" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold" data-i18n="saveBtn">Kaydet</button>
+          <button onclick="closeRateEditor()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20" data-i18n="cancelBtn">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+        <a href="#" class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-600 to-blue-800 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+            </svg>
+          </div>
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 truncate">
+            Just<span class="text-sky-600">Think</span>Finance
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#vision" class="hover:text-sky-600 transition" data-i18n="navVision">Vizyonumuz</a>
+          <a href="#services" class="hover:text-sky-600 transition" data-i18n="navServices">Hizmetlerimiz</a>
+          <a href="#why-us" class="hover:text-sky-600 transition" data-i18n="navWhyUs">Neden Biz?</a>
+          <a href="#team" class="hover:text-sky-600 transition" data-i18n="navTeam">Ekibimiz</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-md border border-sky-200 bg-sky-50/80 text-[11px] font-bold text-sky-800 hover:bg-sky-100 transition">
+            EN
+          </button>
+          <button onclick="openConsultModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition shadow-sm" data-i18n="navCta">
+            Görüşme Planla
+          </button>
+          <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 rounded-lg text-slate-700 hover:bg-sky-50" aria-label="Menü">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-3.5 space-y-1.5 text-sm">
+        <a href="#vision" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navVision">Vizyonumuz</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navServices">Hizmetlerimiz</a>
+        <a href="#why-us" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navWhyUs">Neden Biz?</a>
+        <a href="#team" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navTeam">Ekibimiz</a>
+      </div>
+    </header>
+
+    <!-- 1. HERO & VISION -->
+    <section id="vision" class="pt-7 pb-10 sm:pt-10 sm:pb-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-sky-200 text-sky-700 text-[11px] sm:text-xs font-semibold shadow-sm mb-3.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
+          <span data-i18n="heroBadge">Finansal Analiz • Matematik & İstatistik • Karar Destek</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-[26px] sm:text-4xl lg:text-[48px] text-slate-900 leading-[1.18] tracking-tight">
+          <span data-i18n="heroTitlePre">Rakamların Ötesinde;</span>
+          <span class="relative inline-block text-sky-600 px-1">
+            <span data-i18n="heroTitleHighlight">Gelecek Çok Yakında.</span>
+            <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-sky-300/85 -z-10" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none">
+              <path d="M3 10.5C58 3.5 154 2.5 217 9.5" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+
+        <p class="mt-3.5 text-sm sm:text-base lg:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed" data-i18n="heroDesc">
+          Finansal analizin matematik ve istatistikle bir araya geldiği yapımızda; gelecekteki stratejik kararların karar vericilere en doğru ve anlaşılır şekilde raporlanması için mali tablolar, finansal tablolar denetimi, maliyet-stok analizi, gider tasnifleri ve IFRS/TFRS çözümleri sunuyoruz.
+        </p>
+
+        <!-- VISION CARD -->
+        <div class="mt-6 sm:mt-8 glass-surface rounded-2xl p-5 sm:p-7 text-left border-l-4 border-l-sky-600 shadow-sm max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 text-sky-700 font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+            <span data-i18n="visionLabel">Vizyonumuz</span>
+          </div>
+          <h2 class="font-display font-bold text-lg sm:text-2xl text-slate-900 mb-2" data-i18n="visionHeading">
+            Matematiksel Finansal Analiz ve Karar Raporlamasında Küresel Standart
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutLead">
-            JustThinkFinance was founded on a "Lean Finance" philosophy—eliminating bloated spreadsheets and backward-looking bureaucracy in favor of crystal-clear, actionable intelligence.
-          </p>
-          <p id="aboutCmsText" class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutBody">
-            We combine financial audit, tax legislation, software architecture, and stochastic mathematics to build autonomous audit and decision-support systems for enterprises.
+          <p class="text-xs sm:text-base text-slate-600 leading-relaxed" data-i18n="visionText">
+            Finansal analizi matematik, istatistik ve yazılım mimarisiyle tek bir akıllı sistemde birleştirerek; karar vericilerin geleceğe dönük yatırımlarını, maliyet kırılımlarını ve risklerini en yüksek doğrulukla raporlayan öncü finansal analitik ve karar destek platformu olmak.
           </p>
         </div>
 
-        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-          <div class="glass-card rounded-2xl p-5">
-            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-display font-bold text-sm mb-3">01</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val1Title">Radical Clarity</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val1Desc">We replace hundred-page static reports with executive summaries designed for immediate action.</p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href="#xml-demo" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-sky-600/20" data-i18n="heroPrimaryCta">
+            Satış Faturası Demosunu Dene
+          </a>
+          <button onclick="openConsultModal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-semibold text-xs sm:text-sm transition" data-i18n="heroSecondaryCta">
+            Görüşme Talebi Oluştur
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE DEMO SECTION: SALES INVOICE XML ANALYZER -->
+    <section id="xml-demo" class="py-12 sm:py-14 bg-white/90 border-y border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="xmlEyebrow">Canlı Program Demosu</div>
+            <h2 class="font-display font-bold text-xl sm:text-3xl text-slate-900 mt-1" data-i18n="xmlTitle">Satış Faturaları Analizi (UBL-TR XML)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl" data-i18n="xmlSub">
+              UBL-TR satış faturası <code>.xml</code> dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.
+            </p>
           </div>
-          <div class="glass-card rounded-2xl p-5">
-            <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-display font-bold text-sm mb-3">02</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val2Title">Fractional Agility</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val2Desc">Senior financial leadership that scales dynamically with your business without fixed executive overhead.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
+              <span data-i18n="xmlMaxLabel">Maks. Fatura:</span>
+              <input id="maxInvoicesInput" type="number" min="1" max="100" value="10" onchange="updateMaxInvoiceLimit()" class="w-14 px-1.5 py-0.5 rounded bg-white border border-sky-300 text-center font-mono text-xs text-slate-900" />
+            </label>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
+              <span data-i18n="xmlQuotaLabel">Yüklü:</span> <span id="xmlCountBadge">0 / 10</span>
+            </span>
+            <button onclick="exportXmlCsv()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" data-i18n="xmlExportBtn">
+              CSV İndir
+            </button>
+            <button onclick="clearXmlInvoices()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition" data-i18n="xmlResetBtn">
+              Temizle
+            </button>
           </div>
-          <div class="glass-card rounded-2xl p-5">
-            <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-display font-bold text-sm mb-3">03</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val3Title">Strict Confidentiality</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val3Desc">All financial datasets and commercial metrics are governed by strict NDA and data-security standards.</p>
+        </div>
+
+        <!-- PRIVACY & KVKK CONSENT BOX -->
+        <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 sm:p-5 mb-6">
+          <div class="flex items-start gap-3">
+            <input id="kvkkConsentCheck" type="checkbox" onchange="toggleXmlUploadState()" class="mt-1 w-4 h-4 rounded border-sky-400 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+            <label for="kvkkConsentCheck" class="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer">
+              <strong class="text-slate-900" data-i18n="kvkkTitle">Veri Gizliliği Sözleşmesi Onayı:</strong>
+              <span data-i18n="kvkkBody">
+                Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.
+              </span>
+            </label>
           </div>
-          <div class="glass-card rounded-2xl p-5">
-            <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center font-display font-bold text-sm mb-3">04</div>
-            <h3 class="font-display font-bold text-base text-white mb-1.5" data-i18n="val4Title">Measurable Impact</h3>
-            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="val4Desc">Every advisory mandate is anchored to concrete KPIs including cash conversion and margin expansion.</p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <label id="xmlDropLabel" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold opacity-50 pointer-events-none transition cursor-pointer shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="xmlUploadBtnText">XML Satış Faturası Seç</span>
+              <input id="xmlFileInput" type="file" accept=".xml,text/xml" multiple disabled onchange="handleXmlFiles(event)" class="hidden" />
+            </label>
+
+            <button id="xmlSampleBtn" type="button" disabled onclick="loadSampleXmlInvoice()" class="px-4 py-2 rounded-xl bg-white border border-sky-300 text-sky-800 text-xs sm:text-sm font-semibold opacity-50 pointer-events-none hover:bg-sky-100 transition" data-i18n="xmlSampleBtn">
+              Örnek XML Faturayı Analiz Et
+            </button>
+
+            <span id="xmlStatusMsg" class="text-xs text-slate-500" data-i18n="xmlStatusLocked">
+              Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI SUMMARY STRIP -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiInvCount">İşlenen Fatura Sayısı</div>
+            <div id="statInvCount" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">0 / 10</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalQty">Toplam Kalem Miktarı</div>
+            <div id="statTotalQty" class="font-display font-extrabold text-xl sm:text-2xl text-sky-700 mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalMatrah">Toplam Matrah</div>
+            <div id="statTotalMatrah" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-1">0,00</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalKdv">Toplam KDV</div>
+            <div id="statTotalKdv" class="font-display font-extrabold text-lg sm:text-xl text-sky-800 mt-1">0,00</div>
+          </div>
+        </div>
+
+        <!-- PARTY SUMMARY BAR -->
+        <div id="partySummaryCard" class="rounded-2xl border border-sky-100 bg-sky-50/50 p-4 mb-5 grid md:grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblSupplier">Satıcı Firma</span>
+            <div id="summarySupplier" class="font-semibold text-slate-900">—</div>
+          </div>
+          <div>
+            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblCustomer">Alıcı Firma</span>
+            <div id="summaryCustomer" class="font-semibold text-slate-900">—</div>
+          </div>
+        </div>
+
+        <!-- DETAILED LINE & INVOICE TABLE -->
+        <div class="rounded-2xl border border-sky-100 bg-white overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+            <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900" data-i18n="tblTitle">Satış Faturası Kalem & Taraf Analiz Tablosu</h3>
+            <span class="text-[11px] text-slate-500 hidden sm:inline" data-i18n="tblSub">Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 border-b border-sky-100">
+                <tr>
+                  <th class="py-2.5 px-4" data-i18n="thBuyer">Alıcı Firma</th>
+                  <th class="py-2.5 px-3" data-i18n="thSeller">Satıcı Firma</th>
+                  <th class="py-2.5 px-3" data-i18n="thItem">Kalem Adı</th>
+                  <th class="py-2.5 px-3 text-right" data-i18n="thQty">Miktar</th>
+                  <th class="py-2.5 px-3 text-right" data-i18n="thMatrah">Matrah</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="thKdv">KDV</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody" class="divide-y divide-sky-50 text-slate-800">
+                <tr>
+                  <td colspan="6" class="py-8 px-4 text-center text-slate-400" data-i18n="tblEmpty">
+                    Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Team Header -->
-      <div class="pb-8 border-b border-white/10 mb-10">
-        <div>
-          <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Leadership & Advisory Team</div>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5" data-i18n="teamTitle">Our Core Advisory Team</h3>
-          <p class="text-slate-400 text-sm mt-1" data-i18n="teamSub">A multidisciplinary team uniting financial audit, tax legislation, software architecture, and stochastic modeling.</p>
-        </div>
-      </div>
-
-      <!-- Team Grid -->
-      <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">YÇ</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border-emerald-500/30" data-i18n="m1Tag">Tax, VUK/TMS & Audit</span>
-            </div>
-            <h4 class="font-display font-bold text-lg text-white">Yavuz Selim Çimen</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m1Role">Co-Founder & Financial Audit</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m1Bio">Tax legislation, VUK/TMS, VAT refund and full certification audit workflows, and product strategy.</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Yavuz Selim Çimen')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
-          </div>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">YE</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-amber-500/15 text-amber-400 border-amber-500/30" data-i18n="m2Tag">Accounting & Finance</span>
-            </div>
-            <h4 class="font-display font-bold text-lg text-white">Yunus Emre Polat</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m2Role">Co-Founder & Accounting / Finance</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m2Bio">Financial reporting, corporate accounting processes, and field operations.</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Yunus Emre Polat')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
-          </div>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">FT</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-sky-500/15 text-sky-400 border-sky-500/30" data-i18n="m3Tag">Software Architecture</span>
-            </div>
-            <h4 class="font-display font-bold text-lg text-white">Fatih Tenikeci</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m3Role">Co-Founder & Principal Software Architect</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m3Bio">System architecture, data pipelines, cloud infrastructure, and software development.</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Fatih Tenikeci')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
-          </div>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-700 flex items-center justify-center font-display font-extrabold text-base text-white shadow-lg shrink-0">MO</div>
-              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold bg-purple-500/15 text-purple-400 border-purple-500/30" data-i18n="m4Tag">Mathematical Modeling</span>
-            </div>
-            <h4 class="font-display font-bold text-lg text-white">Murat Oymak</h4>
-            <div class="text-xs font-semibold text-emerald-400 mt-0.5" data-i18n="m4Role">Advisor / Mathematical Modeling</div>
-            <p class="text-xs text-slate-300 mt-3 leading-relaxed" data-i18n="m4Bio">Research Assistant in Mathematics Engineering at ITU — Benford analytics, stochastic processes, and Monte Carlo simulations.</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">JustThinkFinance</span>
-            <button type="button" onclick="openConsultWithMember('Murat Oymak')" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition" data-i18n="teamBookBtn">Book Advisor →</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES SECTION -->
-  <section id="services" class="py-20 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-14">
-        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="servicesEyebrow">Core Practice Areas</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="servicesTitle">Measurable Financial Solutions for Your Business</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="servicesSub">Modular advisory designed to go beyond routine bookkeeping and equip leadership boards with actionable strategic foresight.</p>
-      </div>
-
-      <div id="servicesGrid" class="grid md:grid-cols-2 gap-6">
-        <div class="glass-card glass-card-hover rounded-2xl p-7">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv1Title">Audit Engine</h3>
-          <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv1Desc">
-            Automated trial balance, VAT cross-checking, and regulatory compliance analysis across journal and general ledger entries.
+    <!-- 3. SERVICES & PROGRAMS SECTION -->
+    <section id="services" class="py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="servicesEyebrow">Hizmetlerimiz & Programlarımız</div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1.5" data-i18n="servicesTitle">Mali Tablolar, Finansal Tablolar Denetimi ve Analitik Çözümler</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2.5" data-i18n="servicesSub">
+            Finansal analizin matematik ve istatistikle birleştiği modüllerimizle karar vericilere gelecekteki stratejik adımlar için net raporlar sunuyoruz.
           </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv1Li1">• Monthly Management Information Pack (MIS)</li>
-            <li data-i18n="srv1Li2">• Customer, Channel & Product Margin Breakdown</li>
-            <li data-i18n="srv1Li3">• Automated Executive KPI Scorecards</li>
-          </ul>
         </div>
 
-        <div class="glass-card glass-card-hover rounded-2xl p-7">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv2Title">Benford's Law & Anomaly Detection</h3>
-          <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv2Desc">
-            Analytical infrastructure detecting statistical deviations and potential fraud or error risks early in accounting records.
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv2Li1">• Budget vs. Actual Variance Analysis</li>
-            <li data-i18n="srv2Li2">• Bull / Base / Bear Scenario Modeling</li>
-            <li data-i18n="srv2Li3">• Working Capital & Cash Conversion Optimization</li>
-          </ul>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- 1. MALI TABLOLAR PROGRAMI -->
+          <button type="button" onclick="openModuleConsult('Mali Tablolar Programı')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between border-2 border-sky-300/70">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">Program</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srvMaliTablolar">Mali Tablolar</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srvMaliTablolarDesc">
+                Bilanço, gelir tablosu, oran/trend analizi ve karar vericilere sunulan yönetici mali tablolar raporlama programı.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
 
-        <div class="glass-card glass-card-hover rounded-2xl p-7">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv3Title">Monte Carlo Cash Flow & Credit Risk</h3>
-          <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv3Desc">
-            Probabilistic scenario simulations modeling liquidity stress and probability of default (PD).
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv3Li1">• Bank & Investor Readiness Presentations</li>
-            <li data-i18n="srv3Li2">• Capital Expenditure ROI / IRR Modeling</li>
-            <li data-i18n="srv3Li3">• Expansion & New Market Feasibility Studies</li>
-          </ul>
-        </div>
+          <!-- 2. FINANSAL TABLOLAR DENETIMI -->
+          <button type="button" onclick="openModuleConsult('Finansal Tablolar Denetimi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">Denetim</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv1Title">Finansal Tablolar Denetimi</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv1Desc">
+                Mali tabloların tutarlılık, sapma ve istatistiksel doğruluk kontrolü ile karar vericilere güvenilir raporlama altyapısı.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
 
-        <div class="glass-card glass-card-hover rounded-2xl p-7">
-          <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <h3 class="font-display font-bold text-xl text-white" data-i18n="srv4Title">Internal Controls & Process Automation</h3>
-          <p class="text-slate-300 text-sm mt-2.5 leading-relaxed" data-i18n="srv4Desc">
-            We eliminate manual spreadsheet errors by designing procurement approval matrices, cost reconciliation workflows, and automated data pipelines.
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-400">
-            <li data-i18n="srv4Li1">• Expense & Procurement Authorization Matrices</li>
-            <li data-i18n="srv4Li2">• Automated Reconciliation & Validation Templates</li>
-            <li data-i18n="srv4Li3">• Operational Leakage & Risk Controls</li>
-          </ul>
+          <!-- 3. MALIYET ANALIZI & STOK ANALIZI -->
+          <button type="button" onclick="openModuleConsult('Maliyet Analizi & Stok Analizi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">Maliyet • Stok</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv2Title">Maliyet Analizi & Stok Analizi</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv2Desc">
+                Kalem bazlı maliyet kırılımları, birim maliyet sapmaları, stok hareketleri ve kârlılık optimizasyon analizleri.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
+
+          <!-- 4. IC KONTROL & GIDER TASNIFLERI -->
+          <button type="button" onclick="openModuleConsult('İç Kontrol & Gider Tasnifleri')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">İç Kontrol • Gider</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv3Title">İç Kontrol & Gider Tasnifleri</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv3Desc">
+                Gider tasnifleri, masraf merkezi dağılımları, onay kuralları ve operasyonel sapmaları önleyen iç kontrol kurguları.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
+
+          <!-- 5. IFRS / TFRS RAPORLAMA -->
+          <button type="button" onclick="openModuleConsult('IFRS / TFRS Finansal Raporlama')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">IFRS • TFRS</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv4Title">IFRS / TFRS Raporlama</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv4Desc">
+                IFRS ve TFRS standartlarına uyumlu finansal tablo düzenlemeleri, değerleme yaklaşımları ve yönetici raporları.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
+
+          <!-- 6. ISTATISTIKSEL ANOMALI & BENFORD -->
+          <button type="button" onclick="openModuleConsult('İstatistiksel Anomali & Benford Analizi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">İstatistik</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv5Title">İstatistiksel Anomali Analizi</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv5Desc">
+                Benford yasası ve dağılım testleriyle finansal veri setlerindeki sıra dışı sapmaların erken tespiti.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
+
+          <!-- 7. OLASILIKSAL & MONTE CARLO MODELLEME -->
+          <button type="button" onclick="openModuleConsult('Olasılıksal & Monte Carlo Modelleme')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">Matematik</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv6Title">Monte Carlo & Senaryo Analizi</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv6Desc">
+                Gelecekteki kararlara ışık tutan olasılıksal senaryo simülasyonları, risk dağılımları ve projeksiyonlar.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
+
+          <!-- 8. KARAR DESTEK & YONETICI RAPORLAMA -->
+          <button type="button" onclick="openModuleConsult('Karar Destek & Yönetici Raporlama')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">Karar Destek</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="srv7Title">Karar Destek & Raporlama</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="srv7Desc">
+                Karar vericilerin gelecekteki stratejik kararlarını en net şekilde alabilmesi için yapılandırılmış analitik raporlar.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-xs font-bold text-sky-700" data-i18n="badgeRequestBtn">
+              Görüşme Talebi Oluştur →
+            </div>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- INTERACTIVE FINANCIAL HEALTH & CASH RUNWAY SIMULATOR -->
-  <section id="simulator" class="py-20 bg-navy-900/55 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-12">
-        <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="simEyebrow">Interactive Finance Tool</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="simTitle">Cash Runway & Break-Even Simulator</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="simSub">Adjust your monthly revenue, fixed overhead, and cash reserve sliders to instantly evaluate operating margin, break-even revenue, and liquidity runway.</p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-          <div>
-            <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblRev">Average Monthly Revenue (₺)</span>
-              <span id="valRev" class="font-display font-bold text-emerald-400">₺850.000</span>
+    <!-- 4. WHY US? -->
+    <section id="why-us" class="py-14 sm:py-16 bg-gradient-to-b from-sky-50/90 to-white border-y border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider" data-i18n="whyEyebrow">
+              Neden Biz?
             </div>
-            <input id="inRev" type="range" min="100000" max="5000000" step="50000" value="850000" oninput="updateSimulator()" class="w-full cursor-pointer" />
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 leading-tight" data-i18n="whyTitle">
+              Gelecekteki Kararlar İçin Finansal Analizi Matematik ve İstatistikle Buluşturuyoruz.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="whyDesc">
+              Finansal analiz; tek başına ham veri okumakla değil, matematik ve istatistik yöntemleriyle bir araya geldiğinde karar vericilere gerçek öngörü sağlar. Mali tablolar, finansal tablolar denetimi, maliyet-stok analizi, gider tasnifleri ve IFRS/TFRS standartlarını karar vericilerin en doğru adımı atabilmesi için sade ve net şekilde raporluyoruz.
+            </p>
+            <div class="pt-1">
+              <button onclick="openConsultModal()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition shadow-lg shadow-sky-600/20" data-i18n="whyCta">
+                Karar Destek & Analiz Görüşmesi Talep Edin →
+              </button>
+            </div>
           </div>
 
-          <div>
-            <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblFixed">Monthly Fixed Overhead (Payroll, Rent, G&A)</span>
-              <span id="valFixed" class="font-display font-bold text-white">₺320.000</span>
-            </div>
-            <input id="inFixed" type="range" min="50000" max="3000000" step="25000" value="320000" oninput="updateSimulator()" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblVar">Variable Cost Ratio (COGS / Logistics %)</span>
-              <span id="valVar" class="font-display font-bold text-amber-400">48%</span>
-            </div>
-            <input id="inVar" type="range" min="10" max="85" step="1" value="48" oninput="updateSimulator()" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm font-medium mb-2">
-              <span class="text-slate-200" data-i18n="lblCash">Available Cash Reserves (₺)</span>
-              <span id="valCash" class="font-display font-bold text-sky-400">₺1.100.000</span>
-            </div>
-            <input id="inCash" type="range" min="0" max="10000000" step="100000" value="1100000" oninput="updateSimulator()" class="w-full cursor-pointer" />
-          </div>
-
-          <div class="pt-2 flex flex-wrap gap-2">
-            <button onclick="applyPreset('growth')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset1">Scaling SME</button>
-            <button onclick="applyPreset('tight')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset2">Tight Liquidity Case</button>
-            <button onclick="applyPreset('saas')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10 transition" data-i18n="preset3">High-Margin Service/SaaS</button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-emerald-500/20">
-          <div>
-            <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <span class="text-xs uppercase tracking-wider text-slate-400" data-i18n="simOutHeader">Live CFO Assessment</span>
-              <span id="healthBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400">Cash Flow Positive</span>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="glass-surface rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3">01</div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="whyCard1Title">Matematik & İstatistik Temelli Analiz</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="whyCard1Desc">
+                Tahmin ve değerlendirmeleri sezgilere değil; istatistiksel dağılımlara, stokastik modellere ve nicel analizlere dayandırırız.
+              </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 my-6">
-              <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outNetLabel">Monthly Net Operating Cash</div>
-                <div id="outNetCash" class="font-display font-extrabold text-2xl text-emerald-400 mt-1">+₺122.000</div>
-              </div>
-              <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outMarginLabel">Operating Profit Margin</div>
-                <div id="outMargin" class="font-display font-extrabold text-2xl text-white mt-1">14.4%</div>
-              </div>
-              <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outBeLabel">Break-Even Monthly Revenue</div>
-                <div id="outBreakEven" class="font-display font-extrabold text-xl text-amber-400 mt-1">₺615.385</div>
-              </div>
-              <div class="bg-navy-950/75 rounded-xl p-4 border border-white/5">
-                <div class="text-xs text-slate-400" data-i18n="outRunwayLabel">Estimated Cash Runway</div>
-                <div id="outRunway" class="font-display font-extrabold text-xl text-sky-400 mt-1">Self-Sustaining (∞)</div>
-              </div>
+            <div class="glass-surface rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3">02</div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="whyCard2Title">Karar Vericilere Net Raporlama</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="whyCard2Desc">
+                Gelecekteki yatırım, fiyatlama, stok ve bütçe kararlarının en sağlıklı şekilde alınabilmesi için karmaşık veriyi net özetlere dönüştürürüz.
+              </p>
             </div>
 
-            <div class="space-y-2 mb-6">
-              <div class="flex justify-between text-xs text-slate-400">
-                <span data-i18n="distTitle">Revenue Allocation Structure</span>
-                <span id="distSummary">Variable 48% | Fixed 37.6% | Profit 14.4%</span>
-              </div>
-              <div class="w-full h-3.5 bg-navy-950 rounded-full overflow-hidden flex">
-                <div id="barVarSeg" class="bg-amber-500 h-full transition-all duration-300" style="width: 48%"></div>
-                <div id="barFixedSeg" class="bg-slate-500 h-full transition-all duration-300" style="width: 37.6%"></div>
-                <div id="barProfitSeg" class="bg-emerald-500 h-full transition-all duration-300" style="width: 14.4%"></div>
-              </div>
+            <div class="glass-surface rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3">03</div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="whyCard3Title">Maliyet, Stok & Gider Tasnifinde Hakimiyet</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="whyCard3Desc">
+                Mali tablolar ve gider tasniflerini maliyet ve stok hareketleriyle ilişkilendirerek verimlilik ve sapma noktalarını görünür kılarız.
+              </p>
             </div>
 
-            <div class="bg-navy-950/80 border border-white/10 rounded-xl p-4">
-              <div class="text-xs font-semibold text-emerald-400 mb-1" data-i18n="cfoNoteTitle">Strategic Recommendation:</div>
-              <p id="cfoRecommendation" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Your business operates 38% above break-even. We recommend establishing a 12-month capital allocation budget to deploy excess cash into high-ROI growth channels.
+            <div class="glass-surface rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3">04</div>
+              <h3 class="font-display font-bold text-base text-slate-900" data-i18n="whyCard4Title">IFRS / TFRS & Denetim Odaklı Yapı</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed" data-i18n="whyCard4Desc">
+                Finansal tablolar denetimi ve IFRS/TFRS raporlama yaklaşımıyla standartlaşmış, karşılaştırılabilir ve güvenilir bir analitik çerçeve sunarız.
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-slate-400" data-i18n="simDisclaimer">*Illustrative preliminary financial model.</span>
-            <button onclick="openConsultWithSim()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 text-xs font-bold transition" data-i18n="simCta">
-              Review This Scenario With an Advisor →
-            </button>
+    <!-- 5. TEAM SECTION (5 MEMBERS WITH ROUNDED WHITE-BACKED PORTRAITS) -->
+    <section id="team" class="py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Ekibimiz</div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="teamTitle">Kurucu ve Uzman Kadromuz</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- 1. YAVUZ SELİM ÇİMEN -->
+          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
+                <img src="media/yavuz.jpg" alt="Yavuz Selim Çimen" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-display font-extrabold text-lg text-sky-700">YÇ</span>
+              </div>
+              <div class="text-center">
+                <h3 class="font-display font-bold text-base text-slate-900">Yavuz Selim Çimen</h3>
+                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m1Role">Denetim • Raporlama • Yazılım & Programlama</div>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m1Bio">
+                Denetim, raporlama, bilgisayar programlama ve yazılım geliştirme; Marmara Üniversitesi Ekonomi mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-center">
+              <button type="button" onclick="openConsultWithMember('Yavuz Selim Çimen')" class="text-xs font-bold text-sky-700 hover:text-sky-900 transition" data-i18n="teamBookBtn">
+                Görüşme Talep Et →
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. YUNUS EMRE POLAT -->
+          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
+                <img src="media/yunus.jpg" alt="Yunus Emre Polat" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-display font-extrabold text-lg text-sky-700">YE</span>
+              </div>
+              <div class="text-center">
+                <h3 class="font-display font-bold text-base text-slate-900">Yunus Emre Polat</h3>
+                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m2Role">Muhasebe • Denetim • Finans & Raporlama</div>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m2Bio">
+                Muhasebe, genel muhasebe süreçleri, denetim, finans ve raporlama; İstanbul Medeniyet Üniversitesi Maliye mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-center">
+              <button type="button" onclick="openConsultWithMember('Yunus Emre Polat')" class="text-xs font-bold text-sky-700 hover:text-sky-900 transition" data-i18n="teamBookBtn">
+                Görüşme Talep Et →
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. FATİH TENİKECİ -->
+          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
+                <img src="media/fatih.jpg" alt="Fatih Tenikeci" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-display font-extrabold text-lg text-sky-700">FT</span>
+              </div>
+              <div class="text-center">
+                <h3 class="font-display font-bold text-base text-slate-900">Fatih Tenikeci</h3>
+                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m3Role">Yazılım Mimarisi Uzmanı</div>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m3Bio">
+                Yazılım mimarisi uzmanı; sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-center">
+              <button type="button" onclick="openConsultWithMember('Fatih Tenikeci')" class="text-xs font-bold text-sky-700 hover:text-sky-900 transition" data-i18n="teamBookBtn">
+                Görüşme Talep Et →
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. MURATCAN OYMAK -->
+          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
+                <img src="media/murat.jpg" alt="Muratcan Oymak" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-display font-extrabold text-lg text-sky-700">MO</span>
+              </div>
+              <div class="text-center">
+                <h3 class="font-display font-bold text-base text-slate-900">Muratcan Oymak</h3>
+                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m4Role">Matematik Mühendisi</div>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m4Bio">
+                Matematik mühendisi; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, Matematik Mühendisliği yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisi.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-center">
+              <button type="button" onclick="openConsultWithMember('Muratcan Oymak')" class="text-xs font-bold text-sky-700 hover:text-sky-900 transition" data-i18n="teamBookBtn">
+                Görüşme Talep Et →
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. OĞUZ İNAN -->
+          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
+                <img src="media/oguz.jpg" alt="Oğuz İnan" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-display font-extrabold text-lg text-sky-700">Oİ</span>
+              </div>
+              <div class="text-center">
+                <h3 class="font-display font-bold text-base text-slate-900">Oğuz İnan</h3>
+                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m5Role">Kredi Risk Analisti</div>
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m5Bio">
+                Kredi risk analisti; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunu.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-center">
+              <button type="button" onclick="openConsultWithMember('Oğuz İnan')" class="text-xs font-bold text-sky-700 hover:text-sky-900 transition" data-i18n="teamBookBtn">
+                Görüşme Talep Et →
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- METHODOLOGY SECTION -->
-  <section id="methodology" class="py-20 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="methEyebrow">How We Work</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="methTitle">4-Step Financial Transformation Process</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="glass-card rounded-2xl p-6 relative">
-          <span class="font-display font-extrabold text-4xl text-emerald-500/25">01</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step1Title">Financial Diagnostic</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step1Desc">We audit existing financial statements, cash conversion cycles, and cost centers to pinpoint bottlenecks.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-6 relative">
-          <span class="font-display font-extrabold text-4xl text-emerald-500/25">02</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step2Title">Budget & KPI Architecture</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step2Desc">We build tailored departmental budgets, rolling cash flow models, and executive KPI frameworks.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-6 relative">
-          <span class="font-display font-extrabold text-4xl text-emerald-500/25">03</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step3Title">Reporting Automation</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step3Desc">Data pipelines are standardized to deliver accurate management reporting packs in week one of every month.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-6 relative">
-          <span class="font-display font-extrabold text-4xl text-emerald-500/25">04</span>
-          <h3 class="font-display font-bold text-lg text-white mt-3" data-i18n="step4Title">Monthly CFO Board Review</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-i18n="step4Desc">Budget variances, pricing levers, and capital investments are reviewed monthly with executive leadership.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REGULATORY SCOPE & TRANSPARENCY NOTICE -->
-  <section id="compliance" class="py-16 bg-navy-900/40 border-t border-white/5">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-amber-500/25">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div class="space-y-2">
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="scopeTitle">Service Scope & Regulatory Boundary Notice</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="scopeBody">
-              JustThinkFinance operates strictly as a management consulting, financial analysis, budgeting, and Fractional CFO advisory firm. We do not perform statutory bookkeeping, tax filing, or certified public accounting/sworn audit attestation reserved for licensed SMMM/YMM practitioners under Turkish Law No. 3568. All advisory deliverables build upon accounting records maintained by your company's licensed accounting professionals.
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 pt-10 pb-8 border-t border-sky-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8 pb-7 border-b border-slate-800 text-sm">
+          <div>
+            <span class="font-display font-extrabold text-lg text-white">Just<span class="text-sky-400">Think</span>Finance</span>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="footerBio">
+              Rakamların Ötesinde; Gelecek Çok Yakında. Finansal analizi matematik ve istatistikle birleştiren karar destek ve raporlama çözümleri.
             </p>
           </div>
+          <div>
+            <div class="font-semibold text-white mb-2 text-xs uppercase tracking-wider" data-i18n="footerLinksTitle">Hızlı Erişim</div>
+            <ul class="space-y-1.5 text-xs text-slate-400">
+              <li><a href="#vision" class="hover:text-sky-400" data-i18n="navVision">Vizyonumuz</a></li>
+              <li><a href="#services" class="hover:text-sky-400" data-i18n="navServices">Hizmetlerimiz</a></li>
+              <li><a href="#why-us" class="hover:text-sky-400" data-i18n="navWhyUs">Neden Biz?</a></li>
+              <li><a href="#team" class="hover:text-sky-400" data-i18n="navTeam">Ekibimiz</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-semibold text-white mb-2 text-xs uppercase tracking-wider" data-i18n="footerContactTitle">İletişim</div>
+            <p class="text-xs text-slate-400"><a href="mailto:y.selimcimenn@gmail.com" class="hover:text-sky-400">y.selimcimenn@gmail.com</a></p>
+            <p class="text-xs text-slate-400 mt-1"><a href="mailto:info@justthinkfinance.com" class="hover:text-sky-400">info@justthinkfinance.com</a></p>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="footerLocation">İstanbul</p>
+          </div>
+        </div>
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+          <span>© 2026 JustThinkFinance. <span data-i18n="rights">Tüm hakları saklıdır.</span></span>
+          <span>FinTech • Financial Analytics • Mathematics & Statistics • IFRS / TFRS</span>
         </div>
       </div>
-    </div>
-  </section>
+    </footer>
+  </div>
 
-  <!-- CTA & FOOTER -->
-  <footer class="pt-16 pb-12 border-t border-white/10 bg-navy-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="glass-card rounded-3xl p-8 sm:p-12 mb-14 flex flex-col lg:flex-row items-center justify-between gap-8 border border-emerald-500/25">
-        <div class="max-w-xl">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white" data-i18n="ctaTitle">Make Financial Clarity Your Company's Operating Standard.</h2>
-          <p class="text-slate-300 text-sm mt-2" data-i18n="ctaDesc">Let's review your reporting architecture and cash flow priorities in a 30-minute introductory consultation.</p>
-        </div>
-        <button onclick="openConsultModal()" class="px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25 shrink-0" data-i18n="ctaBtn">
-          Schedule Consultation Now
-        </button>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-white/10 text-sm">
-        <div>
-          <span class="font-display font-extrabold text-lg text-white">Just<span class="text-emerald-400">Think</span>Finance</span>
-          <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="footerBio">
-            Management consulting, budget governance, data-driven financial reporting, and Fractional CFO advisory.
-          </p>
-        </div>
-        <div>
-          <div class="font-semibold text-white mb-2" data-i18n="footerLinksTitle">Quick Links</div>
-          <ul class="space-y-1.5 text-xs text-slate-400">
-            <li><a href="#about" class="hover:text-emerald-400" data-i18n="navAbout">About Us</a></li>
-            <li><a href="#services" class="hover:text-emerald-400" data-i18n="navServices">Services</a></li>
-            <li><a href="#simulator" class="hover:text-emerald-400" data-i18n="navSimulator">Cash Runway Simulator</a></li>
-            <li><a href="#methodology" class="hover:text-emerald-400" data-i18n="navMethod">Methodology</a></li>
-            <li><a href="#compliance" class="hover:text-emerald-400" data-i18n="navScope">Service Scope</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="font-semibold text-white mb-2" data-i18n="footerContactTitle">Contact</div>
-          <p class="text-xs text-slate-400"><a href="mailto:y.selimcimenn@gmail.com" class="hover:text-emerald-400 transition">y.selimcimenn@gmail.com</a></p>
-          <p class="text-xs text-slate-400 mt-1"><a href="mailto:info@justthinkfinance.com" class="hover:text-emerald-400 transition">info@justthinkfinance.com</a></p>
-          <p class="text-xs text-slate-400 mt-1" data-i18n="footerLocation">Istanbul, Turkey • Global Remote Advisory</p>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-        <span>© 2026 JustThinkFinance. <span data-i18n="rights">All rights reserved.</span></span>
-        <span data-i18n="footerNote">Management Consulting & Financial Advisory</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- CONSULTATION MODAL -->
-  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-navy-900 border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
-      <button onclick="closeConsultModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white" aria-label="Close">
+  <!-- CONSULTATION MODAL (WEB3FORMS) -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white border border-sky-200 rounded-2xl max-w-lg w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeConsultModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800" aria-label="Kapat">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <h3 class="font-display font-bold text-2xl text-white" data-i18n="modalTitle">Request Strategic Consultation</h3>
-      <p class="text-xs text-slate-400 mt-1" data-i18n="modalSub">Share your details and our advisory team will respond within 1 business day.</p>
+      <h3 class="font-display font-bold text-xl text-slate-900" data-i18n="modalTitle">Görüşme Talebi</h3>
+      <p class="text-xs text-slate-500 mt-1" data-i18n="modalSub">Bilgilerinizi bırakın, ekibimiz en kısa sürede dönüş yapsın.</p>
 
-      <form id="consultForm" onsubmit="submitConsultForm(event)" class="mt-5 space-y-4">
+      <form id="consultForm" onsubmit="submitConsultForm(event)" class="mt-4 space-y-3">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fName">Full Name & Role</label>
-          <input id="fNameInput" name="name" type="text" required placeholder="e.g. Ahmet Yılmaz - Co-Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fName">Ad Soyad / Unvan</label>
+          <input id="fNameInput" name="name" type="text" required placeholder="Örn. Ahmet Yılmaz - Kurucu Ortak" class="w-full px-3.5 py-2 rounded-xl bg-sky-50/50 border border-sky-200 text-sm text-slate-900 focus:outline-none focus:border-sky-600" />
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fEmail">Work Email</label>
-            <input id="fEmailInput" name="email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fEmail">Kurumsal E-posta</label>
+            <input id="fEmailInput" name="email" type="email" required placeholder="ad@sirketiniz.com" class="w-full px-3.5 py-2 rounded-xl bg-sky-50/50 border border-sky-200 text-sm text-slate-900 focus:outline-none focus:border-sky-600" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fCompany">Company Name</label>
-            <input id="fCompanyInput" name="company" type="text" required placeholder="Company Inc." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fCompany">Şirket Adı</label>
+            <input id="fCompanyInput" name="company" type="text" required placeholder="Şirket A.Ş." class="w-full px-3.5 py-2 rounded-xl bg-sky-50/50 border border-sky-200 text-sm text-slate-900 focus:outline-none focus:border-sky-600" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fService">Primary Focus Area</label>
-          <select id="fServiceSelect" name="service" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
-            <option value="Fractional CFO">Fractional CFO & Strategic Finance</option>
-            <option value="Budget & Cash Flow">Budget Planning & Cash Flow</option>
-            <option value="BI Reporting">Financial Reporting & Dashboard</option>
-            <option value="Internal Control">Internal Controls & Process Automation</option>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fService">İlgilenilen Program / Hizmet</label>
+          <select id="fServiceSelect" name="service" class="w-full px-3.5 py-2 rounded-xl bg-sky-50/50 border border-sky-200 text-sm text-slate-900 focus:outline-none focus:border-sky-600">
+            <option value="Mali Tablolar Programı">Mali Tablolar Programı</option>
+            <option value="Finansal Tablolar Denetimi">Finansal Tablolar Denetimi</option>
+            <option value="Maliyet Analizi & Stok Analizi">Maliyet Analizi & Stok Analizi</option>
+            <option value="İç Kontrol & Gider Tasnifleri">İç Kontrol & Gider Tasnifleri</option>
+            <option value="IFRS / TFRS Finansal Raporlama">IFRS / TFRS Finansal Raporlama</option>
+            <option value="İstatistiksel Anomali & Benford Analizi">İstatistiksel Anomali & Benford Analizi</option>
+            <option value="Olasılıksal & Monte Carlo Modelleme">Olasılıksal & Monte Carlo Modelleme</option>
+            <option value="Karar Destek & Yönetici Raporlama">Karar Destek & Yönetici Raporlama</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fNotes">Notes / Simulator Summary</label>
-          <textarea id="fNotesInput" name="message" rows="3" placeholder="Briefly share your company scale and goals..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fNotes">Notlar / Talep Özeti</label>
+          <textarea id="fNotesInput" name="message" rows="3" placeholder="İhtiyacınızı ve raporlama beklentinizi kısaca paylaşabilirsiniz..." class="w-full px-3.5 py-2 rounded-xl bg-sky-50/50 border border-sky-200 text-sm text-slate-900 focus:outline-none focus:border-sky-600"></textarea>
         </div>
-        <button id="fSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-bold text-sm transition" data-i18n="fSubmit">
-          Submit Request
+        <button id="fSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition" data-i18n="fSubmit">
+          Görüşme Talebi Gönder
         </button>
       </form>
 
-      <div id="formSuccess" class="hidden py-8 text-center space-y-3">
-        <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h4 class="font-display font-bold text-xl text-white" data-i18n="succTitle">Request Received</h4>
-        <p class="text-xs text-slate-300" data-i18n="succDesc">Our JustThinkFinance advisory team will reach out shortly with calendar availability.</p>
+      <div id="formSuccess" class="hidden py-8 text-center space-y-2">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto font-bold text-xl">✓</div>
+        <h4 class="font-display font-bold text-lg text-slate-900" data-i18n="succTitle">Talebiniz Alındı</h4>
+        <p class="text-xs text-slate-600" data-i18n="succDesc">JustThinkFinance ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
       </div>
     </div>
   </div>
 
   <script>
     const WEB3FORMS_ACCESS_KEY = "3b68300e-61e2-444e-8d17-14d0d7d212a6";
-    let currentLang = 'en';
+    let currentLang = 'tr';
 
-    const i18n = {
-      en: {
-        brandTag: "Strategic Finance Advisory",
-        navAbout: "About Us",
-        navServices: "Services",
-        navSimulator: "Cash Runway Simulator",
-        navMethod: "Methodology",
-        navScope: "Service Scope",
-        navCta: "Book Discovery Call",
-        heroBadge: "FinTech & RegTech Solutions",
-        heroTitle: "Just Think Finance",
-        heroDesc: "e-Ledger Analytics, VUK/TMS-Compliant Audit, Benford Anomaly Detection & Monte Carlo Financial Risk Modeling",
-        heroPrimaryCta: "Schedule Free Discovery Call",
-        heroSecondaryCta: "Simulate Cash Runway",
-        stat1: "Decision-Grade Reporting",
-        stat2Num: "12 Mo",
-        stat2: "Rolling Cash Projections",
-        stat3: "Margin & Cost Governance",
-        cardHeader: "Executive Finance Cockpit",
-        cardSubHeader: "Q4 Financial Performance Summary",
-        kpi1Label: "Net Operating Cash Flow",
-        kpi1Sub: "▲ Above budget +11.2%",
-        kpi2Label: "Cash Runway",
-        kpi2Val: "14.5 Months",
-        kpi2Sub: "Healthy liquidity buffer",
-        bar1: "Gross Margin Target",
-        bar2: "Working Capital Efficiency",
-        cardFooter: "JustThinkFinance BI & Budget Engine",
-        cardLive: "● Live Scenario",
-        aboutEyebrow: "About Us",
-        aboutTitle: "About Us",
-        aboutLead: 'JustThinkFinance was founded on a "Lean Finance" philosophy—eliminating bloated spreadsheets and backward-looking bureaucracy in favor of crystal-clear, actionable intelligence.',
-        aboutBody: "We combine financial audit, tax legislation, software architecture, and stochastic mathematics to build autonomous audit and decision-support systems for enterprises.",
-        val1Title: "Radical Clarity",
-        val1Desc: "We replace hundred-page static reports with executive summaries designed for immediate action.",
-        val2Title: "Fractional Agility",
-        val2Desc: "Senior financial leadership that scales dynamically with your business without fixed executive overhead.",
-        val3Title: "Strict Confidentiality",
-        val3Desc: "All financial datasets and commercial metrics are governed by strict NDA and data-security standards.",
-        val4Title: "Measurable Impact",
-        val4Desc: "Every advisory mandate is anchored to concrete KPIs including cash conversion and margin expansion.",
-        teamEyebrow: "Leadership & Advisory Team",
-        teamTitle: "Our Core Advisory Team",
-        teamSub: "A multidisciplinary team uniting financial audit, tax legislation, software architecture, and stochastic modeling.",
-        m1Tag: "Tax, VUK/TMS & Audit",
-        m1Role: "Co-Founder & Financial Audit",
-        m1Bio: "Tax legislation, VUK/TMS, VAT refund and full certification audit workflows, and product strategy.",
-        m2Tag: "Accounting & Finance",
-        m2Role: "Co-Founder & Accounting / Finance",
-        m2Bio: "Financial reporting, corporate accounting processes, and field operations.",
-        m3Tag: "Software Architecture",
-        m3Role: "Co-Founder & Principal Software Architect",
-        m3Bio: "System architecture, data pipelines, cloud infrastructure, and software development.",
-        m4Tag: "Mathematical Modeling",
-        m4Role: "Advisor / Mathematical Modeling",
-        m4Bio: "Research Assistant in Mathematics Engineering at ITU — Benford analytics, stochastic processes, and Monte Carlo simulations.",
-        teamBookBtn: "Book Advisor →",
-        servicesEyebrow: "Core Practice Areas",
-        servicesTitle: "Measurable Financial Solutions for Your Business",
-        servicesSub: "Modular advisory designed to go beyond routine bookkeeping and equip leadership boards with actionable strategic foresight.",
-        srv1Title: "Audit Engine",
-        srv1Desc: "Automated trial balance, VAT cross-checking, and regulatory compliance analysis across journal and general ledger entries.",
-        srv1Li1: "• Monthly Management Information Pack (MIS)",
-        srv1Li2: "• Customer, Channel & Product Margin Breakdown",
-        srv1Li3: "• Automated Executive KPI Scorecards",
-        srv2Title: "Benford's Law & Anomaly Detection",
-        srv2Desc: "Analytical infrastructure detecting statistical deviations and potential fraud or error risks early in accounting records.",
-        srv2Li1: "• Budget vs. Actual Variance Analysis",
-        srv2Li2: "• Bull / Base / Bear Scenario Modeling",
-        srv2Li3: "• Working Capital & Cash Conversion Optimization",
-        srv3Title: "Monte Carlo Cash Flow & Credit Risk",
-        srv3Desc: "Probabilistic scenario simulations modeling liquidity stress and probability of default (PD).",
-        srv3Li1: "• Bank & Investor Readiness Presentations",
-        srv3Li2: "• Capital Expenditure ROI / IRR Modeling",
-        srv3Li3: "• Expansion & New Market Feasibility Studies",
-        srv4Title: "Internal Controls & Process Automation",
-        srv4Desc: "We eliminate manual spreadsheet errors by designing procurement approval matrices, cost reconciliation workflows, and automated data pipelines.",
-        srv4Li1: "• Expense & Procurement Authorization Matrices",
-        srv4Li2: "• Automated Reconciliation & Validation Templates",
-        srv4Li3: "• Operational Leakage & Risk Controls",
-        simEyebrow: "Interactive Finance Tool",
-        simTitle: "Cash Runway & Break-Even Simulator",
-        simSub: "Adjust your monthly revenue, fixed overhead, and cash reserve sliders to instantly evaluate operating margin, break-even revenue, and liquidity runway.",
-        lblRev: "Average Monthly Revenue (₺)",
-        lblFixed: "Monthly Fixed Overhead (Payroll, Rent, G&A)",
-        lblVar: "Variable Cost Ratio (COGS / Logistics %)",
-        lblCash: "Available Cash Reserves (₺)",
-        preset1: "Scaling SME",
-        preset2: "Tight Liquidity Case",
-        preset3: "High-Margin Service/SaaS",
-        simOutHeader: "Live CFO Assessment",
-        outNetLabel: "Monthly Net Operating Cash",
-        outMarginLabel: "Operating Profit Margin",
-        outBeLabel: "Break-Even Monthly Revenue",
-        outRunwayLabel: "Estimated Cash Runway",
-        distTitle: "Revenue Allocation Structure",
-        cfoNoteTitle: "Strategic Recommendation:",
-        simDisclaimer: "*Illustrative preliminary financial model.",
-        simCta: "Review This Scenario With an Advisor →",
-        methEyebrow: "How We Work",
-        methTitle: "4-Step Financial Transformation Process",
-        step1Title: "Financial Diagnostic",
-        step1Desc: "We audit existing financial statements, cash conversion cycles, and cost centers to pinpoint bottlenecks.",
-        step2Title: "Budget & KPI Architecture",
-        step2Desc: "We build tailored departmental budgets, rolling cash flow models, and executive KPI frameworks.",
-        step3Title: "Reporting Automation",
-        step3Desc: "Data pipelines are standardized to deliver accurate management reporting packs in week one of every month.",
-        step4Title: "Monthly CFO Board Review",
-        step4Desc: "Budget variances, pricing levers, and capital investments are reviewed monthly with executive leadership.",
-        scopeTitle: "Service Scope & Regulatory Boundary Notice",
-        scopeBody: "JustThinkFinance operates strictly as a management consulting, financial analysis, budgeting, and Fractional CFO advisory firm. We do not perform statutory bookkeeping, tax filing, or certified public accounting/sworn audit attestation reserved for licensed SMMM/YMM practitioners under Turkish Law No. 3568. All advisory deliverables build upon accounting records maintained by your company's licensed accounting professionals.",
-        ctaTitle: "Make Financial Clarity Your Company's Operating Standard.",
-        ctaDesc: "Let's review your reporting architecture and cash flow priorities in a 30-minute introductory consultation.",
-        ctaBtn: "Schedule Consultation Now",
-        footerBio: "Management consulting, budget governance, data-driven financial reporting, and Fractional CFO advisory.",
-        footerLinksTitle: "Quick Links",
-        footerContactTitle: "Contact",
-        footerLocation: "Istanbul, Turkey • Global Remote Advisory",
-        rights: "All rights reserved.",
-        footerNote: "Management Consulting & Financial Advisory",
-        modalTitle: "Request Strategic Consultation",
-        modalSub: "Share your details and our advisory team will respond within 1 business day.",
-        fName: "Full Name & Role",
-        fEmail: "Work Email",
-        fCompany: "Company Name",
-        fService: "Primary Focus Area",
-        fNotes: "Notes / Simulator Summary",
-        fSubmit: "Submit Request",
-        succTitle: "Request Received",
-        succDesc: "Our JustThinkFinance advisory team will reach out shortly with calendar availability."
-      },
-      tr: {
-        brandTag: "Stratejik Finans Danışmanlığı",
-        navAbout: "Hakkımızda",
-        navServices: "Hizmetlerimiz",
-        navSimulator: "Nakit Akışı Simülatörü",
-        navMethod: "Metodoloji",
-        navScope: "Hizmet Kapsamı",
-        navCta: "Ön Görüşme Planla",
-        heroBadge: "FinTech & RegTech Çözümleri",
-        heroTitle: "Just Think Finance",
-        heroDesc: "e-Defter Analizi, VUK/TMS Uyumlu Denetim, Benford Anomali Tespiti ve Monte Carlo Finansal Risk Modelleme",
-        heroPrimaryCta: "Ücretsiz Keşif Toplantısı Al",
-        heroSecondaryCta: "Nakit Ömrünü Hesapla",
-        stat1: "Karar Odaklı Raporlama",
-        stat2Num: "12 Ay",
-        stat2: "Dinamik Nakit Projeksiyonu",
-        stat3: "Kârlılık & Maliyet Kontrolü",
-        cardHeader: "Yönetici Finans Kokpiti",
-        cardSubHeader: "Q4 Finansal Performans Özeti",
-        kpi1Label: "Net Nakit Akışı",
-        kpi1Sub: "▲ Bütçe üstü +%11.2",
-        kpi2Label: "Nakit Ömrü (Runway)",
-        kpi2Val: "14.5 Ay",
-        kpi2Sub: "Güvenli likidite bandı",
-        bar1: "Brüt Kâr Marjı Hedefi",
-        bar2: "İşletme Sermayesi Verimliliği",
-        cardFooter: "JustThinkFinance BI & Bütçe Modeli",
-        cardLive: "● Canlı Senaryo",
-        aboutEyebrow: "Hakkımızda",
-        aboutTitle: "Hakkımızda",
-        aboutLead: 'JustThinkFinance; karmaşık tablolar, gereksiz bürokrasi ve geriye dönük yığınlar yerine yöneticilere doğrudan aksiyon aldıran "yalın ve odaklı finans" (Lean Finance) anlayışıyla kuruldu.',
-        aboutBody: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik matematik disiplinlerini bir araya getirerek işletmeler için otonom denetim ve karar destek sistemleri geliştiriyoruz.",
-        val1Title: "Radikal Netlik",
-        val1Desc: "Yüzlerce sayfalık karmaşık raporlar yerine tek bakışta karar aldıran yönetici özetleri sunarız.",
-        val2Title: "Fractional Çeviklik",
-        val2Desc: "İşletmenizin ölçeğine göre esneyen, sabit maliyet yükü yaratmayan üst düzey finans liderliği sağlarız.",
-        val3Title: "Kurumsal Gizlilik",
-        val3Desc: "Tüm finansal verileriniz ve ticari sırlarınız sıkı NDA ve veri güvenliği protokolleriyle korunur.",
-        val4Title: "Ölçülebilir Etki",
-        val4Desc: "Her danışmanlık projesini nakit akışı iyileşmesi ve marj artışı gibi somut KPI hedeflerine bağlarız.",
-        teamEyebrow: "Yönetim & Danışmanlık Kadromuz",
-        teamTitle: "Çekirdek Uzman Ekibimiz",
-        teamSub: "Finansal denetim, vergi mevzuatı, yazılım mimarisi ve stokastik modellemeyi tek çatı altında birleştiren ekibimiz.",
-        m1Tag: "Vergi, VUK/TMS & Denetim",
-        m1Role: "Kurucu Ortak & Finansal Denetim",
-        m1Bio: "Vergi mevzuatı, VUK/TMS, KDV iade ve tam tasdik denetim süreçleri ile ürün stratejisi.",
-        m2Tag: "Muhasebe & Finans",
-        m2Role: "Kurucu Ortak & Muhasebe / Finans",
-        m2Bio: "Finansal raporlama, kurumsal muhasebe süreçleri ve saha operasyonları.",
-        m3Tag: "Yazılım Mimarisi",
-        m3Role: "Kurucu Ortak & Baş Yazılım Mimarı",
-        m3Bio: "Sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.",
-        m4Tag: "Matematiksel Modelleme",
-        m4Role: "Danışman / Matematiksel Modelleme",
-        m4Bio: "İTÜ Matematik Mühendisliği Arş. Gör. — Benford analitiği, stokastik süreçler ve Monte Carlo simülasyonları.",
-        teamBookBtn: "Görüşme Talep Et →",
-        servicesEyebrow: "Uzmanlık Alanlarımız",
-        servicesTitle: "Şirketiniz İçin Ölçülebilir Finansal Çözümler",
-        servicesSub: "Günlük muhasebe operasyonlarının ötesine geçerek yönetim kuruluna doğrudan stratejik içgörü sağlayan modüler danışmanlık yapısı.",
-        srv1Title: "Denetim Motoru",
-        srv1Desc: "Yevmiye ve kebir kayıtlarında otomatik mizan, KDV çapraz kontrolü ve mevzuat uyumluluk analizi.",
-        srv1Li1: "• Aylık Yönetim Raporlama Paketi (MIS)",
-        srv1Li2: "• Müşteri, Kanal ve SKU Bazlı Marj Analizi",
-        srv1Li3: "• Otomatik KPI Takip Ekranları",
-        srv2Title: "Benford Yasası & Anomali Tespiti",
-        srv2Desc: "Muhasebe kayıtlarında istatistiksel sapmaları ve olası hile/hata risklerini erken tespit eden analitik altyapı.",
-        srv2Li1: "• Bütçe – Fiili Sapma (Variance) Analizleri",
-        srv2Li2: "• İyimser / Baz / Kötümser Senaryo Modellemesi",
-        srv2Li3: "• Alacak, Stok ve Borç Vade Optimizasyonu",
-        srv3Title: "Monte Carlo Nakit Akış & Kredi Riski",
-        srv3Desc: "Olasılıksal senaryo simülasyonları ile nakit sıkışıklığı ve kredi temerrüt olasılığı (PD) modellemesi.",
-        srv3Li1: "• Banka & Finans Kuruluşları Sunum Dosyaları",
-        srv3Li2: "• Yatırım Geri Dönüş (ROI / IRR) Değerlendirmeleri",
-        srv3Li3: "• Büyüme ve Yeni Pazar Fizibilite Modelleri",
-        srv4Title: "İç Kontrol & Finansal Süreç Otomasyonu",
-        srv4Desc: "Manuel tablo hatalarını ortadan kaldıran satın alma onay matrisleri, stok/maliyet mutabakat kurguları ve veri otomasyon iş akışları tasarlıyoruz.",
-        srv4Li1: "• Masraf & Satın Alma Onay Prosedürleri",
-        srv4Li2: "• Otomatik Veri Doğrulama & Mutabakat Şablonları",
-        srv4Li3: "• Operasyonel Risk ve Kayıp-Kaçak Kontrolleri",
-        simEyebrow: "İnteraktif Finans Aracı",
-        simTitle: "Nakit Ömrü (Runway) & Başabaş Simülatörü",
-        simSub: "İşletmenizin aylık gelir, sabit gider ve nakit rezervi parametrelerini kaydırarak net kâr marjınızı, başabaş noktanızı ve nakit dayanıklılığınızı anında test edin.",
-        lblRev: "Aylık Ortalama Ciro (₺)",
-        lblFixed: "Aylık Sabit Giderler (Personel, Kira, Genel)",
-        lblVar: "Değişken Maliyet Oranı (SMMM / Lojistik %)",
-        lblCash: "Mevcut Serbest Nakit Rezervi (₺)",
-        preset1: "Hızlı Büyüyen KOBİ",
-        preset2: "Sıkı Nakit Senaryosu",
-        preset3: "Yüksek Marjlı Hizmet/SaaS",
-        simOutHeader: "Anlık CFO Değerlendirmesi",
-        outNetLabel: "Aylık Net Operasyonel Nakit",
-        outMarginLabel: "Operasyonel Kâr Marjı",
-        outBeLabel: "Başabaş Ciro Noktası",
-        outRunwayLabel: "Nakit Ömrü (Runway)",
-        distTitle: "Ciro Dağılım Yapısı",
-        cfoNoteTitle: "Stratejik Öneri:",
-        simDisclaimer: "*Bilgilendirme amaçlı ön modellemedir.",
-        simCta: "Bu Senaryoyu Uzmanla Değerlendir →",
-        methEyebrow: "Çalışma Modelimiz",
-        methTitle: "4 Adımda Finansal Dönüşüm Süreci",
-        step1Title: "Finansal Check-Up",
-        step1Desc: "Mevcut mali tablolar, nakit akışı döngüsü ve maliyet merkezleri incelenerek darboğazlar tespit edilir.",
-        step2Title: "Bütçe & KPI Mimarisi",
-        step2Desc: "Şirketinize özel departman bütçeleri, nakit projeksiyon tabloları ve yönetici KPI seti inşa edilir.",
-        step3Title: "Raporlama Otomasyonu",
-        step3Desc: "Veri toplama süreçleri standartlaştırılarak her ayın ilk haftasında hatasız yönetim raporları üretilir.",
-        step4Title: "Aylık CFO İcra Kurulu",
-        step4Desc: "Bütçe sapmaları, fiyatlama kararları ve yatırım fırsatları yönetim ekibiyle düzenli olarak değerlendirilir.",
-        scopeTitle: "Hizmet Kapsamı & Mesleki Sınırlar Beyanı",
-        scopeBody: "JustThinkFinance; 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu kapsamındaki yasal defter tutma, vergi beyannamesi düzenleme ve tasdik hizmetlerini icra etmemektedir. Faaliyetlerimiz; şirketlerin kendi mali müşavirlik ve muhasebe ekiplerinin ürettiği veriler üzerine inşa edilen yönetim danışmanlığı, bütçe planlama, finansal analiz, nakit akışı modelleme ve iç kontrol süreç tasarımını kapsar.",
-        ctaTitle: "Finansal Netliği Şirketinizin Standartı Haline Getirin.",
-        ctaDesc: "30 dakikalık ön değerlendirme görüşmesinde mevcut raporlama ve nakit akışı ihtiyaçlarınızı birlikte analiz edelim.",
-        ctaBtn: "Hemen Randevu Oluştur",
-        footerBio: "Yönetim danışmanlığı, bütçe kontrolü, veri odaklı finansal raporlama ve Fractional CFO çözümleri.",
-        footerLinksTitle: "Hızlı Erişim",
-        footerContactTitle: "İletişim",
-        footerLocation: "İstanbul, Türkiye • Global Remote Advisory",
-        rights: "Tüm hakları saklıdır.",
-        footerNote: "Management Consulting & Financial Advisory",
-        modalTitle: "Stratejik Ön Görüşme Talebi",
-        modalSub: "Bilgilerinizi bırakın, ekibimiz 1 iş günü içinde sizinle iletişime geçsin.",
-        fName: "Ad Soyad / Unvan",
-        fEmail: "Kurumsal E-posta",
-        fCompany: "Şirket Adı",
-        fService: "Öncelikli İhtiyaç Alanı",
-        fNotes: "Notlar / Simülatör Özeti",
-        fSubmit: "Talebi Gönder",
-        succTitle: "Talebiniz Alındı",
-        succDesc: "JustThinkFinance danışmanlık ekibimiz en kısa sürede takvim daveti ile dönüş yapacaktır."
-      }
-    };
+    // --- 1. SCROLL-REACTIVE LIGHT BLUE FINANCIAL MATRIX RAIN (SLOW DOWNWARD FLOW) ---
+    (function initMatrixRain() {
+      const canvas = document.getElementById('matrixRainCanvas');
+      const ctx = canvas.getContext('2d');
+      const tokens = ['μ', 'σ', 'VAR', 'IFRS', 'TFRS', '36.00%', 'NPV', 'IRR', 'COV', 'E[R]', '150', '153', '600', '621', '770'];
+      let columns = 0;
+      let drops = [];
+      let scrollBoost = 0;
+      let lastScrollY = window.scrollY;
 
-    function applyCmsContent(cms) {
-      if (!cms || typeof cms !== 'object') return;
-
-      const badgeVal = cms.badge || cms.ust_rozet || cms.hero_badge;
-      if (badgeVal) {
-        const badgeEl = document.querySelector('[data-i18n="heroBadge"]');
-        if (badgeEl) badgeEl.textContent = badgeVal;
-        i18n.en.heroBadge = badgeVal;
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colWidth = 72;
+        columns = Math.floor(canvas.width / colWidth);
+        drops = Array.from({ length: columns }, () => Math.random() * -40);
       }
 
-      const titleVal = cms.title || cms.ana_baslik || cms.hero_title;
-      if (titleVal) {
-        document.title = `${titleVal} | Management Consulting, Financial Analysis & Fractional CFO`;
-        const heroTitleEl = document.getElementById('heroMainTitle');
-        if (heroTitleEl) heroTitleEl.textContent = titleVal;
-        i18n.en.heroTitle = titleVal;
-      }
+      window.addEventListener('resize', resize);
+      window.addEventListener('scroll', () => {
+        const delta = Math.abs(window.scrollY - lastScrollY);
+        lastScrollY = window.scrollY;
+        scrollBoost = Math.min(1.1, scrollBoost + delta * 0.005);
+      }, { passive: true });
 
-      const subVal = cms.subtitle || cms.alt_aciklama || cms.hero_desc;
-      if (subVal) {
-        const heroDescEl = document.getElementById('heroMainDesc');
-        if (heroDescEl) heroDescEl.textContent = subVal;
-        i18n.en.heroDesc = subVal;
-      }
+      resize();
 
-      const aboutTitleVal = cms.about_title || cms.hakkinda_basligi || cms.hakkimizda_basligi;
-      if (aboutTitleVal) {
-        const aboutTitleEl = document.getElementById('aboutMainTitle');
-        if (aboutTitleEl) aboutTitleEl.textContent = aboutTitleVal;
-        i18n.en.aboutTitle = aboutTitleVal;
-      }
+      function draw() {
+        ctx.fillStyle = 'rgba(244, 249, 255, 0.28)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const aboutVal = cms.about_text || cms.about || cms.hakkinda_metni || cms.hakkimizda_metni;
-      if (aboutVal) {
-        const aboutEl = document.getElementById('aboutCmsText');
-        if (aboutEl) aboutEl.textContent = aboutVal;
-        i18n.en.aboutBody = aboutVal;
-      }
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const text = tokens[(i + Math.floor(Math.abs(drops[i]))) % tokens.length];
+          const x = i * 72 + 12;
+          const y = drops[i] * 22;
 
-      const rawServices = cms.services || cms.hizmetler;
-      if (Array.isArray(rawServices) && rawServices.length > 0) {
-        const srvKeys = [
-          { title: 'srv1Title', desc: 'srv1Desc' },
-          { title: 'srv2Title', desc: 'srv2Desc' },
-          { title: 'srv3Title', desc: 'srv3Desc' },
-          { title: 'srv4Title', desc: 'srv4Desc' }
-        ];
-        rawServices.slice(0, 4).forEach((srv, i) => {
-          const sName = srv.name || srv.title || srv.baslik;
-          const sDesc = srv.description || srv.desc || srv.aciklama;
-          if (sName) {
-            i18n.en[srvKeys[i].title] = sName;
-            const el = document.querySelector(`[data-i18n="${srvKeys[i].title}"]`);
-            if (el) el.textContent = sName;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(2, 132, 199, 0.34)' : 'rgba(14, 165, 233, 0.20)';
+          ctx.fillText(text, x, y);
+
+          drops[i] += 0.055 + scrollBoost * 0.11;
+          if (y > canvas.height && Math.random() > 0.97) {
+            drops[i] = -2;
           }
-          if (sDesc) {
-            i18n.en[srvKeys[i].desc] = sDesc;
-            const el = document.querySelector(`[data-i18n="${srvKeys[i].desc}"]`);
-            if (el) el.textContent = sDesc;
-          }
-        });
-      }
-    }
-
-    async function loadCmsData() {
-      try {
-        const res = await fetch('/data/content.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const cms = await res.json();
-        applyCmsContent(cms);
-      } catch (_) {
-        // Fallback to static content
-      }
-    }
-
-    function openConsultWithMember(memberName) {
-      openConsultModal();
-      const notes = document.getElementById('fNotesInput');
-      notes.value = currentLang === 'tr'
-        ? `Danışman Tercihi: ${memberName} ile ön görüşme planlamak istiyorum.`
-        : `Advisor Preference: I would like to schedule an introductory call with ${memberName}.`;
-    }
-
-    function formatTRY(num) {
-      const sign = num < 0 ? '-' : '';
-      return sign + '₺' + Math.abs(Math.round(num)).toLocaleString('tr-TR');
-    }
-
-    function updateSimulator() {
-      const rev = Number(document.getElementById('inRev').value);
-      const fixed = Number(document.getElementById('inFixed').value);
-      const varPct = Number(document.getElementById('inVar').value);
-      const cash = Number(document.getElementById('inCash').value);
-
-      document.getElementById('valRev').textContent = formatTRY(rev);
-      document.getElementById('valFixed').textContent = formatTRY(fixed);
-      document.getElementById('valVar').textContent = currentLang === 'tr' ? '%' + varPct : varPct + '%';
-      document.getElementById('valCash').textContent = formatTRY(cash);
-
-      const contributionMarginRatio = (100 - varPct) / 100;
-      const grossProfit = rev * contributionMarginRatio;
-      const netCash = grossProfit - fixed;
-      const marginPct = rev > 0 ? (netCash / rev) * 100 : 0;
-      const breakEven = contributionMarginRatio > 0 ? fixed / contributionMarginRatio : 0;
-
-      const outNetEl = document.getElementById('outNetCash');
-      outNetEl.textContent = (netCash >= 0 ? '+' : '') + formatTRY(netCash);
-      outNetEl.className = 'font-display font-extrabold text-2xl mt-1 ' + (netCash >= 0 ? 'text-emerald-400' : 'text-rose-400');
-
-      document.getElementById('outMargin').textContent = currentLang === 'tr'
-        ? '%' + marginPct.toFixed(1)
-        : marginPct.toFixed(1) + '%';
-      document.getElementById('outBreakEven').textContent = formatTRY(breakEven);
-
-      const runwayEl = document.getElementById('outRunway');
-      const badgeEl = document.getElementById('healthBadge');
-      const recEl = document.getElementById('cfoRecommendation');
-
-      if (netCash >= 0) {
-        runwayEl.textContent = currentLang === 'tr' ? 'Sürdürülebilir (∞)' : 'Self-Sustaining (∞)';
-        runwayEl.className = 'font-display font-extrabold text-xl text-emerald-400 mt-1';
-        badgeEl.textContent = currentLang === 'tr' ? 'Pozitif Nakit Üretimi' : 'Cash Flow Positive';
-        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400';
-
-        const bufferPct = breakEven > 0 ? Math.round(((rev - breakEven) / breakEven) * 100) : 100;
-        recEl.textContent = currentLang === 'tr'
-          ? `İşletmeniz başabaş noktasının %${bufferPct} üzerinde çalışıyor. Oluşan serbest nakdin işletme sermayesi ve yüksek getirili büyüme kanallarına tahsisi için 12 aylık sermaye bütçesi oluşturulmalıdır.`
-          : `Your business operates ${bufferPct}% above break-even. We recommend establishing a 12-month capital allocation budget to deploy excess cash into high-ROI growth channels.`;
-      } else {
-        const monthlyBurn = Math.abs(netCash);
-        const months = cash > 0 ? (cash / monthlyBurn) : 0;
-        runwayEl.textContent = currentLang === 'tr' ? `${months.toFixed(1)} Ay` : `${months.toFixed(1)} Months`;
-        runwayEl.className = 'font-display font-extrabold text-xl mt-1 ' + (months < 6 ? 'text-rose-400' : 'text-amber-400');
-        badgeEl.textContent = months < 6
-          ? (currentLang === 'tr' ? 'Kritik Nakit Yakımı' : 'Critical Cash Burn')
-          : (currentLang === 'tr' ? 'Kontrollü Nakit Yakımı' : 'Managed Cash Burn');
-        badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold ' + (months < 6 ? 'bg-rose-500/15 text-rose-400' : 'bg-amber-500/15 text-amber-400');
-
-        const gap = Math.max(0, breakEven - rev);
-        recEl.textContent = currentLang === 'tr'
-          ? `Başabaş noktasına ulaşmak için aylık ${formatTRY(gap)} ek ciro veya sabit/değişken gider optimizasyonu gerekiyor. Acil olarak 13 haftalık nakit akışı kontrol planı devreye alınmalıdır.`
-          : `Reaching break-even requires ${formatTRY(gap)} in additional monthly revenue or cost restructuring. We recommend implementing a 13-week cash governance plan immediately.`;
-      }
-
-      const fixedPctOfRev = rev > 0 ? Math.min(100 - varPct, Math.max(0, (fixed / rev) * 100)) : 0;
-      const profitPctOfRev = Math.max(0, 100 - varPct - fixedPctOfRev);
-
-      document.getElementById('barVarSeg').style.width = varPct + '%';
-      document.getElementById('barFixedSeg').style.width = fixedPctOfRev + '%';
-      document.getElementById('barProfitSeg').style.width = profitPctOfRev + '%';
-
-      document.getElementById('distSummary').textContent = currentLang === 'tr'
-        ? `Değişken %${varPct} | Sabit %${((fixed / rev) * 100).toFixed(1)} | Kâr %${Math.max(0, marginPct).toFixed(1)}`
-        : `Variable ${varPct}% | Fixed ${((fixed / rev) * 100).toFixed(1)}% | Profit ${Math.max(0, marginPct).toFixed(1)}%`;
-    }
-
-    function applyPreset(type) {
-      if (type === 'growth') {
-        document.getElementById('inRev').value = 1400000;
-        document.getElementById('inFixed').value = 450000;
-        document.getElementById('inVar').value = 52;
-        document.getElementById('inCash').value = 2200000;
-      } else if (type === 'tight') {
-        document.getElementById('inRev').value = 600000;
-        document.getElementById('inFixed').value = 380000;
-        document.getElementById('inVar').value = 55;
-        document.getElementById('inCash').value = 500000;
-      } else if (type === 'saas') {
-        document.getElementById('inRev').value = 950000;
-        document.getElementById('inFixed').value = 420000;
-        document.getElementById('inVar').value = 18;
-        document.getElementById('inCash').value = 3500000;
-      }
-      updateSimulator();
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'tr' : 'en';
-      document.documentElement.lang = currentLang;
-      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'TR' : 'EN';
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) {
-          el.innerHTML = i18n[currentLang][key];
         }
+        scrollBoost *= 0.94;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // --- 2. TOP COMPACT FX & CBRT TICKER ---
+    let usdVal = 43.85;
+    let eurVal = 47.62;
+    let cbrtVal = 36.00;
+    let tickerRunning = true;
+
+    function renderTicker() {
+      document.getElementById('tickUsd').textContent = usdVal.toFixed(2).replace('.', ',');
+      document.getElementById('tickEur').textContent = eurVal.toFixed(2).replace('.', ',');
+      document.getElementById('tickRate').textContent = (currentLang === 'tr' ? '%' : '') + cbrtVal.toFixed(2).replace('.', ',') + (currentLang === 'en' ? '%' : '');
+    }
+
+    setInterval(() => {
+      if (!tickerRunning) return;
+      usdVal = Math.max(1, usdVal + (Math.random() - 0.48) * 0.03);
+      eurVal = Math.max(1, eurVal + (Math.random() - 0.48) * 0.03);
+      renderTicker();
+    }, 3500);
+
+    function toggleTickerStream() {
+      tickerRunning = !tickerRunning;
+      const btn = document.getElementById('tickerPlayBtn');
+      const dot = document.getElementById('liveDot');
+      btn.textContent = tickerRunning ? (currentLang === 'tr' ? 'CANLI' : 'LIVE') : (currentLang === 'tr' ? 'DURAKLATILDI' : 'PAUSED');
+      dot.classList.toggle('bg-emerald-400', tickerRunning);
+      dot.classList.toggle('bg-amber-400', !tickerRunning);
+    }
+
+    function openRateEditor() {
+      document.getElementById('editUsd').value = usdVal.toFixed(2);
+      document.getElementById('editEur').value = eurVal.toFixed(2);
+      document.getElementById('editRate').value = cbrtVal.toFixed(2);
+      document.getElementById('rateEditorBar').classList.remove('hidden');
+    }
+    function closeRateEditor() {
+      document.getElementById('rateEditorBar').classList.add('hidden');
+    }
+    function saveRates() {
+      usdVal = parseFloat(document.getElementById('editUsd').value) || usdVal;
+      eurVal = parseFloat(document.getElementById('editEur').value) || eurVal;
+      cbrtVal = parseFloat(document.getElementById('editRate').value) || cbrtVal;
+      renderTicker();
+      closeRateEditor();
+    }
+
+    // --- 3. UBL-TR SALES INVOICE XML ANALYZER ---
+    let maxInvoicesLimit = 10;
+    let loadedInvoices = [];
+
+    const SAMPLE_SALES_XML = `<?xml version="1.0" encoding="utf-8"?>
+<Invoice xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+  <cbc:ID>HKM2022000000001</cbc:ID>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID schemeID="VKN">4630976488</cbc:ID></cac:PartyIdentification>
+      <cac:PartyName><cbc:Name>HİKO MODA TEKSTİL SAN.VE TİC.LTD.ŞTİ</cbc:Name></cac:PartyName>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID schemeID="VKN">1460415308</cbc:ID></cac:PartyIdentification>
+      <cac:PartyName><cbc:Name>Ticaret Bakanlığı- Bilgi Teknolojileri Genel Müdürlüğü</cbc:Name></cac:PartyName>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:BuyerCustomerParty>
+    <cac:Party>
+      <cac:PartyName><cbc:Name>IVNITIUM ESSENTIAL GMBH</cbc:Name></cac:PartyName>
+    </cac:Party>
+  </cac:BuyerCustomerParty>
+  <cac:PricingExchangeRate>
+    <cbc:CalculationRate>15.257700</cbc:CalculationRate>
+  </cac:PricingExchangeRate>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">17861.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cbc:Percent>0</cbc:Percent>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="NIU">299.00000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">7176.00</cbc:LineExtensionAmount>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:Item><cbc:Name>ERKEK PANTOLON</cbc:Name></cac:Item>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="NIU">258.00000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">5031.00</cbc:LineExtensionAmount>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:Item><cbc:Name>ERKEK EŞOFMAN ALTI</cbc:Name></cac:Item>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="NIU">257.00000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">5654.00</cbc:LineExtensionAmount>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:Item><cbc:Name>ERKEK PANTOLON</cbc:Name></cac:Item>
+  </cac:InvoiceLine>
+</Invoice>`;
+
+    function updateMaxInvoiceLimit() {
+      const val = parseInt(document.getElementById('maxInvoicesInput').value, 10);
+      maxInvoicesLimit = (!isNaN(val) && val >= 1 && val <= 100) ? val : 10;
+      document.getElementById('maxInvoicesInput').value = maxInvoicesLimit;
+      if (loadedInvoices.length > maxInvoicesLimit) {
+        loadedInvoices = loadedInvoices.slice(0, maxInvoicesLimit);
+      }
+      updateUploadButtonText();
+      renderInvoiceAnalysis();
+    }
+
+    function updateUploadButtonText() {
+      const span = document.getElementById('xmlUploadBtnText');
+      span.textContent = currentLang === 'tr'
+        ? `XML Satış Faturası Seç (Maks. ${maxInvoicesLimit})`
+        : `Select Sales XML (Max ${maxInvoicesLimit})`;
+    }
+
+    function toggleXmlUploadState() {
+      const agreed = document.getElementById('kvkkConsentCheck').checked;
+      const dropLabel = document.getElementById('xmlDropLabel');
+      const fileInput = document.getElementById('xmlFileInput');
+      const sampleBtn = document.getElementById('xmlSampleBtn');
+      const statusMsg = document.getElementById('xmlStatusMsg');
+
+      fileInput.disabled = !agreed;
+      sampleBtn.disabled = !agreed;
+      dropLabel.classList.toggle('opacity-50', !agreed);
+      dropLabel.classList.toggle('pointer-events-none', !agreed);
+      sampleBtn.classList.toggle('opacity-50', !agreed);
+      sampleBtn.classList.toggle('pointer-events-none', !agreed);
+
+      statusMsg.textContent = agreed
+        ? (currentLang === 'tr'
+          ? `Gizlilik sözleşmesi onaylandı. En fazla ${maxInvoicesLimit} adet .xml satış faturası yükleyebilirsiniz.`
+          : `Privacy agreement accepted. You can upload up to ${maxInvoicesLimit} .xml sales invoices.`)
+        : (currentLang === 'tr'
+          ? 'Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.'
+          : 'Check the Data Privacy Agreement box above to enable XML upload.');
+    }
+
+    function parseUblSalesXml(xmlText, fileName) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'text/xml');
+      if (doc.querySelector('parsererror')) return null;
+
+      const getByLocal = (parent, name) => {
+        if (!parent) return null;
+        const els = parent.getElementsByTagName('*');
+        for (let i = 0; i < els.length; i++) {
+          if (els[i].localName === name) return els[i];
+        }
+        return null;
+      };
+      const getAllByLocal = (parent, name) => {
+        const out = [];
+        if (!parent) return out;
+        const els = parent.getElementsByTagName('*');
+        for (let i = 0; i < els.length; i++) {
+          if (els[i].localName === name) out.push(els[i]);
+        }
+        return out;
+      };
+
+      const invIdEl = getByLocal(doc, 'ID');
+      const invId = invIdEl ? invIdEl.textContent.trim() : fileName.replace(/\.xml$/i, '');
+
+      const currEl = getByLocal(doc, 'DocumentCurrencyCode');
+      const currency = currEl ? currEl.textContent.trim() : 'TRY';
+
+      const rateEl = getByLocal(doc, 'CalculationRate');
+      const rate = rateEl ? (parseFloat(rateEl.textContent.trim()) || 1) : 1;
+
+      const supplierParty = getByLocal(doc, 'AccountingSupplierParty');
+      const sellerNameEl = supplierParty ? getByLocal(supplierParty, 'Name') : null;
+      const sellerVknEl = supplierParty ? getByLocal(supplierParty, 'ID') : null;
+      const sellerName = sellerNameEl ? sellerNameEl.textContent.trim() : 'Satıcı Firma Belirtilmemiş';
+      const sellerVkn = sellerVknEl ? sellerVknEl.textContent.trim() : '';
+
+      const buyerExportParty = getByLocal(doc, 'BuyerCustomerParty');
+      const customerParty = getByLocal(doc, 'AccountingCustomerParty');
+      const exportNameEl = buyerExportParty ? getByLocal(buyerExportParty, 'Name') : null;
+      const custNameEl = customerParty ? getByLocal(customerParty, 'Name') : null;
+      const custVknEl = customerParty ? getByLocal(customerParty, 'ID') : null;
+
+      let buyerName = '';
+      let buyerVkn = '';
+      if (exportNameEl && exportNameEl.textContent.trim()) {
+        buyerName = exportNameEl.textContent.trim();
+        const companyIdEl = buyerExportParty ? getByLocal(buyerExportParty, 'CompanyID') : null;
+        buyerVkn = companyIdEl ? companyIdEl.textContent.trim() : '';
+      } else if (custNameEl && custNameEl.textContent.trim()) {
+        const rawCust = custNameEl.textContent.trim();
+        if (!/ticaret bakanl[ıi]ğ[ıi]/i.test(rawCust)) {
+          buyerName = rawCust;
+          buyerVkn = custVknEl ? custVknEl.textContent.trim() : '';
+        } else {
+          buyerName = 'Alıcı Firma';
+        }
+      } else {
+        buyerName = 'Alıcı Firma';
+      }
+
+      const lines = getAllByLocal(doc, 'InvoiceLine');
+      const parsedLines = [];
+
+      lines.forEach(line => {
+        const qtyEl = getByLocal(line, 'InvoicedQuantity');
+        const matrahEl = getByLocal(line, 'LineExtensionAmount');
+        const itemEl = getByLocal(line, 'Item');
+        const nameEl = itemEl ? getByLocal(itemEl, 'Name') : null;
+
+        const itemName = nameEl ? nameEl.textContent.trim() : 'Kalem';
+        const qty = qtyEl ? (parseFloat(qtyEl.textContent.trim()) || 0) : 0;
+        const unitCode = qtyEl ? (qtyEl.getAttribute('unitCode') || 'Adet') : 'Adet';
+        const unitLabel = unitCode === 'NIU' ? 'Adet' : (unitCode === 'KGM' ? 'Kg' : (unitCode === 'C62' ? 'Adet' : unitCode));
+        const matrah = matrahEl ? (parseFloat(matrahEl.textContent.trim()) || 0) : 0;
+
+        const lineTaxTotal = getByLocal(line, 'TaxTotal');
+        const lineTaxAmtEl = lineTaxTotal ? getByLocal(lineTaxTotal, 'TaxAmount') : null;
+        const kdv = lineTaxAmtEl ? (parseFloat(lineTaxAmtEl.textContent.trim()) || 0) : 0;
+
+        parsedLines.push({
+          itemName,
+          qty,
+          unit: unitLabel,
+          matrah,
+          kdv
+        });
       });
 
-      updateSimulator();
+      return {
+        invId,
+        currency,
+        rate,
+        sellerName,
+        sellerVkn,
+        buyerName,
+        buyerVkn,
+        lines: parsedLines
+      };
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
+    async function handleXmlFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remaining = maxInvoicesLimit - loadedInvoices.length;
+      if (remaining <= 0) {
+        alert(currentLang === 'tr'
+          ? `Maksimum ${maxInvoicesLimit} fatura sınırına ulaştınız.`
+          : `Maximum limit of ${maxInvoicesLimit} invoices reached.`);
+        return;
+      }
+
+      const toProcess = files.slice(0, remaining);
+      for (const file of toProcess) {
+        const text = await file.text();
+        const parsed = parseUblSalesXml(text, file.name);
+        if (parsed) {
+          loadedInvoices.push(parsed);
+        }
+      }
+      event.target.value = '';
+      renderInvoiceAnalysis();
     }
 
+    function loadSampleXmlInvoice() {
+      if (loadedInvoices.length >= maxInvoicesLimit) {
+        alert(currentLang === 'tr'
+          ? `Maksimum ${maxInvoicesLimit} fatura sınırına ulaştınız.`
+          : `Maximum limit of ${maxInvoicesLimit} invoices reached.`);
+        return;
+      }
+      const parsed = parseUblSalesXml(SAMPLE_SALES_XML, 'HKM2022000000001_1460415308_TİCARET BAKANLI.xml');
+      if (parsed) {
+        loadedInvoices.push(parsed);
+      }
+      renderInvoiceAnalysis();
+    }
+
+    function clearXmlInvoices() {
+      loadedInvoices = [];
+      renderInvoiceAnalysis();
+    }
+
+    function formatAmount(num, curr = 'EUR') {
+      const formatted = num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return curr === 'TRY' ? `₺${formatted}` : `${formatted} ${curr}`;
+    }
+
+    function renderInvoiceAnalysis() {
+      document.getElementById('xmlCountBadge').textContent = `${loadedInvoices.length} / ${maxInvoicesLimit}`;
+      document.getElementById('statInvCount').textContent = `${loadedInvoices.length} / ${maxInvoicesLimit}`;
+
+      if (!loadedInvoices.length) {
+        document.getElementById('statTotalQty').textContent = '0';
+        document.getElementById('statTotalMatrah').textContent = '0,00';
+        document.getElementById('statTotalKdv').textContent = '0,00';
+        document.getElementById('summarySupplier').textContent = '—';
+        document.getElementById('summaryCustomer').textContent = '—';
+        document.getElementById('invoiceTableBody').innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-slate-400">
+              ${currentLang === 'tr'
+                ? 'Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.'
+                : 'No invoices uploaded yet. Accept the privacy consent, select XML files, or analyze the sample invoice.'}
+            </td>
+          </tr>`;
+        return;
+      }
+
+      const sellers = [...new Set(loadedInvoices.map(i => `${i.sellerName}${i.sellerVkn ? ` (VKN: ${i.sellerVkn})` : ''}`))];
+      const buyers = [...new Set(loadedInvoices.map(i => `${i.buyerName}${i.buyerVkn ? ` (${i.buyerVkn})` : ''}`))];
+      document.getElementById('summarySupplier').textContent = sellers.join(' • ');
+      document.getElementById('summaryCustomer').textContent = buyers.join(' • ');
+
+      const grouped = {};
+      let totalQty = 0;
+      let totalMatrah = 0;
+      let totalKdv = 0;
+      const primaryCurrency = loadedInvoices[0].currency || 'EUR';
+
+      loadedInvoices.forEach(inv => {
+        inv.lines.forEach(line => {
+          totalQty += line.qty;
+          totalMatrah += line.matrah;
+          totalKdv += line.kdv;
+
+          const key = `${inv.buyerName}||${inv.sellerName}||${line.itemName}||${line.unit}||${inv.currency}`;
+          if (!grouped[key]) {
+            grouped[key] = {
+              buyerName: inv.buyerName,
+              sellerName: inv.sellerName,
+              itemName: line.itemName,
+              qty: 0,
+              unit: line.unit,
+              matrah: 0,
+              kdv: 0,
+              currency: inv.currency
+            };
+          }
+          grouped[key].qty += line.qty;
+          grouped[key].matrah += line.matrah;
+          grouped[key].kdv += line.kdv;
+        });
+      });
+
+      document.getElementById('statTotalQty').textContent = totalQty.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+      document.getElementById('statTotalMatrah').textContent = formatAmount(totalMatrah, primaryCurrency);
+      document.getElementById('statTotalKdv').textContent = formatAmount(totalKdv, primaryCurrency);
+
+      const rows = Object.values(grouped);
+      document.getElementById('invoiceTableBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-sky-50/60">
+          <td class="py-2.5 px-4 font-medium text-slate-900">${r.buyerName}</td>
+          <td class="py-2.5 px-3 text-slate-700">${r.sellerName}</td>
+          <td class="py-2.5 px-3 font-semibold text-sky-900">${r.itemName}</td>
+          <td class="py-2.5 px-3 text-right font-mono">${r.qty.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${r.unit}</td>
+          <td class="py-2.5 px-3 text-right font-mono font-semibold text-slate-900">${formatAmount(r.matrah, r.currency)}</td>
+          <td class="py-2.5 px-4 text-right font-mono text-slate-700">${formatAmount(r.kdv, r.currency)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportXmlCsv() {
+      if (!loadedInvoices.length) {
+        alert(currentLang === 'tr' ? 'Dışa aktarmak için önce en az 1 XML fatura yükleyin.' : 'Please upload at least 1 XML invoice first.');
+        return;
+      }
+      const csvRows = [['Fatura_No', 'Alici_Firma', 'Satici_Firma', 'Kalem_Adi', 'Miktar', 'Birim', 'Matrah', 'KDV', 'Para_Birimi']];
+      loadedInvoices.forEach(inv => {
+        inv.lines.forEach(l => {
+          csvRows.push([inv.invId, `"${inv.buyerName}"`, `"${inv.sellerName}"`, `"${l.itemName}"`, l.qty, l.unit, l.matrah.toFixed(2), l.kdv.toFixed(2), inv.currency]);
+        });
+      });
+      const csvContent = '\uFEFF' + csvRows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'JustThinkFinance_Satis_Faturalari_Analiz.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- 4. CONSULTATION MODAL & MODULE ROUTING ---
     function openConsultModal() {
       document.getElementById('consultForm').classList.remove('hidden');
       document.getElementById('formSuccess').classList.add('hidden');
@@ -1141,16 +1249,25 @@
       modal.classList.add('flex');
     }
 
-    function openConsultWithSim() {
+    function openModuleConsult(moduleName) {
       openConsultModal();
-      const rev = document.getElementById('valRev').textContent;
-      const fixed = document.getElementById('valFixed').textContent;
-      const net = document.getElementById('outNetCash').textContent;
-      const runway = document.getElementById('outRunway').textContent;
-      document.getElementById('fServiceSelect').value = 'Budget & Cash Flow';
+      const select = document.getElementById('fServiceSelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === moduleName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
       document.getElementById('fNotesInput').value = currentLang === 'tr'
-        ? `Simülatör Özeti — Aylık Ciro: ${rev}, Sabit Gider: ${fixed}, Net Nakit: ${net}, Runway: ${runway}.`
-        : `Simulator Summary — Monthly Revenue: ${rev}, Fixed Cost: ${fixed}, Net Cash: ${net}, Runway: ${runway}.`;
+        ? `"${moduleName}" için karar destek ve raporlama görüşmesi talep ediyorum.`
+        : `Requesting a decision-support and reporting consultation for "${moduleName}".`;
+    }
+
+    function openConsultWithMember(memberName) {
+      openConsultModal();
+      document.getElementById('fNotesInput').value = currentLang === 'tr'
+        ? `${memberName} ile görüşme talep ediyorum.`
+        : `Requesting a consultation with ${memberName}.`;
     }
 
     function closeConsultModal() {
@@ -1170,7 +1287,7 @@
 
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: "JustThinkFinance — New Consultation Request",
+        subject: "JustThinkFinance — Yeni Görüşme Talebi",
         from_name: document.getElementById('fNameInput').value.trim(),
         email: document.getElementById('fEmailInput').value.trim(),
         company: document.getElementById('fCompanyInput').value.trim(),
@@ -1181,14 +1298,10 @@
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-
         if (data.success) {
           form.classList.add('hidden');
           document.getElementById('formSuccess').classList.remove('hidden');
@@ -1204,8 +1317,253 @@
       }
     }
 
-    updateSimulator();
-    loadCmsData();
+    // --- 5. BILINGUAL TR / EN DICTIONARY ---
+    const i18n = {
+      tr: {
+        tickerTag: "PİYASA ÖZETİ",
+        tickerCbrt: "TCMB Politika Faizi:",
+        tickerEdit: "Güncelle",
+        saveBtn: "Kaydet",
+        cancelBtn: "Kapat",
+        navVision: "Vizyonumuz",
+        navServices: "Hizmetlerimiz",
+        navWhyUs: "Neden Biz?",
+        navTeam: "Ekibimiz",
+        navCta: "Görüşme Planla",
+        heroBadge: "Finansal Analiz • Matematik & İstatistik • Karar Destek",
+        heroTitlePre: "Rakamların Ötesinde;",
+        heroTitleHighlight: "Gelecek Çok Yakında.",
+        heroDesc: "Finansal analizin matematik ve istatistikle bir araya geldiği yapımızda; gelecekteki stratejik kararların karar vericilere en doğru ve anlaşılır şekilde raporlanması için mali tablolar, finansal tablolar denetimi, maliyet-stok analizi, gider tasnifleri ve IFRS/TFRS çözümleri sunuyoruz.",
+        visionLabel: "Vizyonumuz",
+        visionHeading: "Matematiksel Finansal Analiz ve Karar Raporlamasında Küresel Standart",
+        visionText: "Finansal analizi matematik, istatistik ve yazılım mimarisiyle tek bir akıllı sistemde birleştirerek; karar vericilerin geleceğe dönük yatırımlarını, maliyet kırılımlarını ve risklerini en yüksek doğrulukla raporlayan öncü finansal analitik ve karar destek platformu olmak.",
+        heroPrimaryCta: "Satış Faturası Demosunu Dene",
+        heroSecondaryCta: "Görüşme Talebi Oluştur",
+        xmlEyebrow: "Canlı Program Demosu",
+        xmlTitle: "Satış Faturaları Analizi (UBL-TR XML)",
+        xmlSub: "UBL-TR satış faturası .xml dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.",
+        xmlMaxLabel: "Maks. Fatura:",
+        xmlQuotaLabel: "Yüklü:",
+        xmlExportBtn: "CSV İndir",
+        xmlResetBtn: "Temizle",
+        kvkkTitle: "Veri Gizliliği Sözleşmesi Onayı:",
+        kvkkBody: "Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.",
+        xmlSampleBtn: "Örnek XML Faturayı Analiz Et",
+        xmlStatusLocked: "Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.",
+        kpiInvCount: "İşlenen Fatura Sayısı",
+        kpiTotalQty: "Toplam Kalem Miktarı",
+        kpiTotalMatrah: "Toplam Matrah",
+        kpiTotalKdv: "Toplam KDV",
+        lblSupplier: "Satıcı Firma",
+        lblCustomer: "Alıcı Firma",
+        tblTitle: "Satış Faturası Kalem & Taraf Analiz Tablosu",
+        tblSub: "Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV",
+        thBuyer: "Alıcı Firma",
+        thSeller: "Satıcı Firma",
+        thItem: "Kalem Adı",
+        thQty: "Miktar",
+        thMatrah: "Matrah",
+        thKdv: "KDV",
+        tblEmpty: "Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.",
+        servicesEyebrow: "Hizmetlerimiz & Programlarımız",
+        servicesTitle: "Mali Tablolar, Finansal Tablolar Denetimi ve Analitik Çözümler",
+        servicesSub: "Finansal analizin matematik ve istatistikle birleştiği modüllerimizle karar vericilere gelecekteki stratejik adımlar için net raporlar sunuyoruz.",
+        badgeRequestBtn: "Görüşme Talebi Oluştur →",
+        srvMaliTablolar: "Mali Tablolar",
+        srvMaliTablolarDesc: "Bilanço, gelir tablosu, oran/trend analizi ve karar vericilere sunulan yönetici mali tablolar raporlama programı.",
+        srv1Title: "Finansal Tablolar Denetimi",
+        srv1Desc: "Mali tabloların tutarlılık, sapma ve istatistiksel doğruluk kontrolü ile karar vericilere güvenilir raporlama altyapısı.",
+        srv2Title: "Maliyet Analizi & Stok Analizi",
+        srv2Desc: "Kalem bazlı maliyet kırılımları, birim maliyet sapmaları, stok hareketleri ve kârlılık optimizasyon analizleri.",
+        srv3Title: "İç Kontrol & Gider Tasnifleri",
+        srv3Desc: "Gider tasnifleri, masraf merkezi dağılımları, onay kuralları ve operasyonel sapmaları önleyen iç kontrol kurguları.",
+        srv4Title: "IFRS / TFRS Raporlama",
+        srv4Desc: "IFRS ve TFRS standartlarına uyumlu finansal tablo düzenlemeleri, değerleme yaklaşımları ve yönetici raporları.",
+        srv5Title: "İstatistiksel Anomali Analizi",
+        srv5Desc: "Benford yasası ve dağılım testleriyle finansal veri setlerindeki sıra dışı sapmaların erken tespiti.",
+        srv6Title: "Monte Carlo & Senaryo Analizi",
+        srv6Desc: "Gelecekteki kararlara ışık tutan olasılıksal senaryo simülasyonları, risk dağılımları ve projeksiyonlar.",
+        srv7Title: "Karar Destek & Raporlama",
+        srv7Desc: "Karar vericilerin gelecekteki stratejik kararlarını en net şekilde alabilmesi için yapılandırılmış analitik raporlar.",
+        whyEyebrow: "Neden Biz?",
+        whyTitle: "Gelecekteki Kararlar İçin Finansal Analizi Matematik ve İstatistikle Buluşturuyoruz.",
+        whyDesc: "Finansal analiz; tek başına ham veri okumakla değil, matematik ve istatistik yöntemleriyle bir araya geldiğinde karar vericilere gerçek öngörü sağlar. Mali tablolar, finansal tablolar denetimi, maliyet-stok analizi, gider tasnifleri ve IFRS/TFRS standartlarını karar vericilerin en doğru adımı atabilmesi için sade ve net şekilde raporluyoruz.",
+        whyCta: "Karar Destek & Analiz Görüşmesi Talep Edin →",
+        whyCard1Title: "Matematik & İstatistik Temelli Analiz",
+        whyCard1Desc: "Tahmin ve değerlendirmeleri sezgilere değil; istatistiksel dağılımlara, stokastik modellere ve nicel analizlere dayandırırız.",
+        whyCard2Title: "Karar Vericilere Net Raporlama",
+        whyCard2Desc: "Gelecekteki yatırım, fiyatlama, stok ve bütçe kararlarının en sağlıklı şekilde alınabilmesi için karmaşık veriyi net özetlere dönüştürürüz.",
+        whyCard3Title: "Maliyet, Stok & Gider Tasnifinde Hakimiyet",
+        whyCard3Desc: "Mali tablolar ve gider tasniflerini maliyet ve stok hareketleriyle ilişkilendirerek verimlilik ve sapma noktalarını görünür kılarız.",
+        whyCard4Title: "IFRS / TFRS & Denetim Odaklı Yapı",
+        whyCard4Desc: "Finansal tablolar denetimi ve IFRS/TFRS raporlama yaklaşımıyla standartlaşmış, karşılaştırılabilir ve güvenilir bir analitik çerçeve sunarız.",
+        teamEyebrow: "Ekibimiz",
+        teamTitle: "Kurucu ve Uzman Kadromuz",
+        m1Role: "Denetim • Raporlama • Yazılım & Programlama",
+        m1Bio: "Denetim, raporlama, bilgisayar programlama ve yazılım geliştirme; Marmara Üniversitesi Ekonomi mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.",
+        m2Role: "Muhasebe • Denetim • Finans & Raporlama",
+        m2Bio: "Muhasebe, genel muhasebe süreçleri, denetim, finans ve raporlama; İstanbul Medeniyet Üniversitesi Maliye mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.",
+        m3Role: "Yazılım Mimarisi Uzmanı",
+        m3Bio: "Yazılım mimarisi uzmanı; sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.",
+        m4Role: "Matematik Mühendisi",
+        m4Bio: "Matematik mühendisi; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, Matematik Mühendisliği yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisi.",
+        m5Role: "Kredi Risk Analisti",
+        m5Bio: "Kredi risk analisti; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunu.",
+        teamBookBtn: "Görüşme Talep Et →",
+        footerBio: "Rakamların Ötesinde; Gelecek Çok Yakında. Finansal analizi matematik ve istatistikle birleştiren karar destek ve raporlama çözümleri.",
+        footerLinksTitle: "Hızlı Erişim",
+        footerContactTitle: "İletişim",
+        footerLocation: "İstanbul",
+        rights: "Tüm hakları saklıdır.",
+        modalTitle: "Görüşme Talebi",
+        modalSub: "Bilgilerinizi bırakın, ekibimiz en kısa sürede dönüş yapsın.",
+        fName: "Ad Soyad / Unvan",
+        fEmail: "Kurumsal E-posta",
+        fCompany: "Şirket Adı",
+        fService: "İlgilenilen Program / Hizmet",
+        fNotes: "Notlar / Talep Özeti",
+        fSubmit: "Görüşme Talebi Gönder",
+        succTitle: "Talebiniz Alındı",
+        succDesc: "JustThinkFinance ekibimiz en kısa sürede sizinle iletişime geçecektir."
+      },
+      en: {
+        tickerTag: "MARKET PULSE",
+        tickerCbrt: "CBRT Policy Rate:",
+        tickerEdit: "Edit",
+        saveBtn: "Save",
+        cancelBtn: "Close",
+        navVision: "Our Vision",
+        navServices: "Services",
+        navWhyUs: "Why Us?",
+        navTeam: "Our Team",
+        navCta: "Book Consultation",
+        heroBadge: "Financial Analytics • Mathematics & Statistics • Decision Support",
+        heroTitlePre: "Beyond the Numbers;",
+        heroTitleHighlight: "The Future is Coming Soon.",
+        heroDesc: "Uniting financial analysis with mathematics and statistics to report financial statements, financial statement audit, cost & inventory analytics, expense classifications, and IFRS/TFRS insights clearly to decision-makers.",
+        visionLabel: "Our Vision",
+        visionHeading: "Global Benchmark in Mathematical Financial Analysis & Decision Reporting",
+        visionText: "To unite financial analysis with mathematics, statistics, and software architecture on a single platform—becoming a leading analytics and decision-support partner that reports future investments, cost structures, and risks with high precision.",
+        heroPrimaryCta: "Try Sales Invoice Demo",
+        heroSecondaryCta: "Request Consultation",
+        xmlEyebrow: "Live Program Demo",
+        xmlTitle: "Sales Invoices Analysis (UBL-TR XML)",
+        xmlSub: "Parse buyer, seller, line item, quantity, net amount (matrah), and VAT directly in your browser from UBL-TR sales invoice .xml files.",
+        xmlMaxLabel: "Max Invoices:",
+        xmlQuotaLabel: "Loaded:",
+        xmlExportBtn: "Export CSV",
+        xmlResetBtn: "Clear",
+        kvkkTitle: "Data Privacy Agreement Consent:",
+        kvkkBody: "I confirm that uploaded sales invoice XML files are never transmitted to external servers, are analyzed locally in my browser under data privacy and confidentiality principles, and are not retained once the page is closed.",
+        xmlSampleBtn: "Analyze Sample XML Invoice",
+        xmlStatusLocked: "Check the Data Privacy Agreement consent box above to upload invoices.",
+        kpiInvCount: "Processed Invoices",
+        kpiTotalQty: "Total Line Quantity",
+        kpiTotalMatrah: "Total Net Amount (Matrah)",
+        kpiTotalKdv: "Total VAT (KDV)",
+        lblSupplier: "Seller Entity",
+        lblCustomer: "Buyer Entity",
+        tblTitle: "Sales Invoice Line & Party Analysis Table",
+        tblSub: "Buyer • Seller • Item • Quantity • Matrah • VAT",
+        thBuyer: "Buyer",
+        thSeller: "Seller",
+        thItem: "Item Name",
+        thQty: "Quantity",
+        thMatrah: "Matrah",
+        thKdv: "VAT",
+        tblEmpty: "No invoices uploaded yet. Accept the privacy consent, select XML files, or analyze the sample invoice.",
+        servicesEyebrow: "Services & Programs",
+        servicesTitle: "Financial Statements, Financial Statement Audit & Analytical Solutions",
+        servicesSub: "Combining financial analysis with mathematics and statistics to deliver clear reports for future strategic decisions.",
+        badgeRequestBtn: "Request Consultation →",
+        srvMaliTablolar: "Financial Statements",
+        srvMaliTablolarDesc: "Balance sheet, income statement, ratio/trend analysis, and executive financial statements reporting program.",
+        srv1Title: "Financial Statement Audit",
+        srv1Desc: "Consistency, variance, and statistical accuracy verification of financial statements for reliable decision reporting.",
+        srv2Title: "Cost Analysis & Inventory Analysis",
+        srv2Desc: "Item-level cost breakdowns, unit cost variances, inventory movements, and profitability analytics.",
+        srv3Title: "Internal Controls & Expense Classification",
+        srv3Desc: "Expense classifications, cost center allocations, approval rules, and internal control structures.",
+        srv4Title: "IFRS / TFRS Reporting",
+        srv4Desc: "Financial statement preparation, valuation perspectives, and executive reporting aligned with IFRS and TFRS.",
+        srv5Title: "Statistical Anomaly Analysis",
+        srv5Desc: "Early detection of statistical deviations and unusual patterns in financial datasets using Benford's law and distribution tests.",
+        srv6Title: "Monte Carlo & Scenario Analysis",
+        srv6Desc: "Probabilistic scenario simulations, risk distributions, and projections supporting future decisions.",
+        srv7Title: "Decision Support & Reporting",
+        srv7Desc: "Structured analytical reporting designed so decision-makers can make informed future strategic choices.",
+        whyEyebrow: "Why Us?",
+        whyTitle: "We Combine Financial Analysis With Mathematics and Statistics for Future Decisions.",
+        whyDesc: "Financial analysis delivers true foresight when paired with mathematics and statistics. We report financial statements, financial statement audit, cost & inventory analysis, expense classifications, and IFRS/TFRS insights clearly for decision-makers.",
+        whyCta: "Request a Decision-Support Consultation →",
+        whyCard1Title: "Mathematics & Statistics Driven",
+        whyCard1Desc: "Evaluations are grounded in statistical distributions, stochastic models, and quantitative methods rather than guesswork.",
+        whyCard2Title: "Clear Reporting for Decision-Makers",
+        whyCard2Desc: "Complex figures are synthesized into clear executive summaries to support future investment, pricing, and resource decisions.",
+        whyCard3Title: "Cost, Inventory & Expense Clarity",
+        whyCard3Desc: "Linking financial statements and expense classifications with cost and stock movements highlights variances and efficiency.",
+        whyCard4Title: "IFRS / TFRS & Audit Alignment",
+        whyCard4Desc: "Provides a structured, comparable analytical framework aligned with financial statement audit and IFRS / TFRS standards.",
+        teamEyebrow: "Our Team",
+        teamTitle: "Founding & Specialist Team",
+        m1Role: "Audit • Reporting • Software & Programming",
+        m1Bio: "Audit, reporting, computer programming, and software; B.A. in Economics from Marmara University, M.A. student in Accounting and Auditing at Istanbul University.",
+        m2Role: "Accounting • Audit • Finance & Reporting",
+        m2Bio: "Accounting, general accounting processes, audit, finance, and reporting; B.A. in Public Finance from Istanbul Medeniyet University, M.A. student in Accounting and Auditing at Istanbul University.",
+        m3Role: "Software Architecture Specialist",
+        m3Bio: "Software architecture specialist; system architecture, data pipelines, cloud infrastructure, and software development.",
+        m4Role: "Mathematical Engineer",
+        m4Bio: "Mathematical engineer; B.Sc. in Mathematical Engineering from ITU, M.Sc. student in Mathematical Engineering, and Research Assistant at ITU.",
+        m5Role: "Credit Risk Analyst",
+        m5Bio: "Credit risk analyst; B.Sc. in Physics from Boğaziçi University and M.A. in Banking from Marmara University.",
+        teamBookBtn: "Request Consultation →",
+        footerBio: "Beyond the Numbers; The Future is Coming Soon. Decision-support and financial reporting uniting mathematics and statistics.",
+        footerLinksTitle: "Quick Links",
+        footerContactTitle: "Contact",
+        footerLocation: "Istanbul",
+        rights: "All rights reserved.",
+        modalTitle: "Request Consultation",
+        modalSub: "Leave your details and our team will get back to you shortly.",
+        fName: "Full Name & Role",
+        fEmail: "Work Email",
+        fCompany: "Company Name",
+        fService: "Program / Service",
+        fNotes: "Notes / Summary",
+        fSubmit: "Submit Request",
+        succTitle: "Request Received",
+        succDesc: "Our JustThinkFinance team will reach out to you shortly."
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'tr' ? 'en' : 'tr';
+      document.documentElement.lang = currentLang;
+      document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+
+      document.getElementById('tickerPlayBtn').textContent = tickerRunning
+        ? (currentLang === 'tr' ? 'CANLI' : 'LIVE')
+        : (currentLang === 'tr' ? 'DURAKLATILDI' : 'PAUSED');
+
+      updateUploadButtonText();
+      renderTicker();
+      toggleXmlUploadState();
+      renderInvoiceAnalysis();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Initialize
+    updateUploadButtonText();
+    renderTicker();
   </script>
 </body>
 </html>
