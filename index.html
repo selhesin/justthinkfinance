@@ -112,14 +112,14 @@
 
     <!-- NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
-        <a href="#" class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-600 to-blue-800 flex items-center justify-center text-white shadow-sm shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-1.5">
+        <a href="#" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-sky-600 to-blue-800 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
             </svg>
           </div>
-          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 truncate">
+          <span class="font-display font-extrabold text-[15px] sm:text-xl tracking-tight text-slate-900 whitespace-nowrap">
             Just<span class="text-sky-600">Think</span>Finance
           </span>
         </a>
@@ -128,18 +128,17 @@
           <a href="#vision" class="hover:text-sky-600 transition" data-i18n="navVision">Vizyonumuz</a>
           <a href="#services" class="hover:text-sky-600 transition" data-i18n="navServices">Hizmetlerimiz</a>
           <a href="#why-us" class="hover:text-sky-600 transition" data-i18n="navWhyUs">Neden Biz?</a>
-          <a href="#team" class="hover:text-sky-600 transition" data-i18n="navTeam">Ekibimiz</a>
-          <a href="#xml-demo" class="hover:text-sky-600 transition" data-i18n="navDemo">Canlı Demo</a>
+          <a href="#team" class="hover:text-sky-600 transition" data-i18n="navTeam">Kurucu ve Uzman Kadromuz</a>
         </nav>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-md border border-sky-200 bg-sky-50/80 text-[11px] font-bold text-sky-800 hover:bg-sky-100 transition">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="langToggle" onclick="toggleLanguage()" class="px-2 py-1 sm:px-2.5 rounded-md border border-sky-200 bg-sky-50/80 text-[10px] sm:text-[11px] font-bold text-sky-800 hover:bg-sky-100 transition whitespace-nowrap">
             EN
           </button>
-          <button onclick="openConsultModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition shadow-sm" data-i18n="navCta">
+          <button onclick="openConsultModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-[11px] sm:text-xs transition shadow-sm whitespace-nowrap" data-i18n="navCta">
             Görüşme Planla
           </button>
-          <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 rounded-lg text-slate-700 hover:bg-sky-50" aria-label="Menü">
+          <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 rounded-lg text-slate-700 hover:bg-sky-50 shrink-0" aria-label="Menü">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -152,8 +151,7 @@
         <a href="#vision" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navVision">Vizyonumuz</a>
         <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navServices">Hizmetlerimiz</a>
         <a href="#why-us" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navWhyUs">Neden Biz?</a>
-        <a href="#team" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navTeam">Ekibimiz</a>
-        <a href="#xml-demo" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navDemo">Canlı Demo</a>
+        <a href="#team" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navTeam">Kurucu ve Uzman Kadromuz</a>
       </div>
     </header>
 
@@ -197,9 +195,9 @@
           <a href="#services" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-sky-600/20" data-i18n="heroPrimaryCta">
             Hizmetlerimizi İncele
           </a>
-          <a href="#xml-demo" class="px-5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-semibold text-xs sm:text-sm transition" data-i18n="heroSecondaryCta">
-            Canlı Program Demosu
-          </a>
+          <button type="button" onclick="openConsultModal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-semibold text-xs sm:text-sm transition" data-i18n="navCta">
+            Görüşme Planla
+          </button>
         </div>
       </div>
     </section>
@@ -453,12 +451,12 @@
     </section>
 
     <!-- 4. TEAM SECTION (ORDERED: 1. YAVUZ, 2. YUNUS, 3. OGUZ, 4. FATIH, 5. MURATCAN) -->
-    <section id="team" class="py-14 sm:py-16">
+    <section id="team" class="py-16 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-7 sm:mb-8 flex items-end justify-between gap-4">
+        <div class="mb-8 sm:mb-10 flex items-end justify-between gap-4">
           <div>
-            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Ekibimiz</div>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="teamTitle">Kurucu ve Uzman Kadromuz</h2>
+            <div class="text-sky-600 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Ekibimiz</div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-slate-900 mt-1.5 leading-tight" data-i18n="teamTitle">Kurucu ve Uzman Kadromuz</h2>
           </div>
           <div class="sm:hidden flex items-center gap-1.5">
             <button type="button" onclick="slideHorizontal('teamSlider', -1)" class="w-8 h-8 rounded-full bg-white border border-sky-200 text-sky-800 text-xs font-bold shadow-sm">←</button>
@@ -475,11 +473,11 @@
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YÇ</span>
               </div>
               <div class="text-center">
-                <h3 class="font-display font-bold text-base text-slate-900">Yavuz Selim Çimen</h3>
-                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m1Role">Denetim • Raporlama • Yazılım & Programlama</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Yavuz Selim Çimen</h3>
+                <div class="text-xs font-bold text-sky-700 mt-0.5" data-i18n="m1Role">Denetim • Raporlama • Yazılım & Programlama</div>
               </div>
-              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m1Bio">
-                Denetim, raporlama, bilgisayar programlama ve yazılım geliştirme; Marmara Üniversitesi Ekonomi mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m1Bio">
+                Uzmanlık hiyerarşisinde denetim ve finansal raporlama odaklı; yazılım ve programlama ile desteklenen kadro üyesidir; Marmara Üniversitesi Ekonomi mezunu ve İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisidir.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-sky-100 text-center">
@@ -497,11 +495,11 @@
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YE</span>
               </div>
               <div class="text-center">
-                <h3 class="font-display font-bold text-base text-slate-900">Yunus Emre Polat</h3>
-                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m2Role">Muhasebe • Denetim • Finans & Raporlama</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Yunus Emre Polat</h3>
+                <div class="text-xs font-bold text-sky-700 mt-0.5" data-i18n="m2Role">Muhasebe • Denetim • Finans & Raporlama</div>
               </div>
-              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m2Bio">
-                Muhasebe, genel muhasebe süreçleri, denetim, finans ve raporlama; İstanbul Medeniyet Üniversitesi Maliye mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m2Bio">
+                Uzmanlık hiyerarşisinde muhasebe ve denetim temelinde; finans ve raporlama alanlarını bütünleştiren kadro üyesidir; İstanbul Medeniyet Üniversitesi Maliye mezunu ve İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisidir.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-sky-100 text-center">
@@ -519,11 +517,11 @@
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">Oİ</span>
               </div>
               <div class="text-center">
-                <h3 class="font-display font-bold text-base text-slate-900">Oğuz İnan</h3>
-                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m3Role">Kredi Risk Analisti</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Oğuz İnan</h3>
+                <div class="text-xs font-bold text-sky-700 mt-0.5" data-i18n="m3Role">Kredi Risk Analisti</div>
               </div>
-              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m3Bio">
-                Kredi risk analisti; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunu.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m3Bio">
+                Uzmanlık hiyerarşisinde kredi riski ve nicel risk modelleme alanında uzmanlaşmış kadro üyesidir; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunudur.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-sky-100 text-center">
@@ -541,11 +539,11 @@
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">FT</span>
               </div>
               <div class="text-center">
-                <h3 class="font-display font-bold text-base text-slate-900">Fatih Tenikeci</h3>
-                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m4Role">Yazılım Mimarisi Uzmanı</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Fatih Tenikeci</h3>
+                <div class="text-xs font-bold text-sky-700 mt-0.5" data-i18n="m4Role">Yazılım Mimarisi Uzmanı</div>
               </div>
-              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m4Bio">
-                Yazılım mimarisi uzmanı; sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m4Bio">
+                Uzmanlık hiyerarşisinde teknik altyapı katmanında; sistem mimarisi, bulut altyapısı ve yazılım geliştirme sorumluluğunu üstlenen uzmandır.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-sky-100 text-center">
@@ -563,11 +561,11 @@
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">MO</span>
               </div>
               <div class="text-center">
-                <h3 class="font-display font-bold text-base text-slate-900">Muratcan Oymak</h3>
-                <div class="text-[11px] font-semibold text-sky-600 mt-0.5" data-i18n="m5Role">Danışman • Matematik Mühendisi</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Muratcan Oymak</h3>
+                <div class="text-xs font-bold text-sky-700 mt-0.5" data-i18n="m5Role">Danışman • Matematik Mühendisi</div>
               </div>
-              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m5Bio">
-                Danışman; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, Matematik Mühendisliği yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisi.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed text-center" data-i18n="m5Bio">
+                Uzmanlık hiyerarşisinde üst düzey matematiksel modelleme ve akademik danışmanlık konumundadır; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisidir.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-sky-100 text-center">
@@ -589,128 +587,6 @@
       </div>
     </section>
 
-    <!-- 5. WIDE LIVE DEMO SECTION AT THE BOTTOM: SALES INVOICE XML ANALYZER -->
-    <section id="xml-demo" class="py-16 sm:py-20 bg-white/95 border-t border-sky-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
-          <div>
-            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="xmlEyebrow">Canlı Program Demosu</div>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="xmlTitle">Satış Faturaları Analizi (UBL-TR XML)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl" data-i18n="xmlSub">
-              UBL-TR satış faturası <code>.xml</code> dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
-              <span data-i18n="xmlMaxLabel">Maks. Fatura:</span>
-              <input id="maxInvoicesInput" type="number" min="1" max="100" value="10" onchange="updateMaxInvoiceLimit()" class="w-14 px-1.5 py-0.5 rounded bg-white border border-sky-300 text-center font-mono text-xs text-slate-900" />
-            </label>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
-              <span data-i18n="xmlQuotaLabel">Yüklü:</span> <span id="xmlCountBadge">0 / 10</span>
-            </span>
-            <button onclick="exportXmlCsv()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" data-i18n="xmlExportBtn">
-              CSV İndir
-            </button>
-            <button onclick="clearXmlInvoices()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition" data-i18n="xmlResetBtn">
-              Temizle
-            </button>
-          </div>
-        </div>
-
-        <!-- PRIVACY & KVKK CONSENT BOX -->
-        <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 sm:p-5 mb-6">
-          <div class="flex items-start gap-3">
-            <input id="kvkkConsentCheck" type="checkbox" onchange="toggleXmlUploadState()" class="mt-1 w-4 h-4 rounded border-sky-400 text-sky-600 focus:ring-sky-500 cursor-pointer" />
-            <label for="kvkkConsentCheck" class="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer">
-              <strong class="text-slate-900" data-i18n="kvkkTitle">Veri Gizliliği Sözleşmesi Onayı:</strong>
-              <span data-i18n="kvkkBody">
-                Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.
-              </span>
-            </label>
-          </div>
-
-          <div class="mt-4 flex flex-wrap items-center gap-3">
-            <label id="xmlDropLabel" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold opacity-50 pointer-events-none transition cursor-pointer shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-              <span id="xmlUploadBtnText">XML Satış Faturası Seç</span>
-              <input id="xmlFileInput" type="file" accept=".xml,text/xml" multiple disabled onchange="handleXmlFiles(event)" class="hidden" />
-            </label>
-
-            <button id="xmlSampleBtn" type="button" disabled onclick="loadSampleXmlInvoice()" class="px-4 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-800 text-xs sm:text-sm font-semibold opacity-50 pointer-events-none hover:bg-sky-100 transition" data-i18n="xmlSampleBtn">
-              Örnek XML Faturayı Analiz Et
-            </button>
-
-            <span id="xmlStatusMsg" class="text-xs text-slate-500" data-i18n="xmlStatusLocked">
-              Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.
-            </span>
-          </div>
-        </div>
-
-        <!-- KPI SUMMARY STRIP -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiInvCount">İşlenen Fatura Sayısı</div>
-            <div id="statInvCount" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">0 / 10</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalQty">Toplam Kalem Miktarı</div>
-            <div id="statTotalQty" class="font-display font-extrabold text-xl sm:text-2xl text-sky-700 mt-1">0</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalMatrah">Toplam Matrah</div>
-            <div id="statTotalMatrah" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-1">0,00</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalKdv">Toplam KDV</div>
-            <div id="statTotalKdv" class="font-display font-extrabold text-lg sm:text-xl text-sky-800 mt-1">0,00</div>
-          </div>
-        </div>
-
-        <!-- PARTY SUMMARY BAR -->
-        <div id="partySummaryCard" class="rounded-2xl border border-sky-100 bg-sky-50/50 p-4 mb-5 grid md:grid-cols-2 gap-4 text-xs">
-          <div>
-            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblSupplier">Satıcı Firma</span>
-            <div id="summarySupplier" class="font-semibold text-slate-900">—</div>
-          </div>
-          <div>
-            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblCustomer">Alıcı Firma</span>
-            <div id="summaryCustomer" class="font-semibold text-slate-900">—</div>
-          </div>
-        </div>
-
-        <!-- DETAILED LINE & INVOICE TABLE -->
-        <div class="rounded-2xl border border-sky-100 bg-white overflow-hidden shadow-sm">
-          <div class="px-4 sm:px-5 py-3 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900" data-i18n="tblTitle">Satış Faturası Kalem & Taraf Analiz Tablosu</h3>
-            <span class="text-[11px] text-slate-500 hidden sm:inline" data-i18n="tblSub">Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 text-slate-600 border-b border-sky-100">
-                <tr>
-                  <th class="py-2.5 px-4" data-i18n="thBuyer">Alıcı Firma</th>
-                  <th class="py-2.5 px-3" data-i18n="thSeller">Satıcı Firma</th>
-                  <th class="py-2.5 px-3" data-i18n="thItem">Kalem Adı</th>
-                  <th class="py-2.5 px-3 text-right" data-i18n="thQty">Miktar</th>
-                  <th class="py-2.5 px-3 text-right" data-i18n="thMatrah">Matrah</th>
-                  <th class="py-2.5 px-4 text-right" data-i18n="thKdv">KDV</th>
-                </tr>
-              </thead>
-              <tbody id="invoiceTableBody" class="divide-y divide-sky-50 text-slate-800">
-                <tr>
-                  <td colspan="6" class="py-8 px-4 text-center text-slate-400" data-i18n="tblEmpty">
-                    Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- FOOTER -->
     <footer class="bg-slate-900 text-slate-300 pt-10 pb-8 border-t border-sky-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -727,8 +603,7 @@
               <li><a href="#vision" class="hover:text-sky-400" data-i18n="navVision">Vizyonumuz</a></li>
               <li><a href="#services" class="hover:text-sky-400" data-i18n="navServices">Hizmetlerimiz</a></li>
               <li><a href="#why-us" class="hover:text-sky-400" data-i18n="navWhyUs">Neden Biz?</a></li>
-              <li><a href="#team" class="hover:text-sky-400" data-i18n="navTeam">Ekibimiz</a></li>
-              <li><a href="#xml-demo" class="hover:text-sky-400" data-i18n="navDemo">Canlı Demo</a></li>
+              <li><a href="#team" class="hover:text-sky-400" data-i18n="navTeam">Kurucu ve Uzman Kadromuz</a></li>
             </ul>
           </div>
           <div>
@@ -874,361 +749,7 @@
       dot.classList.toggle('bg-amber-400', !tickerRunning);
     }
 
-    // --- 2. UBL-TR SALES INVOICE XML ANALYZER ---
-    let maxInvoicesLimit = 10;
-    let loadedInvoices = [];
-
-    const SAMPLE_SALES_XML = `<?xml version="1.0" encoding="utf-8"?>
-<Invoice xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
-  <cbc:ID>HKM2022000000001</cbc:ID>
-  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
-  <cac:AccountingSupplierParty>
-    <cac:Party>
-      <cac:PartyIdentification><cbc:ID schemeID="VKN">4630976488</cbc:ID></cac:PartyIdentification>
-      <cac:PartyName><cbc:Name>HİKO MODA TEKSTİL SAN.VE TİC.LTD.ŞTİ</cbc:Name></cac:PartyName>
-    </cac:Party>
-  </cac:AccountingSupplierParty>
-  <cac:AccountingCustomerParty>
-    <cac:Party>
-      <cac:PartyIdentification><cbc:ID schemeID="VKN">1460415308</cbc:ID></cac:PartyIdentification>
-      <cac:PartyName><cbc:Name>Ticaret Bakanlığı- Bilgi Teknolojileri Genel Müdürlüğü</cbc:Name></cac:PartyName>
-    </cac:Party>
-  </cac:AccountingCustomerParty>
-  <cac:BuyerCustomerParty>
-    <cac:Party>
-      <cac:PartyName><cbc:Name>IVNITIUM ESSENTIAL GMBH</cbc:Name></cac:PartyName>
-    </cac:Party>
-  </cac:BuyerCustomerParty>
-  <cac:PricingExchangeRate>
-    <cbc:CalculationRate>15.257700</cbc:CalculationRate>
-  </cac:PricingExchangeRate>
-  <cac:TaxTotal>
-    <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
-    <cac:TaxSubtotal>
-      <cbc:TaxableAmount currencyID="EUR">17861.00</cbc:TaxableAmount>
-      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
-      <cbc:Percent>0</cbc:Percent>
-    </cac:TaxSubtotal>
-  </cac:TaxTotal>
-  <cac:InvoiceLine>
-    <cbc:ID>1</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="NIU">299.00000</cbc:InvoicedQuantity>
-    <cbc:LineExtensionAmount currencyID="EUR">7176.00</cbc:LineExtensionAmount>
-    <cac:TaxTotal>
-      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
-      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
-    </cac:TaxTotal>
-    <cac:Item><cbc:Name>ERKEK PANTOLON</cbc:Name></cac:Item>
-  </cac:InvoiceLine>
-  <cac:InvoiceLine>
-    <cbc:ID>2</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="NIU">258.00000</cbc:InvoicedQuantity>
-    <cbc:LineExtensionAmount currencyID="EUR">5031.00</cbc:LineExtensionAmount>
-    <cac:TaxTotal>
-      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
-      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
-    </cac:TaxTotal>
-    <cac:Item><cbc:Name>ERKEK EŞOFMAN ALTI</cbc:Name></cac:Item>
-  </cac:InvoiceLine>
-  <cac:InvoiceLine>
-    <cbc:ID>3</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="NIU">257.00000</cbc:InvoicedQuantity>
-    <cbc:LineExtensionAmount currencyID="EUR">5654.00</cbc:LineExtensionAmount>
-    <cac:TaxTotal>
-      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
-      <cac:TaxSubtotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxSubtotal>
-    </cac:TaxTotal>
-    <cac:Item><cbc:Name>ERKEK PANTOLON</cbc:Name></cac:Item>
-  </cac:InvoiceLine>
-</Invoice>`;
-
-    function updateMaxInvoiceLimit() {
-      const val = parseInt(document.getElementById('maxInvoicesInput').value, 10);
-      maxInvoicesLimit = (!isNaN(val) && val >= 1 && val <= 100) ? val : 10;
-      document.getElementById('maxInvoicesInput').value = maxInvoicesLimit;
-      if (loadedInvoices.length > maxInvoicesLimit) {
-        loadedInvoices = loadedInvoices.slice(0, maxInvoicesLimit);
-      }
-      updateUploadButtonText();
-      renderInvoiceAnalysis();
-    }
-
-    function updateUploadButtonText() {
-      const span = document.getElementById('xmlUploadBtnText');
-      span.textContent = currentLang === 'tr'
-        ? `XML Satış Faturası Seç (Maks. ${maxInvoicesLimit})`
-        : `Select Sales XML (Max ${maxInvoicesLimit})`;
-    }
-
-    function toggleXmlUploadState() {
-      const agreed = document.getElementById('kvkkConsentCheck').checked;
-      const dropLabel = document.getElementById('xmlDropLabel');
-      const fileInput = document.getElementById('xmlFileInput');
-      const sampleBtn = document.getElementById('xmlSampleBtn');
-      const statusMsg = document.getElementById('xmlStatusMsg');
-
-      fileInput.disabled = !agreed;
-      sampleBtn.disabled = !agreed;
-      dropLabel.classList.toggle('opacity-50', !agreed);
-      dropLabel.classList.toggle('pointer-events-none', !agreed);
-      sampleBtn.classList.toggle('opacity-50', !agreed);
-      sampleBtn.classList.toggle('pointer-events-none', !agreed);
-
-      statusMsg.textContent = agreed
-        ? (currentLang === 'tr'
-          ? `Gizlilik sözleşmesi onaylandı. En fazla ${maxInvoicesLimit} adet .xml satış faturası yükleyebilirsiniz.`
-          : `Privacy agreement accepted. You can upload up to ${maxInvoicesLimit} .xml sales invoices.`)
-        : (currentLang === 'tr'
-          ? 'Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.'
-          : 'Check the Data Privacy Agreement consent box above to enable XML upload.');
-    }
-
-    function parseUblSalesXml(xmlText, fileName) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(xmlText, 'text/xml');
-      if (doc.querySelector('parsererror')) return null;
-
-      const getByLocal = (parent, name) => {
-        if (!parent) return null;
-        const els = parent.getElementsByTagName('*');
-        for (let i = 0; i < els.length; i++) {
-          if (els[i].localName === name) return els[i];
-        }
-        return null;
-      };
-      const getAllByLocal = (parent, name) => {
-        const out = [];
-        if (!parent) return out;
-        const els = parent.getElementsByTagName('*');
-        for (let i = 0; i < els.length; i++) {
-          if (els[i].localName === name) out.push(els[i]);
-        }
-        return out;
-      };
-
-      const invIdEl = getByLocal(doc, 'ID');
-      const invId = invIdEl ? invIdEl.textContent.trim() : fileName.replace(/\.xml$/i, '');
-
-      const currEl = getByLocal(doc, 'DocumentCurrencyCode');
-      const currency = currEl ? currEl.textContent.trim() : 'TRY';
-
-      const rateEl = getByLocal(doc, 'CalculationRate');
-      const rate = rateEl ? (parseFloat(rateEl.textContent.trim()) || 1) : 1;
-
-      const supplierParty = getByLocal(doc, 'AccountingSupplierParty');
-      const sellerNameEl = supplierParty ? getByLocal(supplierParty, 'Name') : null;
-      const sellerVknEl = supplierParty ? getByLocal(supplierParty, 'ID') : null;
-      const sellerName = sellerNameEl ? sellerNameEl.textContent.trim() : 'Satıcı Firma Belirtilmemiş';
-      const sellerVkn = sellerVknEl ? sellerVknEl.textContent.trim() : '';
-
-      const buyerExportParty = getByLocal(doc, 'BuyerCustomerParty');
-      const customerParty = getByLocal(doc, 'AccountingCustomerParty');
-      const exportNameEl = buyerExportParty ? getByLocal(buyerExportParty, 'Name') : null;
-      const custNameEl = customerParty ? getByLocal(customerParty, 'Name') : null;
-      const custVknEl = customerParty ? getByLocal(customerParty, 'ID') : null;
-
-      let buyerName = '';
-      let buyerVkn = '';
-      if (exportNameEl && exportNameEl.textContent.trim()) {
-        buyerName = exportNameEl.textContent.trim();
-        const companyIdEl = buyerExportParty ? getByLocal(buyerExportParty, 'CompanyID') : null;
-        buyerVkn = companyIdEl ? companyIdEl.textContent.trim() : '';
-      } else if (custNameEl && custNameEl.textContent.trim()) {
-        const rawCust = custNameEl.textContent.trim();
-        if (!/ticaret bakanl[ıi]ğ[ıi]/i.test(rawCust)) {
-          buyerName = rawCust;
-          buyerVkn = custVknEl ? custVknEl.textContent.trim() : '';
-        } else {
-          buyerName = 'Alıcı Firma';
-        }
-      } else {
-        buyerName = 'Alıcı Firma';
-      }
-
-      const lines = getAllByLocal(doc, 'InvoiceLine');
-      const parsedLines = [];
-
-      lines.forEach(line => {
-        const qtyEl = getByLocal(line, 'InvoicedQuantity');
-        const matrahEl = getByLocal(line, 'LineExtensionAmount');
-        const itemEl = getByLocal(line, 'Item');
-        const nameEl = itemEl ? getByLocal(itemEl, 'Name') : null;
-
-        const itemName = nameEl ? nameEl.textContent.trim() : 'Kalem';
-        const qty = qtyEl ? (parseFloat(qtyEl.textContent.trim()) || 0) : 0;
-        const unitCode = qtyEl ? (qtyEl.getAttribute('unitCode') || 'Adet') : 'Adet';
-        const unitLabel = unitCode === 'NIU' ? 'Adet' : (unitCode === 'KGM' ? 'Kg' : (unitCode === 'C62' ? 'Adet' : unitCode));
-        const matrah = matrahEl ? (parseFloat(matrahEl.textContent.trim()) || 0) : 0;
-
-        const lineTaxTotal = getByLocal(line, 'TaxTotal');
-        const lineTaxAmtEl = lineTaxTotal ? getByLocal(lineTaxTotal, 'TaxAmount') : null;
-        const kdv = lineTaxAmtEl ? (parseFloat(lineTaxAmtEl.textContent.trim()) || 0) : 0;
-
-        parsedLines.push({
-          itemName,
-          qty,
-          unit: unitLabel,
-          matrah,
-          kdv
-        });
-      });
-
-      return {
-        invId,
-        currency,
-        rate,
-        sellerName,
-        sellerVkn,
-        buyerName,
-        buyerVkn,
-        lines: parsedLines
-      };
-    }
-
-    async function handleXmlFiles(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      const remaining = maxInvoicesLimit - loadedInvoices.length;
-      if (remaining <= 0) {
-        alert(currentLang === 'tr'
-          ? `Maksimum ${maxInvoicesLimit} fatura sınırına ulaştınız.`
-          : `Maximum limit of ${maxInvoicesLimit} invoices reached.`);
-        return;
-      }
-
-      const toProcess = files.slice(0, remaining);
-      for (const file of toProcess) {
-        const text = await file.text();
-        const parsed = parseUblSalesXml(text, file.name);
-        if (parsed) {
-          loadedInvoices.push(parsed);
-        }
-      }
-      event.target.value = '';
-      renderInvoiceAnalysis();
-    }
-
-    function loadSampleXmlInvoice() {
-      if (loadedInvoices.length >= maxInvoicesLimit) {
-        alert(currentLang === 'tr'
-          ? `Maksimum ${maxInvoicesLimit} fatura sınırına ulaştınız.`
-          : `Maximum limit of ${maxInvoicesLimit} invoices reached.`);
-        return;
-      }
-      const parsed = parseUblSalesXml(SAMPLE_SALES_XML, 'HKM2022000000001_1460415308_TİCARET BAKANLI.xml');
-      if (parsed) {
-        loadedInvoices.push(parsed);
-      }
-      renderInvoiceAnalysis();
-    }
-
-    function clearXmlInvoices() {
-      loadedInvoices = [];
-      renderInvoiceAnalysis();
-    }
-
-    function formatAmount(num, curr = 'EUR') {
-      const formatted = num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return curr === 'TRY' ? `₺${formatted}` : `${formatted} ${curr}`;
-    }
-
-    function renderInvoiceAnalysis() {
-      document.getElementById('xmlCountBadge').textContent = `${loadedInvoices.length} / ${maxInvoicesLimit}`;
-      document.getElementById('statInvCount').textContent = `${loadedInvoices.length} / ${maxInvoicesLimit}`;
-
-      if (!loadedInvoices.length) {
-        document.getElementById('statTotalQty').textContent = '0';
-        document.getElementById('statTotalMatrah').textContent = '0,00';
-        document.getElementById('statTotalKdv').textContent = '0,00';
-        document.getElementById('summarySupplier').textContent = '—';
-        document.getElementById('summaryCustomer').textContent = '—';
-        document.getElementById('invoiceTableBody').innerHTML = `
-          <tr>
-            <td colspan="6" class="py-8 px-4 text-center text-slate-400">
-              ${currentLang === 'tr'
-                ? 'Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.'
-                : 'No invoices uploaded yet. Accept the privacy consent, select XML files, or analyze the sample invoice.'}
-            </td>
-          </tr>`;
-        return;
-      }
-
-      const sellers = [...new Set(loadedInvoices.map(i => `${i.sellerName}${i.sellerVkn ? ` (VKN: ${i.sellerVkn})` : ''}`))];
-      const buyers = [...new Set(loadedInvoices.map(i => `${i.buyerName}${i.buyerVkn ? ` (${i.buyerVkn})` : ''}`))];
-      document.getElementById('summarySupplier').textContent = sellers.join(' • ');
-      document.getElementById('summaryCustomer').textContent = buyers.join(' • ');
-
-      const grouped = {};
-      let totalQty = 0;
-      let totalMatrah = 0;
-      let totalKdv = 0;
-      const primaryCurrency = loadedInvoices[0].currency || 'EUR';
-
-      loadedInvoices.forEach(inv => {
-        inv.lines.forEach(line => {
-          totalQty += line.qty;
-          totalMatrah += line.matrah;
-          totalKdv += line.kdv;
-
-          const key = `${inv.buyerName}||${inv.sellerName}||${line.itemName}||${line.unit}||${inv.currency}`;
-          if (!grouped[key]) {
-            grouped[key] = {
-              buyerName: inv.buyerName,
-              sellerName: inv.sellerName,
-              itemName: line.itemName,
-              qty: 0,
-              unit: line.unit,
-              matrah: 0,
-              kdv: 0,
-              currency: inv.currency
-            };
-          }
-          grouped[key].qty += line.qty;
-          grouped[key].matrah += line.matrah;
-          grouped[key].kdv += line.kdv;
-        });
-      });
-
-      document.getElementById('statTotalQty').textContent = totalQty.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
-      document.getElementById('statTotalMatrah').textContent = formatAmount(totalMatrah, primaryCurrency);
-      document.getElementById('statTotalKdv').textContent = formatAmount(totalKdv, primaryCurrency);
-
-      const rows = Object.values(grouped);
-      document.getElementById('invoiceTableBody').innerHTML = rows.map(r => `
-        <tr class="hover:bg-sky-50/60">
-          <td class="py-2.5 px-4 font-medium text-slate-900">${r.buyerName}</td>
-          <td class="py-2.5 px-3 text-slate-700">${r.sellerName}</td>
-          <td class="py-2.5 px-3 font-semibold text-sky-900">${r.itemName}</td>
-          <td class="py-2.5 px-3 text-right font-mono">${r.qty.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${r.unit}</td>
-          <td class="py-2.5 px-3 text-right font-mono font-semibold text-slate-900">${formatAmount(r.matrah, r.currency)}</td>
-          <td class="py-2.5 px-4 text-right font-mono text-slate-700">${formatAmount(r.kdv, r.currency)}</td>
-        </tr>
-      `).join('');
-    }
-
-    function exportXmlCsv() {
-      if (!loadedInvoices.length) {
-        alert(currentLang === 'tr' ? 'Dışa aktarmak için önce en az 1 XML fatura yükleyin.' : 'Please upload at least 1 XML invoice first.');
-        return;
-      }
-      const csvRows = [['Fatura_No', 'Alici_Firma', 'Satici_Firma', 'Kalem_Adi', 'Miktar', 'Birim', 'Matrah', 'KDV', 'Para_Birimi']];
-      loadedInvoices.forEach(inv => {
-        inv.lines.forEach(l => {
-          csvRows.push([inv.invId, `"${inv.buyerName}"`, `"${inv.sellerName}"`, `"${l.itemName}"`, l.qty, l.unit, l.matrah.toFixed(2), l.kdv.toFixed(2), inv.currency]);
-        });
-      });
-      const csvContent = '\uFEFF' + csvRows.map(r => r.join(';')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'JustThinkFinance_Satis_Faturalari_Analiz.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // --- 3. CONSULTATION MODAL & MODULE ROUTING ---
+    // --- 2. CONSULTATION MODAL & MODULE ROUTING ---
     function openConsultModal() {
       document.getElementById('consultForm').classList.remove('hidden');
       document.getElementById('formSuccess').classList.add('hidden');
@@ -1305,7 +826,7 @@
       }
     }
 
-    // --- 4. BILINGUAL TR / EN DICTIONARY ---
+    // --- 3. BILINGUAL TR / EN DICTIONARY ---
     const i18n = {
       tr: {
         tickerTag: "PİYASA ÖZETİ",
@@ -1313,8 +834,7 @@
         navVision: "Vizyonumuz",
         navServices: "Hizmetlerimiz",
         navWhyUs: "Neden Biz?",
-        navTeam: "Ekibimiz",
-        navDemo: "Canlı Demo",
+        navTeam: "Kurucu ve Uzman Kadromuz",
         navCta: "Görüşme Planla",
         heroBadge: "Finansal Analiz • Matematik & İstatistik • Karar Destek",
         heroTitlePre: "Rakamların Ötesinde;",
@@ -1324,34 +844,7 @@
         visionHeading: "Matematiksel Finansal Analiz ve Karar Raporlamasında Küresel Standart",
         visionText: "Finansal analizi matematik, istatistik ve yazılım mimarisiyle tek bir akıllı sistemde birleştirerek; karar vericilerin geleceğe dönük yatırımlarını, maliyet kırılımlarını ve risklerini en yüksek doğrulukla raporlayan öncü finansal analitik ve karar destek platformu olmak.",
         heroPrimaryCta: "Hizmetlerimizi İncele",
-        heroSecondaryCta: "Canlı Program Demosu",
         swipeHint: "Kartları sağa/sola kaydırın",
-        xmlEyebrow: "Canlı Program Demosu",
-        xmlTitle: "Satış Faturaları Analizi (UBL-TR XML)",
-        xmlSub: "UBL-TR satış faturası .xml dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.",
-        xmlMaxLabel: "Maks. Fatura:",
-        xmlQuotaLabel: "Yüklü:",
-        xmlExportBtn: "CSV İndir",
-        xmlResetBtn: "Temizle",
-        kvkkTitle: "Veri Gizliliği Sözleşmesi Onayı:",
-        kvkkBody: "Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.",
-        xmlSampleBtn: "Örnek XML Faturayı Analiz Et",
-        xmlStatusLocked: "Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.",
-        kpiInvCount: "İşlenen Fatura Sayısı",
-        kpiTotalQty: "Toplam Kalem Miktarı",
-        kpiTotalMatrah: "Toplam Matrah",
-        kpiTotalKdv: "Toplam KDV",
-        lblSupplier: "Satıcı Firma",
-        lblCustomer: "Alıcı Firma",
-        tblTitle: "Satış Faturası Kalem & Taraf Analiz Tablosu",
-        tblSub: "Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV",
-        thBuyer: "Alıcı Firma",
-        thSeller: "Satıcı Firma",
-        thItem: "Kalem Adı",
-        thQty: "Miktar",
-        thMatrah: "Matrah",
-        thKdv: "KDV",
-        tblEmpty: "Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.",
         servicesEyebrow: "Hizmetlerimiz & Programlarımız",
         servicesTitle: "Mali Tablolar, Finansal Tablolar Denetimi ve Analitik Çözümler",
         servicesSub: "Finansal analizin matematik ve istatistikle birleştiği modüllerimizle karar vericilere gelecekteki stratejik adımlar için net raporlar sunuyoruz.",
@@ -1387,15 +880,15 @@
         teamEyebrow: "Ekibimiz",
         teamTitle: "Kurucu ve Uzman Kadromuz",
         m1Role: "Denetim • Raporlama • Yazılım & Programlama",
-        m1Bio: "Denetim, raporlama, bilgisayar programlama ve yazılım geliştirme; Marmara Üniversitesi Ekonomi mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.",
+        m1Bio: "Uzmanlık hiyerarşisinde denetim ve finansal raporlama odaklı; yazılım ve programlama ile desteklenen kadro üyesidir; Marmara Üniversitesi Ekonomi mezunu ve İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisidir.",
         m2Role: "Muhasebe • Denetim • Finans & Raporlama",
-        m2Bio: "Muhasebe, genel muhasebe süreçleri, denetim, finans ve raporlama; İstanbul Medeniyet Üniversitesi Maliye mezunu, İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisi.",
+        m2Bio: "Uzmanlık hiyerarşisinde muhasebe ve denetim temelinde; finans ve raporlama alanlarını bütünleştiren kadro üyesidir; İstanbul Medeniyet Üniversitesi Maliye mezunu ve İstanbul Üniversitesi Muhasebe ve Denetim yüksek lisans öğrencisidir.",
         m3Role: "Kredi Risk Analisti",
-        m3Bio: "Kredi risk analisti; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunu.",
+        m3Bio: "Uzmanlık hiyerarşisinde kredi riski ve nicel risk modelleme alanında uzmanlaşmış kadro üyesidir; Boğaziçi Üniversitesi Fizik bölümü mezunu ve Marmara Üniversitesi Bankacılık yüksek lisans mezunudur.",
         m4Role: "Yazılım Mimarisi Uzmanı",
-        m4Bio: "Yazılım mimarisi uzmanı; sistem mimarisi, veri boru hatları, bulut altyapısı ve yazılım geliştirme.",
+        m4Bio: "Uzmanlık hiyerarşisinde teknik altyapı katmanında; sistem mimarisi, bulut altyapısı ve yazılım geliştirme sorumluluğunu üstlenen uzmandır.",
         m5Role: "Danışman • Matematik Mühendisi",
-        m5Bio: "Danışman; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, Matematik Mühendisliği yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisi.",
+        m5Bio: "Uzmanlık hiyerarşisinde üst düzey matematiksel modelleme ve akademik danışmanlık konumundadır; İstanbul Teknik Üniversitesi Matematik Mühendisliği mezunu, yüksek lisans öğrencisi ve İTÜ'de Araştırma Görevlisidir.",
         teamBookBtn: "Görüşme Talep Et →",
         footerBio: "Rakamların Ötesinde; Gelecek Çok Yakında. Finansal analizi matematik ve istatistikle birleştiren karar destek ve raporlama çözümleri.",
         footerLinksTitle: "Hızlı Erişim",
@@ -1419,8 +912,7 @@
         navVision: "Our Vision",
         navServices: "Services",
         navWhyUs: "Why Us?",
-        navTeam: "Our Team",
-        navDemo: "Live Demo",
+        navTeam: "Founding & Specialist Team",
         navCta: "Book Consultation",
         heroBadge: "Financial Analytics • Mathematics & Statistics • Decision Support",
         heroTitlePre: "Beyond the Numbers;",
@@ -1430,34 +922,7 @@
         visionHeading: "Global Benchmark in Mathematical Financial Analysis & Decision Reporting",
         visionText: "To unite financial analysis with mathematics, statistics, and software architecture on a single platform—becoming a leading analytics and decision-support partner that reports future investments, cost structures, and risks with high precision.",
         heroPrimaryCta: "Explore Services",
-        heroSecondaryCta: "Live Program Demo",
         swipeHint: "Swipe cards left or right",
-        xmlEyebrow: "Live Program Demo",
-        xmlTitle: "Sales Invoices Analysis (UBL-TR XML)",
-        xmlSub: "Parse buyer, seller, line item, quantity, net amount (matrah), and VAT directly in your browser from UBL-TR sales invoice .xml files.",
-        xmlMaxLabel: "Max Invoices:",
-        xmlQuotaLabel: "Loaded:",
-        xmlExportBtn: "Export CSV",
-        xmlResetBtn: "Clear",
-        kvkkTitle: "Data Privacy Agreement Consent:",
-        kvkkBody: "I confirm that uploaded sales invoice XML files are never transmitted to external servers, are analyzed locally in my browser under data privacy and confidentiality principles, and are not retained once the page is closed.",
-        xmlSampleBtn: "Analyze Sample XML Invoice",
-        xmlStatusLocked: "Check the Data Privacy Agreement consent box above to upload invoices.",
-        kpiInvCount: "Processed Invoices",
-        kpiTotalQty: "Total Line Quantity",
-        kpiTotalMatrah: "Total Net Amount (Matrah)",
-        kpiTotalKdv: "Total VAT (KDV)",
-        lblSupplier: "Seller Entity",
-        lblCustomer: "Buyer Entity",
-        tblTitle: "Sales Invoice Line & Party Analysis Table",
-        tblSub: "Buyer • Seller • Item • Quantity • Matrah • VAT",
-        thBuyer: "Buyer",
-        thSeller: "Seller",
-        thItem: "Item Name",
-        thQty: "Quantity",
-        thMatrah: "Matrah",
-        thKdv: "VAT",
-        tblEmpty: "No invoices uploaded yet. Accept the privacy consent, select XML files, or analyze the sample invoice.",
         servicesEyebrow: "Services & Programs",
         servicesTitle: "Financial Statements, Financial Statement Audit & Analytical Solutions",
         servicesSub: "Combining financial analysis with mathematics and statistics to deliver clear reports for future strategic decisions.",
@@ -1493,15 +958,15 @@
         teamEyebrow: "Our Team",
         teamTitle: "Founding & Specialist Team",
         m1Role: "Audit • Reporting • Software & Programming",
-        m1Bio: "Audit, reporting, computer programming, and software; B.A. in Economics from Marmara University, M.A. student in Accounting and Auditing at Istanbul University.",
+        m1Bio: "Centered on audit and financial reporting within the expertise hierarchy, supported by software and programming; B.A. in Economics from Marmara University and M.A. student in Accounting and Auditing at Istanbul University.",
         m2Role: "Accounting • Audit • Finance & Reporting",
-        m2Bio: "Accounting, general accounting processes, audit, finance, and reporting; B.A. in Public Finance from Istanbul Medeniyet University, M.A. student in Accounting and Auditing at Istanbul University.",
+        m2Bio: "Grounded in accounting and audit within the expertise hierarchy, integrating finance and reporting; B.A. in Public Finance from Istanbul Medeniyet University and M.A. student in Accounting and Auditing at Istanbul University.",
         m3Role: "Credit Risk Analyst",
-        m3Bio: "Credit risk analyst; B.Sc. in Physics from Boğaziçi University and M.A. in Banking from Marmara University.",
+        m3Bio: "Specializing in credit risk and quantitative risk modeling within the expertise hierarchy; B.Sc. in Physics from Boğaziçi University and M.A. in Banking from Marmara University.",
         m4Role: "Software Architecture Specialist",
-        m4Bio: "Software architecture specialist; system architecture, data pipelines, cloud infrastructure, and software development.",
+        m4Bio: "Leading the technical infrastructure layer within the expertise hierarchy across system architecture, cloud infrastructure, and software development.",
         m5Role: "Advisor • Mathematical Engineer",
-        m5Bio: "Advisor; B.Sc. in Mathematical Engineering from ITU, M.Sc. student in Mathematical Engineering, and Research Assistant at ITU.",
+        m5Bio: "Serving in senior mathematical modeling and academic advisory within the expertise hierarchy; B.Sc. in Mathematical Engineering from ITU, M.Sc. student, and Research Assistant at ITU.",
         teamBookBtn: "Request Consultation →",
         footerBio: "Beyond the Numbers; The Future is Coming Soon. Decision-support and financial reporting uniting mathematics and statistics.",
         footerLinksTitle: "Quick Links",
@@ -1537,10 +1002,7 @@
         ? (currentLang === 'tr' ? 'CANLI' : 'LIVE')
         : (currentLang === 'tr' ? 'DURAKLATILDI' : 'PAUSED');
 
-      updateUploadButtonText();
       renderTicker();
-      toggleXmlUploadState();
-      renderInvoiceAnalysis();
     }
 
     function toggleMobileMenu() {
@@ -1548,7 +1010,6 @@
     }
 
     // Initialize
-    updateUploadButtonText();
     renderTicker();
   </script>
 </body>
