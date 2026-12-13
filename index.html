@@ -40,15 +40,6 @@
       background-color: #F4F9FF;
       color: #0F172A;
     }
-    #matrixRainCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.36;
-    }
     .content-layer {
       position: relative;
       z-index: 10;
@@ -70,9 +61,6 @@
 </head>
 <body class="antialiased selection:bg-sky-600 selection:text-white">
 
-  <!-- SCROLL-REACTIVE FINANCIAL DATA MATRIX BACKGROUND -->
-  <canvas id="matrixRainCanvas"></canvas>
-
   <div class="content-layer">
     <!-- TOP COMPACT HORIZONTAL FX & CBRT POLICY RATE TICKER -->
     <div class="bg-slate-900 text-slate-100 border-b border-sky-500/25 text-xs">
@@ -90,30 +78,6 @@
           <button onclick="toggleTickerStream()" id="tickerPlayBtn" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-sky-200 transition">
             CANLI
           </button>
-          <button onclick="openRateEditor()" class="px-2 py-0.5 rounded bg-sky-600/30 hover:bg-sky-600/50 text-[10px] font-semibold text-white transition" data-i18n="tickerEdit">
-            Güncelle
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- INLINE RATE EDITOR BAR -->
-    <div id="rateEditorBar" class="hidden bg-sky-950 text-white border-b border-sky-400/30 py-2.5 px-4 text-xs">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
-          <label class="flex items-center gap-1.5">USD/TRY:
-            <input id="editUsd" type="number" step="0.01" value="43.85" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
-          </label>
-          <label class="flex items-center gap-1.5">EUR/TRY:
-            <input id="editEur" type="number" step="0.01" value="47.62" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
-          </label>
-          <label class="flex items-center gap-1.5">TCMB (%):
-            <input id="editRate" type="number" step="0.25" value="36.00" class="w-20 px-2 py-1 rounded bg-slate-900 border border-sky-400/40 text-white font-mono" />
-          </label>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="saveRates()" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold" data-i18n="saveBtn">Kaydet</button>
-          <button onclick="closeRateEditor()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20" data-i18n="cancelBtn">Kapat</button>
         </div>
       </div>
     </div>
@@ -200,139 +164,17 @@
         </div>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a href="#xml-demo" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-sky-600/20" data-i18n="heroPrimaryCta">
-            Satış Faturası Demosunu Dene
+          <a href="#services" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-sky-600/20" data-i18n="heroPrimaryCta">
+            Hizmetlerimizi İncele
           </a>
-          <button onclick="openConsultModal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-semibold text-xs sm:text-sm transition" data-i18n="heroSecondaryCta">
-            Görüşme Talebi Oluştur
-          </button>
+          <a href="#xml-demo" class="px-5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-semibold text-xs sm:text-sm transition" data-i18n="heroSecondaryCta">
+            Canlı Program Demosu
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 2. LIVE DEMO SECTION: SALES INVOICE XML ANALYZER -->
-    <section id="xml-demo" class="py-12 sm:py-14 bg-white/90 border-y border-sky-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-          <div>
-            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="xmlEyebrow">Canlı Program Demosu</div>
-            <h2 class="font-display font-bold text-xl sm:text-3xl text-slate-900 mt-1" data-i18n="xmlTitle">Satış Faturaları Analizi (UBL-TR XML)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl" data-i18n="xmlSub">
-              UBL-TR satış faturası <code>.xml</code> dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
-              <span data-i18n="xmlMaxLabel">Maks. Fatura:</span>
-              <input id="maxInvoicesInput" type="number" min="1" max="100" value="10" onchange="updateMaxInvoiceLimit()" class="w-14 px-1.5 py-0.5 rounded bg-white border border-sky-300 text-center font-mono text-xs text-slate-900" />
-            </label>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
-              <span data-i18n="xmlQuotaLabel">Yüklü:</span> <span id="xmlCountBadge">0 / 10</span>
-            </span>
-            <button onclick="exportXmlCsv()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" data-i18n="xmlExportBtn">
-              CSV İndir
-            </button>
-            <button onclick="clearXmlInvoices()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition" data-i18n="xmlResetBtn">
-              Temizle
-            </button>
-          </div>
-        </div>
-
-        <!-- PRIVACY & KVKK CONSENT BOX -->
-        <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 sm:p-5 mb-6">
-          <div class="flex items-start gap-3">
-            <input id="kvkkConsentCheck" type="checkbox" onchange="toggleXmlUploadState()" class="mt-1 w-4 h-4 rounded border-sky-400 text-sky-600 focus:ring-sky-500 cursor-pointer" />
-            <label for="kvkkConsentCheck" class="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer">
-              <strong class="text-slate-900" data-i18n="kvkkTitle">Veri Gizliliği Sözleşmesi Onayı:</strong>
-              <span data-i18n="kvkkBody">
-                Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.
-              </span>
-            </label>
-          </div>
-
-          <div class="mt-4 flex flex-wrap items-center gap-3">
-            <label id="xmlDropLabel" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold opacity-50 pointer-events-none transition cursor-pointer shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-              <span id="xmlUploadBtnText">XML Satış Faturası Seç</span>
-              <input id="xmlFileInput" type="file" accept=".xml,text/xml" multiple disabled onchange="handleXmlFiles(event)" class="hidden" />
-            </label>
-
-            <button id="xmlSampleBtn" type="button" disabled onclick="loadSampleXmlInvoice()" class="px-4 py-2 rounded-xl bg-white border border-sky-300 text-sky-800 text-xs sm:text-sm font-semibold opacity-50 pointer-events-none hover:bg-sky-100 transition" data-i18n="xmlSampleBtn">
-              Örnek XML Faturayı Analiz Et
-            </button>
-
-            <span id="xmlStatusMsg" class="text-xs text-slate-500" data-i18n="xmlStatusLocked">
-              Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.
-            </span>
-          </div>
-        </div>
-
-        <!-- KPI SUMMARY STRIP -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiInvCount">İşlenen Fatura Sayısı</div>
-            <div id="statInvCount" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">0 / 10</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalQty">Toplam Kalem Miktarı</div>
-            <div id="statTotalQty" class="font-display font-extrabold text-xl sm:text-2xl text-sky-700 mt-1">0</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalMatrah">Toplam Matrah</div>
-            <div id="statTotalMatrah" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-1">0,00</div>
-          </div>
-          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
-            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalKdv">Toplam KDV</div>
-            <div id="statTotalKdv" class="font-display font-extrabold text-lg sm:text-xl text-sky-800 mt-1">0,00</div>
-          </div>
-        </div>
-
-        <!-- PARTY SUMMARY BAR -->
-        <div id="partySummaryCard" class="rounded-2xl border border-sky-100 bg-sky-50/50 p-4 mb-5 grid md:grid-cols-2 gap-4 text-xs">
-          <div>
-            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblSupplier">Satıcı Firma</span>
-            <div id="summarySupplier" class="font-semibold text-slate-900">—</div>
-          </div>
-          <div>
-            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblCustomer">Alıcı Firma</span>
-            <div id="summaryCustomer" class="font-semibold text-slate-900">—</div>
-          </div>
-        </div>
-
-        <!-- DETAILED LINE & INVOICE TABLE -->
-        <div class="rounded-2xl border border-sky-100 bg-white overflow-hidden shadow-sm">
-          <div class="px-4 sm:px-5 py-3 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900" data-i18n="tblTitle">Satış Faturası Kalem & Taraf Analiz Tablosu</h3>
-            <span class="text-[11px] text-slate-500 hidden sm:inline" data-i18n="tblSub">Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 text-slate-600 border-b border-sky-100">
-                <tr>
-                  <th class="py-2.5 px-4" data-i18n="thBuyer">Alıcı Firma</th>
-                  <th class="py-2.5 px-3" data-i18n="thSeller">Satıcı Firma</th>
-                  <th class="py-2.5 px-3" data-i18n="thItem">Kalem Adı</th>
-                  <th class="py-2.5 px-3 text-right" data-i18n="thQty">Miktar</th>
-                  <th class="py-2.5 px-3 text-right" data-i18n="thMatrah">Matrah</th>
-                  <th class="py-2.5 px-4 text-right" data-i18n="thKdv">KDV</th>
-                </tr>
-              </thead>
-              <tbody id="invoiceTableBody" class="divide-y divide-sky-50 text-slate-800">
-                <tr>
-                  <td colspan="6" class="py-8 px-4 text-center text-slate-400" data-i18n="tblEmpty">
-                    Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SERVICES & PROGRAMS SECTION -->
+    <!-- 2. SERVICES & PROGRAMS SECTION -->
     <section id="services" class="py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
@@ -515,7 +357,7 @@
       </div>
     </section>
 
-    <!-- 4. WHY US? -->
+    <!-- 3. WHY US? -->
     <section id="why-us" class="py-14 sm:py-16 bg-gradient-to-b from-sky-50/90 to-white border-y border-sky-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-center">
@@ -573,7 +415,7 @@
       </div>
     </section>
 
-    <!-- 5. TEAM SECTION (5 MEMBERS WITH ROUNDED WHITE-BACKED PORTRAITS) -->
+    <!-- 4. TEAM SECTION (5 MEMBERS WITH ROUNDED WHITE-BACKED PORTRAITS) -->
     <section id="team" class="py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
@@ -586,7 +428,7 @@
           <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img src="media/yavuz.jpg" alt="Yavuz Selim Çimen" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img data-fallbacks="media/yavuz.jpg,media/yavuz.jpeg,media/yavuz.png" src="media/yavuz.jpg" alt="Yavuz Selim Çimen" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YÇ</span>
               </div>
               <div class="text-center">
@@ -608,7 +450,7 @@
           <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img src="media/yunus.jpg" alt="Yunus Emre Polat" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img data-fallbacks="media/yunus.jpg,media/PHOTO-2026-12-13-20-20-37.jpg,media/yunus.jpeg,media/yunus.png" src="media/yunus.jpg" alt="Yunus Emre Polat" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YE</span>
               </div>
               <div class="text-center">
@@ -630,7 +472,7 @@
           <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img src="media/fatih.jpg" alt="Fatih Tenikeci" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img data-fallbacks="media/fatih.jpg,media/fatih.jpeg,media/fatih.png" src="media/fatih.jpg" alt="Fatih Tenikeci" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">FT</span>
               </div>
               <div class="text-center">
@@ -652,7 +494,7 @@
           <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img src="media/murat.jpg" alt="Muratcan Oymak" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img data-fallbacks="media/murat.jpg,media/murat.jpeg,media/murat.png" src="media/murat.jpg" alt="Muratcan Oymak" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">MO</span>
               </div>
               <div class="text-center">
@@ -674,7 +516,7 @@
           <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img src="media/oguz.jpg" alt="Oğuz İnan" class="w-full h-full object-cover object-top bg-white" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img data-fallbacks="media/oguz.jpg,media/PHOTO-2026-11-30-14-56-14.jpg,media/oguz.jpeg,media/oguz.png" src="media/oguz.jpg" alt="Oğuz İnan" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">Oİ</span>
               </div>
               <div class="text-center">
@@ -690,6 +532,128 @@
                 Görüşme Talep Et →
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WIDE LIVE DEMO SECTION AT THE BOTTOM: SALES INVOICE XML ANALYZER -->
+    <section id="xml-demo" class="py-16 sm:py-20 bg-white/95 border-t border-sky-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="xmlEyebrow">Canlı Program Demosu</div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="xmlTitle">Satış Faturaları Analizi (UBL-TR XML)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl" data-i18n="xmlSub">
+              UBL-TR satış faturası <code>.xml</code> dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
+              <span data-i18n="xmlMaxLabel">Maks. Fatura:</span>
+              <input id="maxInvoicesInput" type="number" min="1" max="100" value="10" onchange="updateMaxInvoiceLimit()" class="w-14 px-1.5 py-0.5 rounded bg-white border border-sky-300 text-center font-mono text-xs text-slate-900" />
+            </label>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
+              <span data-i18n="xmlQuotaLabel">Yüklü:</span> <span id="xmlCountBadge">0 / 10</span>
+            </span>
+            <button onclick="exportXmlCsv()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" data-i18n="xmlExportBtn">
+              CSV İndir
+            </button>
+            <button onclick="clearXmlInvoices()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition" data-i18n="xmlResetBtn">
+              Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- PRIVACY & KVKK CONSENT BOX -->
+        <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 sm:p-5 mb-6">
+          <div class="flex items-start gap-3">
+            <input id="kvkkConsentCheck" type="checkbox" onchange="toggleXmlUploadState()" class="mt-1 w-4 h-4 rounded border-sky-400 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+            <label for="kvkkConsentCheck" class="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer">
+              <strong class="text-slate-900" data-i18n="kvkkTitle">Veri Gizliliği Sözleşmesi Onayı:</strong>
+              <span data-i18n="kvkkBody">
+                Yükleyeceğim satış faturası XML dosyalarının veri gizliliği ve ticari gizlilik esasları doğrultusunda hiçbir harici sunucuya gönderilmediğini, yalnızca kendi tarayıcımda analiz edildiğini ve sayfa kapatıldığında bellekte tutulmadığını okudum, onaylıyorum.
+              </span>
+            </label>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <label id="xmlDropLabel" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold opacity-50 pointer-events-none transition cursor-pointer shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="xmlUploadBtnText">XML Satış Faturası Seç</span>
+              <input id="xmlFileInput" type="file" accept=".xml,text/xml" multiple disabled onchange="handleXmlFiles(event)" class="hidden" />
+            </label>
+
+            <button id="xmlSampleBtn" type="button" disabled onclick="loadSampleXmlInvoice()" class="px-4 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-800 text-xs sm:text-sm font-semibold opacity-50 pointer-events-none hover:bg-sky-100 transition" data-i18n="xmlSampleBtn">
+              Örnek XML Faturayı Analiz Et
+            </button>
+
+            <span id="xmlStatusMsg" class="text-xs text-slate-500" data-i18n="xmlStatusLocked">
+              Fatura yüklemek için yukarıdaki Veri Gizliliği Sözleşmesi onayını işaretleyin.
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI SUMMARY STRIP -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiInvCount">İşlenen Fatura Sayısı</div>
+            <div id="statInvCount" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">0 / 10</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalQty">Toplam Kalem Miktarı</div>
+            <div id="statTotalQty" class="font-display font-extrabold text-xl sm:text-2xl text-sky-700 mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalMatrah">Toplam Matrah</div>
+            <div id="statTotalMatrah" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-1">0,00</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 sm:p-4">
+            <div class="text-[11px] sm:text-xs text-slate-500" data-i18n="kpiTotalKdv">Toplam KDV</div>
+            <div id="statTotalKdv" class="font-display font-extrabold text-lg sm:text-xl text-sky-800 mt-1">0,00</div>
+          </div>
+        </div>
+
+        <!-- PARTY SUMMARY BAR -->
+        <div id="partySummaryCard" class="rounded-2xl border border-sky-100 bg-sky-50/50 p-4 mb-5 grid md:grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblSupplier">Satıcı Firma</span>
+            <div id="summarySupplier" class="font-semibold text-slate-900">—</div>
+          </div>
+          <div>
+            <span class="font-bold uppercase tracking-wider text-sky-700 block mb-1" data-i18n="lblCustomer">Alıcı Firma</span>
+            <div id="summaryCustomer" class="font-semibold text-slate-900">—</div>
+          </div>
+        </div>
+
+        <!-- DETAILED LINE & INVOICE TABLE -->
+        <div class="rounded-2xl border border-sky-100 bg-white overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+            <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900" data-i18n="tblTitle">Satış Faturası Kalem & Taraf Analiz Tablosu</h3>
+            <span class="text-[11px] text-slate-500 hidden sm:inline" data-i18n="tblSub">Alıcı • Satıcı • Kalem • Miktar • Matrah • KDV</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 border-b border-sky-100">
+                <tr>
+                  <th class="py-2.5 px-4" data-i18n="thBuyer">Alıcı Firma</th>
+                  <th class="py-2.5 px-3" data-i18n="thSeller">Satıcı Firma</th>
+                  <th class="py-2.5 px-3" data-i18n="thItem">Kalem Adı</th>
+                  <th class="py-2.5 px-3 text-right" data-i18n="thQty">Miktar</th>
+                  <th class="py-2.5 px-3 text-right" data-i18n="thMatrah">Matrah</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="thKdv">KDV</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody" class="divide-y divide-sky-50 text-slate-800">
+                <tr>
+                  <td colspan="6" class="py-8 px-4 text-center text-slate-400" data-i18n="tblEmpty">
+                    Henüz fatura yüklenmedi. Veri gizliliği onayını verip XML seçin veya örnek faturayı analiz edin.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -790,58 +754,23 @@
     const WEB3FORMS_ACCESS_KEY = "3b68300e-61e2-444e-8d17-14d0d7d212a6";
     let currentLang = 'tr';
 
-    // --- 1. SCROLL-REACTIVE LIGHT BLUE FINANCIAL MATRIX RAIN (SLOW DOWNWARD FLOW) ---
-    (function initMatrixRain() {
-      const canvas = document.getElementById('matrixRainCanvas');
-      const ctx = canvas.getContext('2d');
-      const tokens = ['μ', 'σ', 'VAR', 'IFRS', 'TFRS', '36.00%', 'NPV', 'IRR', 'COV', 'E[R]', '150', '153', '600', '621', '770'];
-      let columns = 0;
-      let drops = [];
-      let scrollBoost = 0;
-      let lastScrollY = window.scrollY;
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colWidth = 72;
-        columns = Math.floor(canvas.width / colWidth);
-        drops = Array.from({ length: columns }, () => Math.random() * -40);
-      }
-
-      window.addEventListener('resize', resize);
-      window.addEventListener('scroll', () => {
-        const delta = Math.abs(window.scrollY - lastScrollY);
-        lastScrollY = window.scrollY;
-        scrollBoost = Math.min(1.1, scrollBoost + delta * 0.005);
-      }, { passive: true });
-
-      resize();
-
-      function draw() {
-        ctx.fillStyle = 'rgba(244, 249, 255, 0.28)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.font = '600 11px "JetBrains Mono", monospace';
-        for (let i = 0; i < drops.length; i++) {
-          const text = tokens[(i + Math.floor(Math.abs(drops[i]))) % tokens.length];
-          const x = i * 72 + 12;
-          const y = drops[i] * 22;
-
-          ctx.fillStyle = i % 3 === 0 ? 'rgba(2, 132, 199, 0.34)' : 'rgba(14, 165, 233, 0.20)';
-          ctx.fillText(text, x, y);
-
-          drops[i] += 0.055 + scrollBoost * 0.11;
-          if (y > canvas.height && Math.random() > 0.97) {
-            drops[i] = -2;
-          }
+    // --- 0. IMAGE PATH FALLBACK HELPER ---
+    function cycleImageFallback(imgEl) {
+      const rawList = (imgEl.getAttribute('data-fallbacks') || '').split(',').map(s => s.trim()).filter(Boolean);
+      let idx = parseInt(imgEl.getAttribute('data-fb-idx') || '0', 10);
+      idx += 1;
+      if (idx < rawList.length) {
+        imgEl.setAttribute('data-fb-idx', String(idx));
+        imgEl.src = rawList[idx];
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove('hidden');
         }
-        scrollBoost *= 0.94;
-        requestAnimationFrame(draw);
       }
-      draw();
-    })();
+    }
 
-    // --- 2. TOP COMPACT FX & CBRT TICKER ---
+    // --- 1. TOP COMPACT FX & CBRT TICKER ---
     let usdVal = 43.85;
     let eurVal = 47.62;
     let cbrtVal = 36.00;
@@ -869,24 +798,7 @@
       dot.classList.toggle('bg-amber-400', !tickerRunning);
     }
 
-    function openRateEditor() {
-      document.getElementById('editUsd').value = usdVal.toFixed(2);
-      document.getElementById('editEur').value = eurVal.toFixed(2);
-      document.getElementById('editRate').value = cbrtVal.toFixed(2);
-      document.getElementById('rateEditorBar').classList.remove('hidden');
-    }
-    function closeRateEditor() {
-      document.getElementById('rateEditorBar').classList.add('hidden');
-    }
-    function saveRates() {
-      usdVal = parseFloat(document.getElementById('editUsd').value) || usdVal;
-      eurVal = parseFloat(document.getElementById('editEur').value) || eurVal;
-      cbrtVal = parseFloat(document.getElementById('editRate').value) || cbrtVal;
-      renderTicker();
-      closeRateEditor();
-    }
-
-    // --- 3. UBL-TR SALES INVOICE XML ANALYZER ---
+    // --- 2. UBL-TR SALES INVOICE XML ANALYZER ---
     let maxInvoicesLimit = 10;
     let loadedInvoices = [];
 
@@ -1240,7 +1152,7 @@
       URL.revokeObjectURL(url);
     }
 
-    // --- 4. CONSULTATION MODAL & MODULE ROUTING ---
+    // --- 3. CONSULTATION MODAL & MODULE ROUTING ---
     function openConsultModal() {
       document.getElementById('consultForm').classList.remove('hidden');
       document.getElementById('formSuccess').classList.add('hidden');
@@ -1317,14 +1229,11 @@
       }
     }
 
-    // --- 5. BILINGUAL TR / EN DICTIONARY ---
+    // --- 4. BILINGUAL TR / EN DICTIONARY ---
     const i18n = {
       tr: {
         tickerTag: "PİYASA ÖZETİ",
         tickerCbrt: "TCMB Politika Faizi:",
-        tickerEdit: "Güncelle",
-        saveBtn: "Kaydet",
-        cancelBtn: "Kapat",
         navVision: "Vizyonumuz",
         navServices: "Hizmetlerimiz",
         navWhyUs: "Neden Biz?",
@@ -1337,8 +1246,8 @@
         visionLabel: "Vizyonumuz",
         visionHeading: "Matematiksel Finansal Analiz ve Karar Raporlamasında Küresel Standart",
         visionText: "Finansal analizi matematik, istatistik ve yazılım mimarisiyle tek bir akıllı sistemde birleştirerek; karar vericilerin geleceğe dönük yatırımlarını, maliyet kırılımlarını ve risklerini en yüksek doğrulukla raporlayan öncü finansal analitik ve karar destek platformu olmak.",
-        heroPrimaryCta: "Satış Faturası Demosunu Dene",
-        heroSecondaryCta: "Görüşme Talebi Oluştur",
+        heroPrimaryCta: "Hizmetlerimizi İncele",
+        heroSecondaryCta: "Canlı Program Demosu",
         xmlEyebrow: "Canlı Program Demosu",
         xmlTitle: "Satış Faturaları Analizi (UBL-TR XML)",
         xmlSub: "UBL-TR satış faturası .xml dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.",
@@ -1429,9 +1338,6 @@
       en: {
         tickerTag: "MARKET PULSE",
         tickerCbrt: "CBRT Policy Rate:",
-        tickerEdit: "Edit",
-        saveBtn: "Save",
-        cancelBtn: "Close",
         navVision: "Our Vision",
         navServices: "Services",
         navWhyUs: "Why Us?",
@@ -1444,8 +1350,8 @@
         visionLabel: "Our Vision",
         visionHeading: "Global Benchmark in Mathematical Financial Analysis & Decision Reporting",
         visionText: "To unite financial analysis with mathematics, statistics, and software architecture on a single platform—becoming a leading analytics and decision-support partner that reports future investments, cost structures, and risks with high precision.",
-        heroPrimaryCta: "Try Sales Invoice Demo",
-        heroSecondaryCta: "Request Consultation",
+        heroPrimaryCta: "Explore Services",
+        heroSecondaryCta: "Live Program Demo",
         xmlEyebrow: "Live Program Demo",
         xmlTitle: "Sales Invoices Analysis (UBL-TR XML)",
         xmlSub: "Parse buyer, seller, line item, quantity, net amount (matrah), and VAT directly in your browser from UBL-TR sales invoice .xml files.",
