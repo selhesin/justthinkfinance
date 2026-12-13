@@ -45,17 +45,45 @@
       z-index: 10;
     }
     .glass-surface {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(14, 165, 233, 0.18);
     }
     .app-tile {
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .app-tile:hover {
       transform: translateY(-4px);
       border-color: #0284C7;
       box-shadow: 0 18px 34px -14px rgba(2, 132, 199, 0.22);
+    }
+    /* Mobile swipe carousel */
+    .mobile-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .mobile-slider::-webkit-scrollbar {
+      display: none;
+    }
+    .mobile-slide {
+      flex: 0 0 84%;
+      scroll-snap-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    @media (min-width: 640px) {
+      .mobile-slider {
+        display: grid;
+        overflow-x: visible;
+        scroll-snap-type: none;
+      }
+      .mobile-slide {
+        flex: initial;
+      }
     }
   </style>
 </head>
@@ -101,6 +129,7 @@
           <a href="#services" class="hover:text-sky-600 transition" data-i18n="navServices">Hizmetlerimiz</a>
           <a href="#why-us" class="hover:text-sky-600 transition" data-i18n="navWhyUs">Neden Biz?</a>
           <a href="#team" class="hover:text-sky-600 transition" data-i18n="navTeam">Ekibimiz</a>
+          <a href="#xml-demo" class="hover:text-sky-600 transition" data-i18n="navDemo">Canlı Demo</a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
@@ -124,6 +153,7 @@
         <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navServices">Hizmetlerimiz</a>
         <a href="#why-us" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navWhyUs">Neden Biz?</a>
         <a href="#team" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navTeam">Ekibimiz</a>
+        <a href="#xml-demo" onclick="toggleMobileMenu()" class="block py-1.5 text-slate-700 hover:text-sky-600 font-medium" data-i18n="navDemo">Canlı Demo</a>
       </div>
     </header>
 
@@ -174,10 +204,10 @@
       </div>
     </section>
 
-    <!-- 2. SERVICES & PROGRAMS SECTION -->
+    <!-- 2. SERVICES & PROGRAMS SECTION (MOBILE SWIPE SLIDER + DESKTOP GRID) -->
     <section id="services" class="py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="servicesEyebrow">Hizmetlerimiz & Programlarımız</div>
           <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1.5" data-i18n="servicesTitle">Mali Tablolar, Finansal Tablolar Denetimi ve Analitik Çözümler</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-2.5" data-i18n="servicesSub">
@@ -185,9 +215,9 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="servicesSlider" class="mobile-slider sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pb-2">
           <!-- 1. MALI TABLOLAR PROGRAMI -->
-          <button type="button" onclick="openModuleConsult('Mali Tablolar Programı')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between border-2 border-sky-300/70">
+          <button type="button" onclick="openModuleConsult('Mali Tablolar Programı')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between border-2 border-sky-300/70">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -208,7 +238,7 @@
           </button>
 
           <!-- 2. FINANSAL TABLOLAR DENETIMI -->
-          <button type="button" onclick="openModuleConsult('Finansal Tablolar Denetimi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('Finansal Tablolar Denetimi')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
@@ -229,7 +259,7 @@
           </button>
 
           <!-- 3. MALIYET ANALIZI & STOK ANALIZI -->
-          <button type="button" onclick="openModuleConsult('Maliyet Analizi & Stok Analizi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('Maliyet Analizi & Stok Analizi')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -250,7 +280,7 @@
           </button>
 
           <!-- 4. IC KONTROL & GIDER TASNIFLERI -->
-          <button type="button" onclick="openModuleConsult('İç Kontrol & Gider Tasnifleri')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('İç Kontrol & Gider Tasnifleri')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
@@ -271,7 +301,7 @@
           </button>
 
           <!-- 5. IFRS / TFRS RAPORLAMA -->
-          <button type="button" onclick="openModuleConsult('IFRS / TFRS Finansal Raporlama')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('IFRS / TFRS Finansal Raporlama')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
@@ -292,7 +322,7 @@
           </button>
 
           <!-- 6. ISTATISTIKSEL ANOMALI & BENFORD -->
-          <button type="button" onclick="openModuleConsult('İstatistiksel Anomali & Benford Analizi')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('İstatistiksel Anomali & Benford Analizi')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -313,7 +343,7 @@
           </button>
 
           <!-- 7. OLASILIKSAL & MONTE CARLO MODELLEME -->
-          <button type="button" onclick="openModuleConsult('Olasılıksal & Monte Carlo Modelleme')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('Olasılıksal & Monte Carlo Modelleme')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
@@ -334,7 +364,7 @@
           </button>
 
           <!-- 8. KARAR DESTEK & YONETICI RAPORLAMA -->
-          <button type="button" onclick="openModuleConsult('Karar Destek & Yönetici Raporlama')" class="app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
+          <button type="button" onclick="openModuleConsult('Karar Destek & Yönetici Raporlama')" class="mobile-slide app-tile glass-surface rounded-2xl p-6 text-left flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
@@ -353,6 +383,13 @@
               Görüşme Talebi Oluştur →
             </div>
           </button>
+        </div>
+
+        <!-- Mobile Swipe Indicator -->
+        <div class="sm:hidden flex items-center justify-center gap-2 mt-3 text-[11px] font-medium text-sky-700">
+          <button type="button" onclick="slideHorizontal('servicesSlider', -1)" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 shadow-sm">←</button>
+          <span data-i18n="swipeHint">Kartları sağa/sola kaydırın</span>
+          <button type="button" onclick="slideHorizontal('servicesSlider', 1)" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 shadow-sm">→</button>
         </div>
       </div>
     </section>
@@ -415,20 +452,26 @@
       </div>
     </section>
 
-    <!-- 4. TEAM SECTION (5 MEMBERS WITH ROUNDED WHITE-BACKED PORTRAITS) -->
+    <!-- 4. TEAM SECTION (MOBILE SWIPE SLIDER + 5 CIRCULAR WHITE-BACKED PORTRAITS) -->
     <section id="team" class="py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Ekibimiz</div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="teamTitle">Kurucu ve Uzman Kadromuz</h2>
+        <div class="mb-7 sm:mb-8 flex items-end justify-between gap-4">
+          <div>
+            <div class="text-sky-600 text-xs font-bold uppercase tracking-[0.2em]" data-i18n="teamEyebrow">Ekibimiz</div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1" data-i18n="teamTitle">Kurucu ve Uzman Kadromuz</h2>
+          </div>
+          <div class="sm:hidden flex items-center gap-1.5">
+            <button type="button" onclick="slideHorizontal('teamSlider', -1)" class="w-8 h-8 rounded-full bg-white border border-sky-200 text-sky-800 text-xs font-bold shadow-sm">←</button>
+            <button type="button" onclick="slideHorizontal('teamSlider', 1)" class="w-8 h-8 rounded-full bg-white border border-sky-200 text-sky-800 text-xs font-bold shadow-sm">→</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div id="teamSlider" class="mobile-slider sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 pb-2">
           <!-- 1. YAVUZ SELİM ÇİMEN -->
-          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div class="mobile-slide app-tile glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img data-fallbacks="media/yavuz.jpg.jpeg,media/yavuz.jpg" src="media/yavuz.jpg.jpeg" alt="Yavuz Selim Çimen" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
+                <img data-fallbacks="media/yavuz.jpg.jpeg,media/yavuz.jpg,media/yavuz.jpeg" src="media/yavuz.jpg.jpeg" alt="Yavuz Selim Çimen" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YÇ</span>
               </div>
               <div class="text-center">
@@ -447,10 +490,10 @@
           </div>
 
           <!-- 2. YUNUS EMRE POLAT -->
-          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div class="mobile-slide app-tile glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img data-fallbacks="media/yunus.jpg.jpeg,media/yunus.jpg" src="media/yunus.jpg.jpeg" alt="Yunus Emre Polat" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
+                <img data-fallbacks="media/yunus.jpg.jpeg,media/yunus.jpg,media/yunus.jpeg" src="media/yunus.jpg.jpeg" alt="Yunus Emre Polat" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">YE</span>
               </div>
               <div class="text-center">
@@ -469,10 +512,10 @@
           </div>
 
           <!-- 3. FATİH TENİKECİ -->
-          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div class="mobile-slide app-tile glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img data-fallbacks="media/fatih.jpg.jpeg,media/fatih.jpg" src="media/fatih.jpg.jpeg" alt="Fatih Tenikeci" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
+                <img data-fallbacks="media/fatih.jpg.jpeg,media/fatih.jpg,media/fatih.jpeg" src="media/fatih.jpg.jpeg" alt="Fatih Tenikeci" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">FT</span>
               </div>
               <div class="text-center">
@@ -491,10 +534,10 @@
           </div>
 
           <!-- 4. MURATCAN OYMAK -->
-          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div class="mobile-slide app-tile glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img data-fallbacks="media/murat.jpg.jpeg,media/murat.jpg" src="media/murat.jpg.jpeg" alt="Muratcan Oymak" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
+                <img data-fallbacks="media/murat.jpg.jpeg,media/murat.jpg,media/murat.jpeg" src="media/murat.jpg.jpeg" alt="Muratcan Oymak" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">MO</span>
               </div>
               <div class="text-center">
@@ -513,10 +556,10 @@
           </div>
 
           <!-- 5. OĞUZ İNAN -->
-          <div class="glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div class="mobile-slide app-tile glass-surface rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-24 h-24 rounded-full overflow-hidden bg-white border-2 border-sky-200 mx-auto mb-3.5 flex items-center justify-center shadow-sm">
-                <img data-fallbacks="media/oguz.jpg.jpeg,media/oguz.jpg" src="media/oguz.jpg.jpeg" alt="Oğuz İnan" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
+                <img data-fallbacks="media/oguz.jpg.jpeg,media/oguz.jpg,media/oguz.jpeg" src="media/oguz.jpg.jpeg" alt="Oğuz İnan" class="w-full h-full object-cover object-top bg-white" onerror="cycleImageFallback(this)" />
                 <span class="hidden font-display font-extrabold text-lg text-sky-700">Oİ</span>
               </div>
               <div class="text-center">
@@ -533,6 +576,15 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Mobile Slide Dots -->
+        <div id="teamDots" class="sm:hidden flex items-center justify-center gap-1.5 mt-3">
+          <span class="w-4 h-1.5 rounded-full bg-sky-600 transition-all"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-200 transition-all"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-200 transition-all"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-200 transition-all"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-200 transition-all"></span>
         </div>
       </div>
     </section>
@@ -676,6 +728,7 @@
               <li><a href="#services" class="hover:text-sky-400" data-i18n="navServices">Hizmetlerimiz</a></li>
               <li><a href="#why-us" class="hover:text-sky-400" data-i18n="navWhyUs">Neden Biz?</a></li>
               <li><a href="#team" class="hover:text-sky-400" data-i18n="navTeam">Ekibimiz</a></li>
+              <li><a href="#xml-demo" class="hover:text-sky-400" data-i18n="navDemo">Canlı Demo</a></li>
             </ul>
           </div>
           <div>
@@ -754,7 +807,7 @@
     const WEB3FORMS_ACCESS_KEY = "3b68300e-61e2-444e-8d17-14d0d7d212a6";
     let currentLang = 'tr';
 
-    // --- 0. IMAGE PATH FALLBACK HELPER ---
+    // --- 0. IMAGE PATH FALLBACK & MOBILE SLIDER HELPERS ---
     function cycleImageFallback(imgEl) {
       const rawList = (imgEl.getAttribute('data-fallbacks') || '').split(',').map(s => s.trim()).filter(Boolean);
       let idx = parseInt(imgEl.getAttribute('data-fb-idx') || '0', 10);
@@ -768,6 +821,29 @@
           imgEl.nextElementSibling.classList.remove('hidden');
         }
       }
+    }
+
+    function slideHorizontal(containerId, dir) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const step = Math.round(el.clientWidth * 0.82);
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    const teamSliderEl = document.getElementById('teamSlider');
+    const teamDotsEl = document.getElementById('teamDots');
+    if (teamSliderEl && teamDotsEl) {
+      teamSliderEl.addEventListener('scroll', () => {
+        const dots = teamDotsEl.querySelectorAll('span');
+        const maxScroll = Math.max(1, teamSliderEl.scrollWidth - teamSliderEl.clientWidth);
+        const activeIdx = Math.min(dots.length - 1, Math.round((teamSliderEl.scrollLeft / maxScroll) * (dots.length - 1)));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('w-4', i === activeIdx);
+          dot.classList.toggle('w-1.5', i !== activeIdx);
+          dot.classList.toggle('bg-sky-600', i === activeIdx);
+          dot.classList.toggle('bg-sky-200', i !== activeIdx);
+        });
+      }, { passive: true });
     }
 
     // --- 1. TOP COMPACT FX & CBRT TICKER ---
@@ -1238,6 +1314,7 @@
         navServices: "Hizmetlerimiz",
         navWhyUs: "Neden Biz?",
         navTeam: "Ekibimiz",
+        navDemo: "Canlı Demo",
         navCta: "Görüşme Planla",
         heroBadge: "Finansal Analiz • Matematik & İstatistik • Karar Destek",
         heroTitlePre: "Rakamların Ötesinde;",
@@ -1248,6 +1325,7 @@
         visionText: "Finansal analizi matematik, istatistik ve yazılım mimarisiyle tek bir akıllı sistemde birleştirerek; karar vericilerin geleceğe dönük yatırımlarını, maliyet kırılımlarını ve risklerini en yüksek doğrulukla raporlayan öncü finansal analitik ve karar destek platformu olmak.",
         heroPrimaryCta: "Hizmetlerimizi İncele",
         heroSecondaryCta: "Canlı Program Demosu",
+        swipeHint: "Kartları sağa/sola kaydırın",
         xmlEyebrow: "Canlı Program Demosu",
         xmlTitle: "Satış Faturaları Analizi (UBL-TR XML)",
         xmlSub: "UBL-TR satış faturası .xml dosyalarından alıcı firma, satıcı firma, kalem adı, miktar, matrah ve KDV verilerini tarayıcı içinde ayrıştırın.",
@@ -1342,6 +1420,7 @@
         navServices: "Services",
         navWhyUs: "Why Us?",
         navTeam: "Our Team",
+        navDemo: "Live Demo",
         navCta: "Book Consultation",
         heroBadge: "Financial Analytics • Mathematics & Statistics • Decision Support",
         heroTitlePre: "Beyond the Numbers;",
@@ -1352,6 +1431,7 @@
         visionText: "To unite financial analysis with mathematics, statistics, and software architecture on a single platform—becoming a leading analytics and decision-support partner that reports future investments, cost structures, and risks with high precision.",
         heroPrimaryCta: "Explore Services",
         heroSecondaryCta: "Live Program Demo",
+        swipeHint: "Swipe cards left or right",
         xmlEyebrow: "Live Program Demo",
         xmlTitle: "Sales Invoices Analysis (UBL-TR XML)",
         xmlSub: "Parse buyer, seller, line item, quantity, net amount (matrah), and VAT directly in your browser from UBL-TR sales invoice .xml files.",
